@@ -182,6 +182,8 @@ h2.sec small{font:600 13px/1 var(--sf);letter-spacing:0;text-transform:none;colo
 .errs li::before{content:'✕';color:var(--red2);font-weight:800}
 .errs{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:rgba(236,48,19,.08);border:1px solid rgba(236,48,19,.25)}
 .dica{padding:12px 14px;border-radius:12px;background:var(--s2);font-size:14px;color:#d7d3cc}
+.cue{padding:12px 14px;border-radius:12px;background:rgba(236,48,19,.12);border:1.5px solid rgba(236,48,19,.45);font-size:14px;color:#f5f3f0;line-height:1.4}
+.cue b{display:block;font:800 13px/1.2 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--red2);margin-bottom:6px}
 .cred{font-size:11px;color:var(--mu2)}
 .demos{display:flex;gap:8px;flex-wrap:wrap}
 .center{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:20px}
@@ -246,21 +248,21 @@ svg.ch{width:100%;height:auto;display:block}
 <script>
 
 // Gerado de treino.xlsx (abas Treino A/B/C) — ficha + "QTD peso do treino anterior".
-// v3: aquecimento A/B/C, push press (A), avanço 3 dir (B), finisher contagem regressiva.
+// v5.1: Treino A enxuto (sem push press, finisher e barra). Barra só no C. Mobilidade no B.
 const PLAN = {
-  A: { title: 'Peito, ombro e tríceps', short: 'Peito · ombro · tríceps', barra: 'end', warm: true, finisher: true, ex: [
+  A: { title: 'Peito, ombro e tríceps', short: 'Peito · ombro · tríceps', barra: null, warm: 'push', finisher: false, ex: [
     {"id": "supino", "n": "Supino reto", "g": "Peito", "s": 4, "r": "8–12", "lo": 8, "hi": 12, "kg": 15, "rest": 120, "eq": "barra", "ref": [[null, 15]]},
     {"id": "inclinado", "n": "Incline dumbbell press", "g": "Peito", "s": 3, "r": "8–12", "lo": 8, "hi": 12, "kg": 22, "rest": 90, "eq": "db", "ref": [[null, 22]]},
     {"id": "voador", "n": "Voador sentado", "g": "Peito", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 80, "rest": 60, "eq": "maq", "ref": [[null, 80]]},
-    {"id": "desenv", "n": "Desenvolvimento halter", "g": "Ombro", "s": 3, "r": "8–12", "lo": 8, "hi": 12, "kg": 20, "rest": 60, "eq": "db", "ref": [[null, 20]]},
-    {"id": "pushpress", "n": "Push press com halteres", "g": "Ombro", "s": 3, "r": "6–8", "lo": 6, "hi": 8, "kg": null, "rest": 90, "eq": "db", "ref": [], "note": "definir no 1º treino"},
+    {"id": "desenv", "n": "Desenvolvimento na máquina", "g": "Ombro", "s": 4, "r": "8–12", "lo": 8, "hi": 12, "kg": 17.5, "rest": 60, "eq": "maq", "ref": [[null, 17.5]], "cue": "Mantenha o ombro fechado: escápulas encaixadas, cotovelos levemente à frente — não abra os cotovelos 100% para o lado."},
     {"id": "elevlat", "n": "Elevação lateral sentado", "g": "Ombro", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 10, "rest": 30, "eq": "db", "ref": [[null, 10]]},
+    {"id": "elevlatpolia", "n": "Elevação lateral na polia (unilateral)", "g": "Ombro", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": null, "rest": 45, "eq": "polia", "ref": [], "note": "definir no 1º treino"},
     {"id": "crucinv", "n": "Crucifixo inverso máquina", "g": "Ombro", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 9, "rest": 60, "eq": "maq", "ref": [[null, 9]]},
     {"id": "frances", "n": "Francês", "g": "Tríceps", "s": 3, "r": "10–12", "lo": 10, "hi": 12, "kg": 16, "rest": 90, "eq": "db", "ref": [[null, 16]]},
     {"id": "polia", "n": "Tríceps polia", "g": "Tríceps", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 21.5, "rest": 60, "eq": "polia", "ref": [[null, 21.5]]},
-    {"id": "paralela", "n": "Paralela", "g": "Tríceps", "s": 3, "r": "falha", "lo": null, "hi": null, "kg": 40, "rest": 90, "eq": "maq", "ph": 10, "tot": 36, "ref": [[null, 40]]},
+    {"id": "paralela", "n": "Mergulho assistido", "g": "Tríceps", "s": 3, "r": "falha", "lo": null, "hi": null, "kg": 40, "rest": 90, "eq": "maq", "ph": 10, "tot": 36, "ref": [[null, 40]], "note": "o kg é o peso de ajuda"},
   ] },
-  B: { title: 'Pernas e abdômen', short: 'Pernas · abdômen', barra: 'end', warm: true, finisher: true, ex: [
+  B: { title: 'Pernas e abdômen', short: 'Pernas · abdômen', barra: null, warm: 'legs', finisher: true, ex: [
     {"id": "agach", "n": "Agachamento livre", "g": "Pernas", "s": 4, "r": "6–8", "lo": 6, "hi": 8, "kg": 50, "rest": 90, "eq": "barra", "ref": [["2025-12-30", 50]]},
     {"id": "squat", "n": "Squat", "g": "Pernas", "s": 3, "r": "12", "lo": 12, "hi": 12, "kg": 180, "rest": 90, "eq": "maq", "ref": [["2026-01-07", 140], [null, 180]]},
     {"id": "legpress", "n": "Leg press máquina", "g": "Pernas", "s": 4, "r": "10–12", "lo": 10, "hi": 12, "kg": 85, "rest": 60, "eq": "maq", "ref": [["2025-02-09", 85]]},
@@ -271,7 +273,7 @@ const PLAN = {
     {"id": "panturrilha", "n": "Panturrilha máquina", "g": "Panturrilha", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 95, "rest": 30, "eq": "maq", "note": "pausa de 1–2 s no topo", "ref": [["2025-12-30", 95]]},
     {"id": "abs", "n": "Abs máquina", "g": "Abdômen", "s": 4, "r": "12", "lo": 12, "hi": 12, "kg": 52.5, "rest": 30, "eq": "maq", "ref": [["2026-01-07", 52.5]]},
   ] },
-  C: { title: 'Costas, bíceps e antebraço', short: 'Costas · bíceps', barra: 'start', warm: true, finisher: true, ex: [
+  C: { title: 'Costas, bíceps e antebraço', short: 'Costas · bíceps', barra: 'start', warm: 'pull', finisher: true, ex: [
     {"id": "puxfrontal", "n": "Puxada frontal", "g": "Costas", "s": 4, "r": "12", "lo": 12, "hi": 12, "kg": 54, "rest": 60, "eq": "polia", "note": "foco em largura", "ref": [["2026-01-13", 54]]},
     {"id": "puxbaixa", "n": "Puxada baixa na polia", "g": "Costas", "s": 3, "r": "12", "lo": 12, "hi": 12, "kg": 25, "rest": 90, "eq": "polia", "ref": [["2025-12-30", 25]]},
     {"id": "highrow", "n": "Iso lateral high row", "g": "Costas", "s": 3, "r": "12", "lo": 12, "hi": 12, "kg": 60, "rest": 90, "eq": "maq", "ref": [["2025-12-30", 60]]},
@@ -539,9 +541,10 @@ const EXI = {
   voador: { n: 'Voador sentado (peck deck)', g: 'Peito', eq: 'Máquina',
     steps: ['Ajuste o banco para os cotovelos ficarem na altura do peito e encoste as costas.', 'Segure as alças com os cotovelos levemente dobrados.', 'Feche os braços à frente do peito, como um abraço, apertando o peito no final.', 'Volte devagar até sentir o peito alongar, sem deixar o peso bater.'],
     erros: ['Puxar os ombros pra frente: mantenha o peito aberto e os ombros para trás.', 'Usar impulso do corpo: o movimento é só dos braços.'] },
-  desenv: { n: 'Desenvolvimento com halteres', g: 'Ombro · tríceps', eq: 'Halteres e banco',
-    steps: ['Sentado, costas apoiadas, leve os halteres à altura das orelhas, palmas para a frente.', 'Empurre os halteres para cima até os braços quase esticarem, sem bater um no outro.', 'Desça devagar até os cotovelos ficarem a uns 90°.', 'Mantenha a barriga firme o tempo todo.'],
-    erros: ['Arquear demais a lombar para empurrar: contraia o abdômen.', 'Descer pouco: faça o movimento completo.'] },
+  desenv: { n: 'Desenvolvimento na máquina', g: 'Ombro · tríceps', eq: 'Máquina (desenvolvimento / shoulder press)',
+    steps: ['Ajuste o banco para as alças saírem na altura dos ombros e encoste as costas no encosto.', 'Segure as alças com as escápulas encaixadas (ombro fechado) e os cotovelos levemente à frente do corpo — não abra 100% para o lado.', 'Empurre para cima até os braços quase esticarem, sem tirar as costas do encosto.', 'Desça controlando até os cotovelos ficarem um pouco abaixo da linha dos ombros.'],
+    erros: ['Abrir os cotovelos demais (em cruz): isso sobrecarrega o ombro. Mantenha-os um pouco à frente.', 'Encolher os ombros até a orelha: deixe-os baixos e estáveis.', 'Arquear a lombar para empurrar: contraia o abdômen e fique colado no encosto.'],
+    dica: 'O ponto-chave: mantenha o ombro fechado o tempo todo.' },
   pushpress: { n: 'Push press (com halteres)', g: 'Ombro · pernas · corpo todo', eq: 'Halteres (a foto mostra a versão com barra)',
     steps: ['Em pé, halteres nos ombros, pés na largura do quadril, abdômen firme.', 'Dobre os joelhos de leve (um quarto de agachamento), mantendo o tronco reto.', 'Estenda as pernas com força e use esse impulso para empurrar os halteres para cima.', 'Termine com os braços esticados ao lado das orelhas e desça os halteres de volta aos ombros.'],
     erros: ['Empurrar só com os braços, sem usar as pernas: o impulso vem do joelho e do quadril.', 'Jogar a costela para a frente: mantenha o abdômen travado.'], dica: 'A foto é com barra; com halteres o movimento é o mesmo.' },
@@ -557,9 +560,10 @@ const EXI = {
   polia: { n: 'Tríceps na polia (corda)', g: 'Tríceps', eq: 'Polia alta com corda',
     steps: ['Em pé, de frente para a polia, cotovelos colados ao corpo e corda na altura do peito.', 'Empurre a corda para baixo até esticar os braços, abrindo as pontas da corda no fim.', 'Volte devagar até o antebraço passar de 90°, sem tirar o cotovelo do lugar.'],
     erros: ['Balançar o tronco para ajudar: diminua o peso.', 'Soltar os cotovelos para a frente: eles ficam parados ao lado do corpo.'] },
-  paralela: { n: 'Paralela (mergulho)', g: 'Tríceps · peito', eq: 'Máquina / barras paralelas',
-    steps: ['Segure nas barras (ou alças), tronco reto e ombros para baixo.', 'Desça dobrando os cotovelos até uns 90°, mantendo-os perto do corpo.', 'Empurre de volta até esticar os braços, sem travar com força.'],
-    erros: ['Descer demais com os ombros caindo para a frente: pare em 90°.', 'Abrir os cotovelos: eles ficam junto ao corpo para pegar o tríceps.'] },
+  paralela: { n: 'Mergulho assistido', g: 'Tríceps · peito', eq: 'Máquina de mergulho assistido',
+    steps: ['Na máquina de mergulho assistido, ajoelhe no apoio e segure as alças com os braços esticados, ombros para baixo.', 'O peso da máquina é a ajuda: quanto maior o número, mais fácil fica. Comece com a carga que você já usa (40 kg).', 'Desça dobrando os cotovelos até uns 90°, mantendo-os perto do corpo e o tronco o mais reto possível.', 'Empurre de volta até esticar os braços, sem soltar os ombros para a frente.'],
+    erros: ['Descer demais com os ombros caindo para a frente: pare em 90°.', 'Abrir os cotovelos: eles ficam junto ao corpo para pegar o tríceps.'],
+    dica: 'A foto mostra o mesmo movimento (mergulho nas barras). No seu treino, use a máquina assistida e anote o peso de ajuda.' },
   agach: { n: 'Agachamento livre', g: 'Pernas · glúteos', eq: 'Barra e rack',
     steps: ['Barra apoiada nas costas (trapézio), pés na largura dos ombros, pontas dos pés levemente abertas.', 'Respire fundo, trave o abdômen e comece levando o quadril para trás e para baixo.', 'Desça até as coxas ficarem paralelas ao chão (ou mais), joelhos acompanhando a direção dos pés.', 'Suba empurrando o chão com o pé inteiro, mantendo o peito aberto.'],
     erros: ['Joelhos caindo para dentro: empurre-os para fora, na direção dos pés.', 'Tirar o calcanhar do chão ou arredondar a lombar: baixe a carga e controle.'], dica: 'Nas séries pesadas use o suporte de segurança do rack.' },
@@ -668,13 +672,24 @@ const EXI = {
   prancha: { n: 'Prancha', g: 'Abdômen · core', eq: 'Peso do corpo',
     steps: ['Apoie antebraços e pontas dos pés no chão, cotovelos sob os ombros.', 'Mantenha o corpo reto, apertando abdômen e glúteos.', 'Olhe para o chão e respire normalmente durante o tempo da meta.'],
     erros: ['Quadril caindo (lombar sofre): contraia a barriga.', 'Quadril muito alto: alinhe ombros, quadril e calcanhares.'] },
+  elevlatpolia: { n: 'Elevação lateral na polia (unilateral)', g: 'Ombro (lateral)', eq: 'Polia baixa',
+    steps: ['Fique de lado para a polia baixa, com o cabo passando na frente do corpo. Segure a alça com a mão de fora (a mais longe da máquina).', 'Apoie a outra mão na estrutura, pés firmes, abdômen travado e uma leve flexão no cotovelo.', 'Suba o braço para o lado até a altura do ombro, como se despejasse uma jarra. Segure 1 segundo.', 'Desça devagar (2–3 s) até a mão voltar à frente da coxa. Termine a série e troque de lado.'],
+    erros: ['Usar impulso do tronco: diminua a carga.', 'Subir o ombro até a orelha: mantenha-o baixo.', 'Esticar o cotovelo demais ou ir acima da linha do ombro.'],
+    dica: 'A polia mantém tensão o tempo todo — um dos melhores exercícios para o deltoide lateral.' },
+  rotExt: { n: 'Rotação externa com elástico', g: 'Aquecimento · ombro (manguito)', eq: 'Elástico',
+    steps: ['Prenda o elástico na altura do cotovelo. Cotovelo colado à cintura e antebraço à frente do corpo.', 'Sem afastar o cotovelo, gire o antebraço para fora até ele ficar na linha do tronco.', 'Volte devagar. Faça 12–15 de cada lado, com carga bem leve.'],
+    erros: ['Afastar o cotovelo do corpo.', 'Usar carga alta: aqui o objetivo é aquecer, não forçar.'],
+    dica: 'Pode fazer na polia baixa, com o mesmo movimento.' },
+  rotExtCab: { n: 'Rotação externa na polia', g: 'Aquecimento · ombro (manguito)', eq: 'Polia baixa',
+    steps: ['Fique de lado para a polia, cotovelo colado à cintura (pode prender uma toalha entre o cotovelo e o corpo).', 'Segure a alça e gire o antebraço para fora, longe do tronco, sem mexer o cotovelo.', 'Volte devagar. Carga bem leve, 12–15 de cada lado.'],
+    erros: ['Girar o tronco para ajudar.', 'Carga alta demais para um aquecimento.'] },
 };
 // id do exercício no PLAN → chave do "como fazer"
-const DEMO_OF = { supino: 'supino', inclinado: 'inclinado', voador: 'voador', desenv: 'desenv', pushpress: 'pushpress', elevlat: 'elevlat', crucinv: 'crucinv', frances: 'frances', polia: 'polia', paralela: 'paralela',
+const DEMO_OF = { supino: 'supino', inclinado: 'inclinado', voador: 'voador', desenv: 'desenv', pushpress: 'pushpress', elevlat: 'elevlat', elevlatpolia: 'elevlatpolia', crucinv: 'crucinv', frances: 'frances', polia: 'polia', paralela: 'paralela',
   agach: 'agach', squat: 'squat', legpress: 'legpress', avanco3: 'avanco3', flexora: 'flexora', virilha: 'virilha', extensora: 'extensora', panturrilha: 'panturrilha', abs: 'abs',
   puxfrontal: 'puxfrontal', puxbaixa: 'puxbaixa', highrow: 'highrow', remadamaq: 'remadamaq', remadacurv: 'remadacurv', lombar: 'lombar', bicepsw: 'bicepsw', bicepspolia: 'bicepspolia', bicepsmaq: 'bicepsmaq', finger: 'finger',
   agach_f: 'agach', trapbar_f: 'trapbar', supino_f: 'supino', barrafixa_f: 'barrafixa', bulgaro_f: 'bulgaro' };
-const DEMO_CHECK = { inchworm: ['inchworm', 'bear'], mobquad: ['mobquad'], warmf: ['inchworm', 'mobquad'], finisher: ['frontsquat', 'pushpress', 'burpee'], cardio: ['escada'] };
+const DEMO_CHECK = { inchworm: ['inchworm', 'bear'], mobquad: ['mobquad'], warmf: ['inchworm', 'mobquad'], warma: ['rotExt', 'rotExtCab'], warmc: ['escapula'], finisher: ['frontsquat', 'pushpress', 'burpee'], cardio: ['escada'] };
 const DEMO_BARRA = ['hang', 'escapula', 'isometria', 'negativa', 'barrafixa', 'barrafixa'];
 const imgOf = k => { const x = EXI[k]; return x && !x.noimg ? (x.img || k) : null; };
 
@@ -763,7 +778,7 @@ function finish() {
   });
   if (!sets) return;
   const stage = Math.min(Dd.barra.stage, BARRA.length);
-  const bvals = (dr.barra || []).filter(r => r && r.done && num(r.v) != null).map(r => num(r.v));
+  const bvals = PLAN[W].barra ? (dr.barra || []).filter(r => r && r.done && num(r.v) != null).map(r => num(r.v)) : [];
   const nd = nowD(); const day = ymd(nd);
   const mins = dr.start ? Math.round((Date.now() - dr.start) / 60000) : null;
   const sess = { id: 's' + Date.now(), ts: nd.toISOString(), day, w: W, dur: mins != null && mins > 0 && mins <= 240 ? mins : null, ex, cardio: !!(dr.checks && dr.checks.cardio), barra: bvals.length ? { stage, vals: bvals } : null };
@@ -966,12 +981,16 @@ function viewTreino() {
     const open = !!ST.hOpen[e.id];
     const hist = open ? '<div>' + sg.H.slice().reverse().map(h => '<div class="hrow"><span>' + (h.d ? dmY(pd(h.d)) : 'sem data') + ' <span class="s ' + (h.src === 'app' ? 'a' : '') + '">· ' + SRC_L[h.src] + (h.src === 'nota' ? ' · ' + esc(h.txt) : h.src === 'app' ? ' · ' + esc(h.txt) : '') + '</span></span><b>' + (h.kg != null ? fk(h.kg) + ' kg' : '—') + '</b></div>').join('') + '</div>' : '';
     return '<div class="ex ' + (allDone ? 'done' : '') + '"><div class="h"><div class="num">' + nn() + '</div><div class="sp"><div class="nm">' + esc(e.n) + '</div><div class="mt"><span class="chip ' + (PRIOR.includes(e.g) ? 'red' : '') + '">' + esc(e.g) + '</span> ' + e.s + ' × ' + esc(e.r) + ' · descanso ' + restTxt(e.rest) + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + (dkey ? thumb(dkey, [dkey]) : '') + '</div>'
+      + (e.cue ? '<div class="cue"><b>Fique de olho</b>' + esc(e.cue) + '</div>' : '')
       + (badgeHtml(sg) ? '<div>' + badgeHtml(sg) + '</div>' : '') + '<div class="sug">' + esc(sg.txt) + '</div><div class="sets">' + rows + '</div><div class="info">' + esc(info) + '</div>'
       + '<button class="hl" data-a="hist" data-v="' + e.id + '"><span>Histórico de cargas · ' + sg.H.length + '</span><span>' + (open ? '−' : '+') + '</span></button>' + hist + '</div>';
   };
   const items = [];
-  if (P.warm === true) { items.push(checkItem('inchworm', 'Inchworm + bear crawl', '2 voltas · inchworm até prancha, bear crawl 10 m, volta', 'Aquecimento', 'Parte do aquecimento (~5 min com a mobilidade).')); items.push(checkItem('mobquad', 'Mobilidade de quadril (afundo + pombo no banco)', '1 × 1 min cada lado', 'Aquecimento', '')); }
+  if (P.warm === 'push') items.push(checkItem('warma', 'Rotação externa (elástico ou polia leve)', '2 × 12–15 cada lado · depois 1–2 séries leves do supino', 'Aquecimento', 'Aquecimento curto de empurrar: ombro primeiro, depois aquece o supino com carga leve.'));
+  else if (P.warm === 'legs') items.push(checkItem('mobquad', 'Mobilidade de quadril (afundo + pombo no banco)', '1 × 1 min cada lado · depois 1–2 séries leves do agachamento', 'Aquecimento', ''));
+  else if (P.warm === 'pull') items.push(checkItem('warmc', 'Ativação de escápula', '1–2 min · depois 1–2 séries leves da puxada', 'Aquecimento', 'A jornada da barra já entra no começo deste treino.'));
   else if (P.warm === 'light') items.push(checkItem('warmf', 'Aquecimento leve · 5 min', 'Inchworm + mobilidade de quadril · 1–2 séries leves do agachamento', 'Aquecimento', ''));
+  else if (P.warm === true) { items.push(checkItem('inchworm', 'Inchworm + bear crawl', '2 voltas · inchworm até prancha, bear crawl 10 m, volta', 'Aquecimento', 'Parte do aquecimento (~5 min com a mobilidade).')); items.push(checkItem('mobquad', 'Mobilidade de quadril (afundo + pombo no banco)', '1 × 1 min cada lado', 'Aquecimento', '')); }
   if (P.barra === 'start') items.push(barraItem());
   P.ex.forEach(e => items.push(liftItem(e)));
   if (P.barra === 'end') items.push(barraItem());
