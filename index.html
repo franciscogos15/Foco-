@@ -263,6 +263,13 @@ svg.ch{width:100%;height:auto;display:block}
 .gchip.ok{background:rgba(62,207,142,.15);color:var(--ok)}
 .gchip.miss{background:rgba(236,48,19,.16);color:var(--red2)}
 .gchip.now{background:rgba(236,48,19,.22);color:#fff}
+
+.ag-acts.duo{flex-direction:row;gap:8px}
+.ag-acts.duo .btn{flex:1}
+.btn.okb{border-color:var(--ok);color:var(--ok)}
+.gr[data-a]{width:100%;text-align:left;cursor:pointer;background:transparent;color:inherit;font:inherit;border:0;border-top:1px solid var(--line)}
+.grade .gr.head{cursor:default}
+.dh[data-a]{width:100%;text-align:left;cursor:pointer;background:transparent;color:inherit;border:0;display:flex;align-items:baseline;gap:8px;padding:12px 14px 4px}
 </style>
 </head><body>
 <div id="app"></div>
@@ -756,7 +763,7 @@ const compress = file => new Promise((res, rej) => {
 });
 
 // ── estado ──
-const ST = { tab: 'hoje', seg: 'cargas', semSeg: 'agenda', selW: null, evoW: 'A', evoEx: null, photos: [], viewer: null, summary: null, hOpen: {}, dOpen: {}, restEnd: null, restDur: 0, weekOff: 0, demo: null, toast: '', sumText: null,
+const ST = { tab: 'hoje', seg: 'cargas', semSeg: 'agenda', selW: null, evoW: 'A', evoEx: null, photos: [], viewer: null, summary: null, hOpen: {}, dOpen: {}, restEnd: null, restDur: 0, weekOff: 0, demo: null, toast: '', sumText: null, dayOpen: null, fillDay: null,
   data: loadData(), dieta: loadJ(KEY_DIETA, { days: {} }), corpo: loadJ(KEY_CORPO, { log: {} }), extra: loadJ(KEY_EXTRA, { pump: [] }) };
 const D = () => ST.data;
 function mut(fn) { const next = JSON.parse(JSON.stringify(ST.data)); fn(next); saveData(next); ST.data = next; render(); }
@@ -803,7 +810,7 @@ function finish() {
   if (!sets) return;
   const stage = Math.min(Dd.barra.stage, BARRA.length);
   const bvals = PLAN[W].barra ? (dr.barra || []).filter(r => r && r.done && num(r.v) != null).map(r => num(r.v)) : [];
-  const nd = nowD(); const day = ymd(nd);
+  const nd = nowD(); const day = ST.fillDay || ymd(nd);
   const mins = dr.start ? Math.round((Date.now() - dr.start) / 60000) : null;
   const sess = { id: 's' + Date.now(), ts: nd.toISOString(), day, w: W, dur: mins != null && mins > 0 && mins <= 240 ? mins : null, ex, cardio: !!(dr.checks && dr.checks.cardio), barra: bvals.length ? { stage, vals: bvals } : null };
   const prs = [], beat = [];
@@ -821,8 +828,8 @@ function finish() {
   }
   const S2 = Dd.sessions.concat([sess]);
   const ups = PLAN[W].ex.filter(e => ex[e.id]).map(e => ({ e, g: sugOf(e, S2, day) })).filter(o => o.g.k === 'up' || o.g.k === 'upq' || o.g.k === 'nivel').map(o => ({ t: o.e.n + (o.g.k === 'nivel' ? ' → próximo nível (menos ajuda)' : ' → ' + fk(o.g.kg) + ' kg' + (o.g.k === 'upq' ? ' (se sobrou 1–2 reps)' : '')) }));
-  ST.selW = null; ST.summary = { n: Dd.sessions.length + 1, w: W, dur: sess.dur, sets, vol, prs, beat, barraMsg, ups };
-  mut(d => { d.sessions.push(sess); delete d.drafts[W]; if (advance) { d.barra.done[stage] = day; d.barra.stage = stage + 1; } });
+  const fillDay = ST.fillDay; ST.selW = null; ST.fillDay = null; ST.summary = { n: Dd.sessions.length + 1, w: W, dur: sess.dur, sets, vol, prs, beat, barraMsg, ups };
+  mut(d => { if (fillDay) d.sessions = d.sessions.filter(s => !(s.day === day && s.w === W && isQuick(s))); d.sessions.push(sess); delete d.drafts[W]; if (advance) { d.barra.done[stage] = day; d.barra.stage = stage + 1; } });
   window.scrollTo(0, 0);
 }
 const BADGE = {
@@ -848,12 +855,12 @@ function extraNorm(e) {
   };
 }
 const G = () => extraNorm(ST.extra).grade;
-function mutExtra(fn) {
+function mutExtra(fn, keep) {
   const e = extraNorm(ST.extra);
   fn(e);
   saveJ(KEY_EXTRA, e);
   ST.extra = e;
-  render();
+  if (!keep) render();
 }
 function tplItems(d) { return planFor(d)[wdi(d)]; }
 function tplRequiredGym(d) { return tplItems(d).find(p => p.k === 'gym' && p.w && !p.opt) || null; }
@@ -875,8 +882,7 @@ function letterFor(d) {
     return v && PLAN[v] ? v : null;
   }
   const tmpl = tplRequiredGym(d);
-  const t0 = ymd(nowD());
-  if (k === t0 && tmpl && ORDER.includes(tmpl.w)) {
+  if (tmpl && ORDER.includes(tmpl.w)) {
     const y = addD(d, -1), yk = ymd(y);
     const ySess = D().sessions.filter(s => s.day === yk && ORDER.includes(s.w));
     if (ySess.length) {
@@ -960,7 +966,7 @@ function doSkipGym(key) {
   toast(to ? ('Treino ' + WL(w) + ' passou pra ' + niceDay(to)) : ('Treino ' + WL(w) + ' ficou pra próxima semana'));
 }
 function doSkipJiu(key) {
-  if (D().jiu.indexOf(key) >= 0) return;
+  if (D().jiu.indexOf(key) >= 0) mutKeep(d => { const i = d.jiu.indexOf(key); if (i >= 0) d.jiu.splice(i, 1); });
   mutExtra(e => { e.grade.missJiu[key] = true; });
   toast('Jiu marcado como faltou');
 }
@@ -984,6 +990,45 @@ function doUndoGym(key) {
 function doUndoJiu(key) {
   mutExtra(e => { delete e.grade.missJiu[key]; });
   toast('Beleza, jiu voltou pra agenda');
+}
+function isQuick(s) { return !!(s && s.quick && (!s.ex || !Object.keys(s.ex).length)); }
+function doMarkGym(key, w) {
+  w = w || letterFor(pd(key));
+  if (!w || !PLAN[w]) return;
+  if (D().sessions.some(s => s.day === key && s.w === w && !isQuick(s))) return;
+  mutExtra(e => {
+    if (w === 'F') delete e.grade.skipF[key];
+    else if (e.grade.skipGym[key] === w) delete e.grade.skipGym[key];
+    if (e.grade.assign[key] === '') e.grade.assign[key] = w;
+  }, true);
+  mut(d => {
+    d.sessions = d.sessions.filter(s => !(s.day === key && isQuick(s) && s.w === w));
+    d.sessions.push({ id: 'q' + Date.now(), ts: key + 'T15:00:00.000Z', day: key, w: w, dur: null, ex: {}, cardio: false, barra: null, quick: true });
+  });
+  toast('Treino ' + WL(w) + ' marcado como feito');
+}
+function doMissGym(key, w) {
+  w = w || letterFor(pd(key));
+  if (!w || !PLAN[w]) return;
+  if (D().sessions.some(s => s.day === key && s.w === w && !isQuick(s))) return;
+  mutKeep(d => { d.sessions = d.sessions.filter(s => !(s.day === key && isQuick(s) && s.w === w)); });
+  mutExtra(e => {
+    e.grade.undo.push({ key: key, kind: 'gym', ...snapGrade(e.grade) });
+    if (e.grade.undo.length > 20) e.grade.undo.shift();
+    if (w === 'F') e.grade.skipF[key] = true;
+    else e.grade.skipGym[key] = w;
+  });
+  toast('Treino ' + WL(w) + ' marcado como faltou');
+}
+function doUndoMarkGym(key, w) {
+  mut(d => { d.sessions = d.sessions.filter(s => !(s.day === key && isQuick(s) && (!w || s.w === w))); });
+  toast('Marcação desfeita');
+}
+function fillGym(key, w) {
+  if (!w || !PLAN[w]) return;
+  ST.fillDay = key; ST.selW = w; ST.tab = 'treino'; ST.dayOpen = null;
+  render(); window.scrollTo(0, 0);
+  toast('Lança as cargas do treino de ' + niceDay(key));
 }
 
 function icsEscape(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
@@ -1044,12 +1089,24 @@ function downloadIcs() {
 }
 
 // ───────── modelos de dia / semana ─────────
-function addGymActs(it, isToday, ds) {
-  if (it.done) return;
-  if (it.skipped) { it.undoAct = 'undoGym'; it.undoLabel = 'Desfazer'; return; }
+function addGymActs(it, isToday, past, ds) {
+  const q = it.w && ds.find(s => s.w === it.w && isQuick(s));
+  if (it.done) {
+    if (q) {
+      it.undoAct = 'undoMarkGym'; it.undoLabel = 'Desfazer';
+      it.fillAct = 'fillGym'; it.fillLabel = 'Lançar cargas';
+    }
+    return;
+  }
+  if (it.skipped || it.missed) { it.undoAct = 'undoGym'; it.undoLabel = 'Desfazer'; return; }
   if (isToday && it.w && ORDER.includes(it.w) && !ds.some(s => ORDER.includes(s.w))) {
     it.skipAct = 'skipGym';
     it.skipLabel = 'Não fiz o Treino ' + WL(it.w) + ' hoje';
+    return;
+  }
+  if (past && it.w && (ORDER.includes(it.w) || it.w === 'F')) {
+    it.fuiAct = 'markGym'; it.fuiLabel = 'Fui';
+    it.missAct = 'missGym'; it.missLabel = 'Não fui';
   }
 }
 function dayModel(d) {
@@ -1065,14 +1122,16 @@ function dayModel(d) {
     if (p.k === 'gym' && p.w && !p.opt) {
       if (!L) {
         const it = { p, kind: 'gym', t: skippedW ? ('Treino ' + WL(skippedW)) : p.t, s: moved ? ('Adiado pra ' + niceDay(moved)) : 'Sem musculação hoje', opt: false, w: skippedW || null, fut, past, key, toggle: null, done: false, label: '', skipped: !!skippedW, missed: !!skippedW, moved, extra: false };
-        addGymActs(it, isToday, ds);
+        addGymActs(it, isToday, past, ds);
         items.push(it); placedRequired = true; return;
       }
       const m = ds.filter(s => ORDER.includes(s.w));
       const done = m.length > 0; if (done) used += m.length;
       const showW = done ? m[m.length - 1].w : L;
-      const it = { p, kind: 'gym', t: 'Academia · ' + WL(showW), s: gymWhen(d, showW), opt: false, w: showW, fut, past, key, toggle: null, done, label: done ? ('Treino ' + m.map(s => WL(s.w)).join('+')) : '', skipped: false, missed: false, moved: null, extra: false };
-      addGymActs(it, isToday, ds);
+      const faltou = !done && !!skippedW && !moved;
+      const qdone = done && m.some(s => isQuick(s));
+      const it = { p, kind: 'gym', t: 'Academia · ' + WL(showW), s: faltou ? 'Não foi' : (qdone ? 'Feito (sem cargas)' : gymWhen(d, showW)), opt: false, w: showW, fut, past, key, toggle: null, done, label: done ? (qdone ? 'Feito (sem cargas)' : ('Treino ' + m.map(s => WL(s.w)).join('+'))) : '', skipped: faltou, missed: faltou, moved: null, extra: false, quick: qdone };
+      addGymActs(it, isToday, past, ds);
       items.push(it); placedRequired = true; return;
     }
     const it = { p, kind: p.k, t: p.t, s: p.s, opt: !!p.opt, w: p.w || null, fut, past, key, toggle: null, done: false, label: '', skipped: false, missed: false, moved: null, extra: false };
@@ -1082,11 +1141,13 @@ function dayModel(d) {
       it.toggle = (fut || it.missed) ? null : 'jiu';
       if (it.missed) { it.undoAct = 'undoJiu'; it.undoLabel = 'Desfazer'; }
       else if (!it.done && isToday) { it.skipAct = 'skipJiu'; it.skipLabel = 'Não fiz o jiu hoje'; }
+      else if (!it.done && past) { it.skipAct = 'skipJiu'; it.skipLabel = 'Não fui'; }
     } else if (p.k === 'gym') {
       if (p.w === 'F') {
         const m = ds.filter(s => s.w === 'F');
-        if (m.length) { it.done = true; it.label = 'Força feito'; used += m.length; }
-        if (gr.skipF[key] && !it.done) { it.skipped = true; it.missed = true; it.s = 'Pulou hoje'; }
+        if (m.length) { it.done = true; it.label = m.some(s => isQuick(s)) ? 'Feito (sem cargas)' : 'Força feito'; used += m.length; it.quick = m.some(s => isQuick(s)); if (it.quick) it.s = 'Feito (sem cargas)'; }
+        if (gr.skipF[key] && !it.done) { it.skipped = true; it.missed = true; it.s = 'Não foi'; }
+        addGymActs(it, isToday, past, ds);
       } else if (p.opt) { it.toggle = fut ? null : 'pump'; it.done = pump; }
       else if (ds.length) { it.done = true; it.label = 'Treino ' + ds.map(s => WL(s.w)).join('+'); used += ds.length; }
     }
@@ -1095,8 +1156,10 @@ function dayModel(d) {
   if (L && ORDER.includes(L) && !placedRequired) {
     const m = ds.filter(s => ORDER.includes(s.w));
     const done = m.length > 0; if (done) used += m.length;
-    const it = { kind: 'gym', t: 'Academia · ' + WL(L), s: gymWhen(d, L), opt: false, w: L, fut, past, key, toggle: null, done, label: done ? ('Treino ' + m.map(s => WL(s.w)).join('+')) : '', skipped: false, missed: false, moved: null, extra: false, added: true };
-    addGymActs(it, isToday, ds);
+    const faltou = !done && !!skippedW && !moved;
+    const qdone = done && m.some(s => isQuick(s));
+    const it = { kind: 'gym', t: 'Academia · ' + WL(L), s: faltou ? 'Não foi' : (qdone ? 'Feito (sem cargas)' : gymWhen(d, L)), opt: false, w: L, fut, past, key, toggle: null, done, label: done ? (qdone ? 'Feito (sem cargas)' : ('Treino ' + m.map(s => WL(s.w)).join('+'))) : '', skipped: faltou, missed: faltou, moved: null, extra: false, added: true, quick: qdone };
+    addGymActs(it, isToday, past, ds);
     const ix = items.findIndex(x => x.kind === 'gym' && x.opt);
     if (ix >= 0) items.splice(ix, 0, it); else items.push(it);
   }
@@ -1157,19 +1220,27 @@ const goalsHtml = ws => {
     : '<div class="goal"><div class="l">Jiu-jitsu</div><div class="n">' + ws.jiu + '</div></div>';
   return '<div class="goals">' + g + j + '</div>';
 };
+function itemBtns(it) {
+  const dw = it.w ? ' data-w="' + esc(it.w) + '"' : '';
+  let acts = '';
+  if (it.fuiAct) acts += '<button class="btn skip okb" data-a="' + it.fuiAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.fuiLabel) + '</button>';
+  if (it.missAct) acts += '<button class="btn skip" data-a="' + it.missAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.missLabel) + '</button>';
+  if (it.fillAct) acts += '<button class="btn skip" data-a="' + it.fillAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.fillLabel) + '</button>';
+  if (it.skipAct) acts += '<button class="btn skip" data-a="' + it.skipAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.skipLabel) + '</button>';
+  if (it.undoAct) acts += '<button class="btn undo" data-a="' + it.undoAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.undoLabel) + '</button>';
+  return acts;
+}
 function agendaRow(it) {
   const ic = it.kind === 'jiu' ? '<div class="ic j">柔</div>' : it.kind === 'gym' ? '<div class="ic g">' + (it.w ? esc(it.w) : '+') + '</div>' : '<div class="ic">z</div>';
   let right = '';
-  if (it.toggle) right = '<button class="btn ' + (it.done ? 'on' : '') + '" data-a="' + (it.toggle === 'jiu' ? 'jiu' : 'pump') + '" data-v="' + it.key + '">' + (it.done ? svg('check', 18) + 'Fui' : 'Marcar') + '</button>';
+  if (it.toggle) right = '<button class="btn ' + (it.done ? 'on' : '') + '" data-a="' + (it.toggle === 'jiu' ? 'jiu' : 'pump') + '" data-v="' + it.key + '">' + (it.done ? svg('check', 18) + 'Fui' : 'Fui') + '</button>';
   else if (it.kind === 'gym' && it.done) right = '<span class="st">✓ ' + esc(it.label) + '</span>';
-  else if (it.kind === 'gym' && it.skipped) right = '<span class="st miss faltou">adiado</span>';
-  else if (it.kind === 'jiu' && it.missed) right = '<span class="st miss faltou">faltou</span>';
-  else if (it.kind === 'gym' && it.past && !it.opt) right = '<span class="st miss">não registrado</span>';
+  else if (it.kind === 'gym' && it.moved) right = '<span class="st miss faltou">adiado</span>';
+  else if ((it.kind === 'gym' || it.kind === 'jiu') && (it.skipped || it.missed)) right = '<span class="st miss faltou">faltou</span>';
   else if (it.kind === 'jiu' && it.fut) right = '<span class="xs mu">em breve</span>';
-  let acts = '';
-  if (it.skipAct) acts += '<button class="btn skip" data-a="' + it.skipAct + '" data-v="' + it.key + '">' + esc(it.skipLabel) + '</button>';
-  if (it.undoAct) acts += '<button class="btn undo" data-a="' + it.undoAct + '" data-v="' + it.key + '">' + esc(it.undoLabel) + '</button>';
-  const actsHtml = acts ? '<div class="ag-acts">' + acts + '</div>' : '';
+  const acts = itemBtns(it);
+  const duo = (it.fuiAct && it.missAct && !it.skipAct && !it.fillAct) ? ' duo' : '';
+  const actsHtml = acts ? '<div class="ag-acts' + duo + '">' + acts + '</div>' : '';
   return '<div class="ag' + (it.opt ? ' opt' : '') + (acts ? ' wrap' : '') + (it.skipped || it.missed ? ' is-miss' : '') + '">' + ic + '<div class="sp"><div class="t">' + esc(it.t) + '</div><div class="s">' + esc(it.s) + '</div></div>' + right + actsHtml + '</div>';
 }
 function faseCard(open) {
@@ -1245,15 +1316,22 @@ function viewGrade(m0, ws) {
       const cls = j.done ? 'ok' : (j.missed ? 'miss' : (M.isToday ? 'now' : ''));
       return '<span class="gchip ' + cls + '">' + esc(st) + '</span>';
     }).join('') : '<span class="mu">—</span>';
-    return '<div class="gr' + (M.isToday ? ' today' : '') + '"><div class="gd"><b>' + WD[i] + '</b><span>' + M.d.getDate() + ' ' + MES[M.d.getMonth()] + '</span></div><div class="gc">' + gymTxt + '</div><div class="gc">' + jiuTxt + '</div></div>';
+    return '<button type="button" class="gr' + (M.isToday ? ' today' : '') + '" data-a="openDay" data-v="' + M.key + '"><div class="gd"><b>' + WD[i] + '</b><span>' + M.d.getDate() + ' ' + MES[M.d.getMonth()] + '</span></div><div class="gc">' + gymTxt + '</div><div class="gc">' + jiuTxt + '</div></button>';
   }).join('');
   const ics = '<button class="btn skip" data-a="ics">Lembrete no iPhone · alerta 1h antes</button>';
-  return ics + '<div class="grade">' + head + rows + '</div>';
+  return ics + '<div class="grade">' + head + rows + '</div><div class="xs mu">Toque no dia pra marcar Fui ou Não fui.</div>';
+}
+
+function daySheet() {
+  if (!ST.dayOpen) return '';
+  const d = pd(ST.dayOpen); const M = dayModel(d);
+  const when = WD[wdi(d)] + ' ' + dm(d) + (M.isToday ? ' · hoje' : (M.past ? ' · passou' : ''));
+  return '<div class="ov" data-a="closeDay"><div class="sheet" role="dialog" aria-label="Dia"><div class="sh"><div><div class="kick">Agenda do dia</div><div class="hd" style="font-size:28px;margin-top:4px">' + esc(when) + '</div></div><button class="x-btn" data-a="closeDay" aria-label="Fechar">' + svg('x') + '</button></div><div class="bd">' + (M.items.length ? '<div class="card flat">' + M.items.map(agendaRow).join('') + '</div>' : '<div class="sm mu">Nada nesse dia.</div>') + '</div></div></div>';
 }
 function viewSemana() {
   const now = nowD(), m0 = addD(mon(now), ST.weekOff * 7), m1 = addD(m0, 6); const ws = weekStats(m0); const idx = weekIdx(m0); const ph = phaseWeek(m0);
   const days = WD.map((wd, i) => dayModel(addD(m0, i)));
-  const dayHtml = days.map((M, i) => '<div class="day ' + (M.isToday ? 'today' : '') + '"><div class="dh"><b>' + WD[i] + '</b><span>' + dm(M.d) + (M.isToday ? ' · hoje' : '') + '</span></div>' + M.items.map(agendaRow).join('') + '</div>').join('');
+  const dayHtml = days.map((M, i) => '<div class="day ' + (M.isToday ? 'today' : '') + '"><button type="button" class="dh" data-a="openDay" data-v="' + M.key + '"><b>' + WD[i] + '</b><span>' + dm(M.d) + (M.isToday ? ' · hoje' : '') + '</span></button>' + M.items.map(agendaRow).join('') + '</div>').join('');
   const nav = '<div class="wk"><button class="nav" data-a="wk" data-v="-1" aria-label="Semana anterior">‹</button><div style="text-align:center"><div class="hd" style="font-size:26px">' + esc(dm(m0) + ' – ' + dm(m1)) + '</div><div class="xs mu" style="margin-top:4px">' + (idx >= 0 && idx <= 10 ? 'S' + idx + ' · ' : '') + (ph ? 'Fase ' + ph.id + ' · ' + esc(ph.short) : 'rotina do semestre') + (ST.weekOff === 0 ? ' · esta semana' : '') + '</div></div><button class="nav" data-a="wk" data-v="1" aria-label="Próxima semana">›</button></div>';
   const segs = '<div class="seg"><button data-a="semSeg" data-v="agenda" class="' + (ST.semSeg !== 'grade' ? 'on' : '') + '">Agenda</button><button data-a="semSeg" data-v="grade" class="' + (ST.semSeg === 'grade' ? 'on' : '') + '">Grade</button></div>';
   if (ST.semSeg === 'grade') return '<main>' + nav + segs + goalsHtml(ws) + viewGrade(m0, ws) + '</main>';
@@ -1321,7 +1399,8 @@ function viewTreino() {
   if (P.cardio !== false) items.push(checkItem('cardio', 'Cárdio na escada', '400 kcal · só se não tiver jiu no dia', 'Cárdio', jiuToday ? 'Hoje tem jiu — pode pular.' : 'Se fez o finalizador, pode encurtar a escada.'));
   const mins = dr && dr.start ? Math.max(0, Math.round((Date.now() - dr.start) / 60000)) : null;
   const wtabs = '<div class="wtabs">' + TABS.map(L => '<button class="wtab ' + (L === W ? 'on' : '') + '" data-a="selW" data-v="' + L + '"><b>' + (L === 'F' ? 'F' : L) + '</b><span>' + (L === 'F' ? 'Força' : esc(PLAN[L].short.split(' · ')[0])) + '</span>' + (Dd.drafts && Dd.drafts[L] ? '<i>Aberto</i>' : L === nw ? '<i>Próximo</i>' : '') + '</button>').join('') + '</div>';
-  const head = '<div class="card"><div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div></div>';
+  const fillNote = ST.fillDay ? '<div class="chip red" style="margin-bottom:8px">Registrando ' + esc(niceDay(ST.fillDay)) + '</div>' : '';
+  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div></div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button></div>';
   return '<main>' + wtabs + head + faseCard(false) + quick + items.join('') + fin + '</main>';
@@ -1458,18 +1537,18 @@ function render() {
   const ctx = ST.tab === 'hoje' ? WDL[wdi(now)] + ', ' + dm(now) : ST.tab === 'treino' ? 'Treino' : ST.tab === 'semana' ? 'Semana' : ST.tab === 'dieta' ? 'Dieta' : Dd.sessions.length + (Dd.sessions.length === 1 ? ' treino' : ' treinos');
   const body = ST.tab === 'hoje' ? viewHoje() : ST.tab === 'treino' ? viewTreino() : ST.tab === 'semana' ? viewSemana() : ST.tab === 'dieta' ? viewDieta() : viewEvolucao();
   const A = document.getElementById('app');
-  A.innerHTML = '<div class="app">' + header(ctx) + body + '</div>' + tabBar() + restHtml() + demoSheet() + summaryModal() + viewerHtml() + (ST.toast ? '<div class="toast">' + esc(ST.toast) + '</div>' : '');
-  document.body.classList.toggle('lock', !!(ST.demo || ST.summary || ST.viewer));
+  A.innerHTML = '<div class="app">' + header(ctx) + body + '</div>' + tabBar() + restHtml() + demoSheet() + daySheet() + summaryModal() + viewerHtml() + (ST.toast ? '<div class="toast">' + esc(ST.toast) + '</div>' : '');
+  document.body.classList.toggle('lock', !!(ST.demo || ST.summary || ST.viewer || ST.dayOpen));
   if (!ST._noScroll) window.scrollTo(0, y); ST._noScroll = false;
 }
 
 // ───────── eventos ─────────
 const ACT = {
   tab(v) { ST.tab = v; ST.sumText = null; render(); window.scrollTo(0, 0); },
-  startW(v) { ST.tab = 'treino'; ST.selW = v; render(); window.scrollTo(0, 0); },
+  startW(v) { ST.tab = 'treino'; ST.selW = v; ST.fillDay = null; render(); window.scrollTo(0, 0); },
   selW(v) { ST.selW = v; render(); },
   hideTip() { mut(d => { d.tipOff = true; }); },
-  jiu(v) { mut(d => { const i = d.jiu.indexOf(v); if (i >= 0) d.jiu.splice(i, 1); else d.jiu.push(v); }); },
+  jiu(v) { mutKeep(d => { const i = d.jiu.indexOf(v); if (i >= 0) d.jiu.splice(i, 1); else d.jiu.push(v); }); mutExtra(e => { if (D().jiu.indexOf(v) >= 0) delete e.grade.missJiu[v]; }); },
   pump(v) { const e = JSON.parse(JSON.stringify(ST.extra)); e.pump = e.pump || []; const i = e.pump.indexOf(v); if (i >= 0) e.pump.splice(i, 1); else e.pump.push(v); saveJ(KEY_EXTRA, e); ST.extra = e; render(); },
   wk(v) { ST.weekOff += parseInt(v, 10); ST.sumText = null; render(); },
   semSeg(v) { ST.semSeg = v; render(); window.scrollTo(0, 0); },
@@ -1478,6 +1557,12 @@ const ACT = {
   undoGym(v) { doUndoGym(v); },
   undoJiu(v) { doUndoJiu(v); },
   ics() { downloadIcs(); },
+  markGym(v, el) { doMarkGym(v, el && el.dataset.w); },
+  missGym(v, el) { doMissGym(v, el && el.dataset.w); },
+  undoMarkGym(v, el) { doUndoMarkGym(v, el && el.dataset.w); },
+  fillGym(v, el) { fillGym(v, el && el.dataset.w); },
+  openDay(v) { ST.dayOpen = v; render(); },
+  closeDay() { ST.dayOpen = null; render(); },
   async copySum(v) { const t = weekSummaryText(pd(v)); ST.sumText = t; const ok = await copyText(t); render(); toast(ok ? 'Resumo copiado! Cole no chat 💪' : 'Segure o texto abaixo pra copiar'); },
   demo(v) { ST.demo = { keys: v.split(','), i: 0 }; render(); },
   demoI(v) { ST.demo.i = parseInt(v, 10); render(); const s = document.querySelector('.sheet'); if (s) s.scrollTop = 0; },

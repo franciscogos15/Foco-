@@ -1,0 +1,1683 @@
+{
+  "version": 1,
+  "tz": "America/Sao_Paulo",
+  "url": "https://franciscogos15.github.io/Foco-/",
+  "from": "2026-11-23",
+  "to": "2027-02-08",
+  "generated": "2026-12-05T00:50:57-03:00",
+  "meta": {
+    "musculacao": 4,
+    "jiu": 5,
+    "note": "Metas semanais das férias. Força de sábado e pump de quarta são opcionais e não entram na meta 4."
+  },
+  "trip": {
+    "from": "2026-12-20",
+    "to": "2027-01-08"
+  },
+  "vacation": {
+    "from": "2026-11-23",
+    "to": "2027-02-08"
+  },
+  "days": {
+    "2026-11-23": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-11-24": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-11-25": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-11-26": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-11-27": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-11-28": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-11-29": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2026-11-30": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-01": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-02": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-03": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-04": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-05": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-06": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2026-12-07": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-08": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-09": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-10": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-11": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-12": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-13": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2026-12-14": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-15": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-16": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-17": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-18": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-19": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2026-12-20": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Base",
+      "phaseId": 1,
+      "phaseName": "Fase 1 · Base e hipertrofia",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": "viagem"
+    },
+    "2026-12-21": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-22": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-23": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-24": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-25": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-26": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-27": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": "viagem"
+    },
+    "2026-12-28": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-29": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-30": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2026-12-31": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-01": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-02": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-03": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": "viagem"
+    },
+    "2027-01-04": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-05": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-06": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-07": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-08": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": "viagem"
+    },
+    "2027-01-09": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-10": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Manutenção",
+      "phaseId": 2,
+      "phaseName": "Fase 2 · Manutenção (possível viagem BA)",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-01-11": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-12": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-13": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-14": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-15": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-16": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-17": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-01-18": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-19": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-20": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-21": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-22": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-23": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-24": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-01-25": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-26": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-27": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-28": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-29": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-30": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-01-31": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Intensificação",
+      "phaseId": 3,
+      "phaseName": "Fase 3 · Intensificação",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-02-01": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-02": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-03": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": null,
+      "pump": {
+        "name": "Pump extra · braço e ombro",
+        "short": "Pump",
+        "label": "PUMP EXTRA",
+        "time": "17h–18h",
+        "optional": true
+      },
+      "jiu": {
+        "yes": true,
+        "time": "11h",
+        "name": "Jiu-jitsu · No-Gi"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-04": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": {
+        "letter": "C",
+        "name": "Costas, bíceps e antebraço",
+        "short": "Costas",
+        "label": "TREINO C · COSTAS",
+        "time": "9h–10h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-05": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": {
+        "letter": "A",
+        "name": "Peito, ombro e tríceps",
+        "short": "Peito",
+        "label": "TREINO A · PEITO",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "19h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-06": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": {
+        "letter": "F",
+        "name": "Força · corpo todo",
+        "short": "Força",
+        "label": "TREINO FORÇA",
+        "optional": true,
+        "time": "9h–10h"
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu · Adulto"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-07": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-02-08": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Deload",
+      "phaseId": 4,
+      "phaseName": "Fase 4 · Deload e re-teste",
+      "workout": {
+        "letter": "B",
+        "name": "Pernas e abdômen",
+        "short": "Pernas",
+        "label": "TREINO B · PERNAS",
+        "time": "10h–11h15",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    }
+  }
+}
