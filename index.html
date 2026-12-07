@@ -277,6 +277,7 @@ svg.ch{width:100%;height:auto;display:block}
 
 // Gerado de treino.xlsx (abas Treino A/B/C) — ficha + "QTD peso do treino anterior".
 // v5.1: Treino A enxuto (sem push press, finisher e barra). Barra só no C. Mobilidade no B.
+// v5.4: Treino B sem avanço em 3 direções e sem finisher (contagem regressiva). Finisher fica só no C.
 const PLAN = {
   A: { title: 'Peito, ombro e tríceps', short: 'Peito · ombro · tríceps', barra: null, warm: 'push', finisher: false, ex: [
     {"id": "supino", "n": "Supino reto", "g": "Peito", "s": 4, "r": "8–12", "lo": 8, "hi": 12, "kg": 15, "rest": 120, "eq": "barra", "ref": [[null, 15]]},
@@ -290,11 +291,10 @@ const PLAN = {
     {"id": "polia", "n": "Tríceps polia", "g": "Tríceps", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 21.5, "rest": 60, "eq": "polia", "ref": [[null, 21.5]]},
     {"id": "paralela", "n": "Mergulho assistido", "g": "Tríceps", "s": 3, "r": "falha", "lo": null, "hi": null, "kg": 40, "rest": 90, "eq": "maq", "ph": 10, "tot": 36, "ref": [[null, 40]], "note": "o kg é o peso de ajuda"},
   ] },
-  B: { title: 'Pernas e abdômen', short: 'Pernas · abdômen', barra: null, warm: 'legs', finisher: true, ex: [
+  B: { title: 'Pernas e abdômen', short: 'Pernas · abdômen', barra: null, warm: 'legs', finisher: false, ex: [
     {"id": "agach", "n": "Agachamento livre", "g": "Pernas", "s": 4, "r": "6–8", "lo": 6, "hi": 8, "kg": 50, "rest": 90, "eq": "barra", "ref": [["2025-12-30", 50]]},
     {"id": "squat", "n": "Squat", "g": "Pernas", "s": 3, "r": "12", "lo": 12, "hi": 12, "kg": 180, "rest": 90, "eq": "maq", "ref": [["2026-01-07", 140], [null, 180]]},
     {"id": "legpress", "n": "Leg press máquina", "g": "Pernas", "s": 4, "r": "10–12", "lo": 10, "hi": 12, "kg": 85, "rest": 60, "eq": "maq", "ref": [["2025-02-09", 85]]},
-    {"id": "avanco3", "n": "Avanço em 3 direções (frente, lado, diagonal)", "g": "Pernas", "s": 3, "r": "8–10 cada lado", "lo": 8, "hi": 10, "kg": null, "rest": 60, "eq": "db", "ref": [], "note": "definir no 1º treino"},
     {"id": "flexora", "n": "Cadeira flexora", "g": "Posterior", "s": 3, "r": "12", "lo": 12, "hi": 12, "kg": 80, "rest": 60, "eq": "maq", "ref": [["2025-12-30", 80]]},
     {"id": "virilha", "n": "Máquina virilha", "g": "Adutores", "s": 3, "r": "12", "lo": 12, "hi": 12, "kg": 105, "rest": 60, "eq": "maq", "ref": [["2026-01-07", 105]]},
     {"id": "extensora", "n": "Extensora", "g": "Quadríceps", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 77.5, "rest": 30, "eq": "maq", "note": "última com dropset", "ref": [["2026-01-26", 77.5]]},
