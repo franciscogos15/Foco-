@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Leituras TCC">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121317" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Leituras de férias do TCC</title>
+<meta name="claude:search" content="Planner interativo de leituras de férias para um TCC de Direito, de dezembro a janeiro, dividido em seis semanas. A pessoa marca leituras e fichamentos como feitos, vê a semana atual e a barra de progresso dos itens obrigatórios. Visual limpo, branco com vermelho e uma faixa celeste para a semana de viagem, parecido com um app de hábitos ou checklist de estudos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo, de estudo, como um bom app de hábitos; nada de enfeite.
+   IDEA: a ficha de leitura da biblioteca, virada app: cada fonte é uma linha que se carimba.
+   PICTURE: o cartão "Hoje" com a régua das 6 semanas (a viagem em celeste) e o marcador do dia.
+   COLOUR and TYPE: branco, tinta quase preta, vermelho Mackenzie de acento, celeste argentino na viagem; Figtree + Newsreader itálico nas referências.
+   LAYOUT: coluna única de até 760px, filtros e seções numa linha rolável, semanas como blocos. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121317);--card:light-dark(#f6f6f4,#1c1d22);--ink:light-dark(#17181c,#ecebe7);--mut:light-dark(#5d6069,#a3a5ad);
+--line:light-dark(#e3e3df,#2c2e35);--red:light-dark(#b8102b,#ff6b7f);--redbg:light-dark(#fbe9ec,#3a1a20);
+--sky:light-dark(#3d8fd1,#7cbcf0);--skybg:light-dark(#e6f2fb,#15283a);--ok:light-dark(#1d7a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}
+.wrap{max-width:760px;margin:0 auto;padding:calc(clamp(20px,4vw,40px) + env(safe-area-inset-top)) max(4vw,16px,env(safe-area-inset-right)) calc(80px + env(safe-area-inset-bottom)) max(4vw,16px,env(safe-area-inset-left))}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+.hoje{background:var(--card);border-radius:20px;padding:20px clamp(16px,3vw,26px);margin-bottom:18px}
+.hoje .lbl{font-size:13px;color:var(--mut);font-weight:600}
+.hoje h2{font-size:24px;line-height:1.15;margin:4px 0 4px}
+.hoje p{margin:6px 0}
+.trip{background:var(--skybg);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:15px;margin:10px 0 0}
+.ruler{display:flex;gap:3px;margin:18px 0 6px;position:relative}
+.seg{height:38px;border-radius:8px;background:light-dark(#e9e9e5,#2a2c33);border:0;padding:0;cursor:pointer;position:relative;font:600 12px Figtree,sans-serif;color:var(--mut)}
+.seg.trp{background:var(--skybg);color:var(--sky)}
+.seg.now{outline:2px solid var(--red);outline-offset:1px;color:var(--ink)}
+.seg i{position:absolute;left:0;bottom:0;height:4px;background:var(--red);border-radius:0 0 0 8px;max-width:100%}
+.mark{position:absolute;top:-7px;width:2px;height:52px;background:var(--red);border-radius:2px;pointer-events:none}
+.mark::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.rlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.next{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:12px;margin-top:12px}
+.prog{margin:22px 0 10px}
+.prog .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prog b{font-size:28px}.prog span{color:var(--mut);font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar div{height:100%;background:var(--red);border-radius:6px;transition:width .4s}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 14px;font:500 14px Figtree,sans-serif;min-height:40px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none;background:var(--bg)}
+.nav::-webkit-scrollbar{display:none}.nav a{flex:none}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+section{margin-top:34px}
+section>h2{font-size:22px;line-height:1.2;margin:0 0 2px}
+.dates{color:var(--mut);font-size:14px;margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.now-tag{background:var(--red);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.trip-tag{background:var(--skybg);color:var(--sky);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.intro{border-left:3px solid var(--line);padding:2px 0 2px 12px;color:var(--mut);font-size:15px;margin:0 0 12px}
+.it{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.it:last-child{border-bottom:1px solid var(--line)}
+.ck{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--mut);background:transparent;cursor:pointer;display:grid;place-items:center;padding:0;margin-top:2px}
+.ck svg{width:16px;height:16px;opacity:0}
+.ck[aria-checked=true]{background:var(--red);border-color:var(--red)}
+.ck[aria-checked=true] svg{opacity:1}
+.ck.opt[aria-checked=true]{background:var(--mut);border-color:var(--mut)}
+.ck:focus-visible,.chip:focus-visible,.sm:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.tg{font-size:12px;font-weight:600;border-radius:6px;padding:0 7px;line-height:20px}
+.tg.ob{color:var(--red);background:var(--redbg)}.tg.op{color:var(--mut);background:var(--card)}
+.tg.fi{color:var(--ink);background:var(--card)}.tg.ur{color:#fff;background:var(--red)}
+.ti{font-weight:600;line-height:1.35}
+.ti.ref{font:400 17px/1.4 Newsreader,Georgia,serif;font-weight:500}
+.done .ti{text-decoration:line-through;text-decoration-color:var(--mut);color:var(--mut)}
+.nt{color:var(--mut);font-size:14.5px;margin-top:4px}
+details.more summary{cursor:pointer;color:var(--ink);font-size:14px;font-weight:500;margin-top:4px;min-height:32px;display:flex;align-items:center}
+details.more p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lk{font-size:14px;font-weight:500;display:inline-flex;align-items:center;min-height:32px}
+.sm{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;font:500 13px Figtree,sans-serif;min-height:34px;cursor:pointer}
+.sm[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:10px;margin:12px 0}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.gold{background:var(--redbg);border-radius:14px;padding:12px 14px;margin:14px 0}
+pre{background:var(--card);border-radius:14px;padding:14px;white-space:pre-wrap;font:14px/1.6 Figtree,sans-serif;margin:8px 0 0;overflow-x:auto}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+ul.plain{padding-left:18px;margin:6px 0}ul.plain li{margin:3px 0}
+.foot{margin-top:40px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);padding-top:14px}
+.hide{display:none!important}
+.empty{color:var(--mut);font-size:14.5px;padding:12px 0}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+@media(max-width:600px){.seg{font-size:11px;height:34px}.mark{height:48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Leituras de férias do TCC</h1>
+<p class="sub">07/12/2026 a 31/01/2027 · versão 2 · 45 a 60 minutos, 5 dias por semana (3 sessões já valem se o estágio apertar)</p>
+
+<div class="hoje" id="hoje"></div>
+
+<div class="prog">
+<div class="row"><div><b id="pnum">0/12</b> <span>itens obrigatórios feitos</span></div><span id="ppct">0%</span></div>
+<div class="bar"><div id="pbar" style="width:0"></div></div>
+<p class="sub" style="margin:6px 0 0;font-size:13px">Contam o setup do Zotero, Schoueri/Galdino, Simão/Vianna, a Portaria, o Arla, o comparado (EStG e Treas. Reg.) e os fichamentos obrigatórios, inclusive o roteiro do cap. 2. Opcionais e livros da biblioteca ficam de fora.</p>
+</div>
+
+<div class="tools" role="group" aria-label="Filtro">
+<button class="chip" data-f="all" aria-pressed="true">Todas</button>
+<button class="chip" data-f="pend" aria-pressed="false">Pendentes</button>
+<button class="chip" data-f="done" aria-pressed="false">Feitas</button>
+<button class="chip" id="optbtn" aria-pressed="false">Esconder opcionais</button>
+</div>
+<nav class="nav" id="nav"></nav>
+
+<div id="secs"></div>
+
+<p class="foot" id="sync">Progresso salvo neste aparelho.</p>
+</div>
+
+<script>
+{
+const W=[
+{k:'s1',n:'Semana 1',a:'2026-12-07',b:'2026-12-13',lab:'07 a 13/12',intro:'Semana suave, para retomar o ritmo. Segunda a sexta. Os 45–60 minutos de segunda cabem nos primeiros 30 minutos do Zotero e numa relida rápida do método. Depois, um PDF curto e de alto rendimento. 05 e 06/12 permanecem de folga.'},
+{k:'s2',n:'Semana 2',a:'2026-12-14',b:'2026-12-19',lab:'14 a 19/12',tag:'último trecho antes da viagem',intro:'Segunda a sábado, ainda em casa. Aqui entra o e-book prioritário do cap. 2, que pede um pouco mais de atenção (melhor no computador do que no celular). Em 20/12 começa a viagem: a partir daí, só leitura leve e digital.'},
+{k:'s3',n:'Semana 3',a:'2026-12-20',b:'2027-01-08',lab:'20/12 a 08/01',trip:1,tag:'viagem (leve)',intro:'Argentina: só fontes digitais, que cabem no celular, e carga mais leve. 24–25/12 e 31/12–01/01 ficam quase de folga — no máximo reler o quadro de rubricas. A volta é em 08/01; as leituras mais pesadas recomeçam em 09/01.'},
+{k:'s4',n:'Semana 4',a:'2027-01-09',b:'2027-01-15',lab:'09 a 15/01',intro:'Volta da Argentina: recomeço com artigos digitais do cap. 3. Todos os itens abaixo são opcionais, mas se só couber um, comece pelo Moreira/Antunes (completa a referência MOREIRA que está incompleta no projeto). Mariz, o restante do Adamy e o Tipke/Lang continuam no bloco da biblioteca.'},
+{k:'s5',n:'Semana 5',a:'2027-01-16',b:'2027-01-22',lab:'16 a 22/01',intro:'Duas leituras curtas de comparado (Alemanha e EUA), digitais, já com calma depois da viagem.'},
+{k:'s6',n:'Semana 6',a:'2027-01-23',b:'2027-01-31',lab:'23 a 31/01',intro:'2 a 3 sessões de síntese. Sem fonte nova pesada: o objetivo é chegar em fevereiro com um roteiro para escrever o cap. 2. 25/01 é feriado municipal em São Paulo (calendário da UPM); se for folgar, concentre as sessões nos outros dias.'}
+];
+const SCH='https://schiefler.adv.br/';
+// k: ler | fich | tarefa ; o: opcional ; r: título é referência ; f: tem "fichamento feito" ; u: mais urgente
+const I=[
+{id:'s1-zotero',w:'s1',k:'tarefa',t:'Configurar o Zotero (checklist dos primeiros 30 minutos) e reler o método da Parte A',n:'Alimenta o modo de trabalhar daqui até janeiro (e na escrita, em 2027). Não é leitura de doutrina. É o setup da semana 1, para a primeira fonte já nascer no Zotero, com nota filha.',go:'#zotero',gol:'Ver método e Zotero'},
+{id:'s1-schoueri',w:'s1',k:'ler',r:1,f:1,t:'SCHOUERI, Luís Eduardo; GALDINO, Guilherme. Dedutibilidade de despesas com atividades ilícitas. In: ADAMY, Pedro Augustin; FERREIRA NETO, Arthur M.; FOLLONI, André (coord.). Tributação do ilícito. São Paulo: Malheiros, 2018.',n:'Alimenta 3.6, e também 3.3 e 3.4 se o texto indicar. É o capítulo que a lista manda ler primeiro no volume Tributação do ilícito. Leitura de alto rendimento, em PDF, sem depender da biblioteca. Não substitui o restante da coletânea, que fica no bloco Quando o Mackenzie abrir.',l:['https://schoueri.com.br/wp-content/uploads/2020/10/LES-e-GSG-Dedutibilidade-de-despesas-com-atividades-ili%CC%81citas.pdf','PDF no site de Schoueri']},
+{id:'s1-fich',w:'s1',k:'fich',t:'Tese central de Schoueri e Galdino sobre a dedutibilidade de despesas com atividades ilícitas; 2 ou 3 citações com página; e onde isso entra no cap. 3'},
+
+{id:'s2-simao',w:'s2',k:'ler',r:1,f:1,t:'SIMÃO, Valdir Moysés; VIANNA, Marcelo Pontes. O acordo de leniência na Lei Anticorrupção: histórico, desafios e perspectivas. Trevisan, 2017.',n:'Alimenta 2.1. E-book. Só as partes sobre o acordo de leniência da Lei Anticorrupção ligadas ao cap. 2; localizar pelo sumário do livro. Não ler o livro inteiro.'},
+{id:'s2-guia',w:'s2',k:'ler',o:1,f:1,t:'Se sobrar sessão: CGU, Guia do Programa de Leniência Anticorrupção, 2. ed., jun. 2026 — só redução da multa (até 2/3), faixa do perdimento e o rito atualizado',n:'Alimenta 2.1 a 2.4. Sessão opcional. Preferir o PDF oficial da CGU, que a lista de complementos não linka. Se não der tempo antes da viagem, pode ficar para depois de 09/01 ou, se preferir algo curto no celular, para a própria viagem.',l:[SCH+'cgu-publica-a-2a-edicao-do-guia-do-programa-de-leniencia-anticorrupcao-o-que-muda-para-as-empresas/','Comentário do Schiefler Advocacia (não é o texto oficial)']},
+{id:'s2-manual',w:'s2',k:'ler',o:1,f:1,t:'CGU, Manual de Responsabilização de Entes Privados, 3. ed., jun. 2026 — só dosimetria da multa no Decreto n. 11.129/2022 e a cooperação CGU/AGU/MPF/TCU',n:'Alimenta 2.1 e 2.2. Sessão opcional. Preferir o manual oficial da CGU, que a lista de complementos não linka.',l:[SCH+'cgu-publica-a-3a-edicao-do-manual-de-responsabilizacao-de-entes-privados-o-que-muda-para-empresas-e-programas-de-integridade/','Comentário do Schiefler Advocacia (não é o texto oficial)']},
+{id:'s2-calculo',w:'s2',k:'ler',o:1,f:1,t:'CGU, Manual prático de cálculo de multa — piso da multa = vantagem auferida (art. 6º, I) e a sobreposição entre multa e perdimento',n:'Alimenta 2.2 e 2.4. Sessão opcional. O PDF de complementos não traz edição nem data. É PDF oficial, curto, e também serve na viagem se sobrar vontade.',l:['https://www.gov.br/cgu/pt-br/centrais-de-conteudo/publicacoes/responsabilizacao-de-empresas/manual-pratico-de-calculo-da-multa.pdf','PDF oficial da CGU']},
+{id:'s2-fich',w:'s2',k:'fich',t:'O que Simão/Vianna dizem sobre o acordo, localizado pelo sumário, já com a referência no Zotero'},
+
+{id:'s3-portaria',w:'s3',k:'ler',u:1,f:1,t:'Portaria Normativa Interministerial CGU/AGU n. 1, de 19/12/2025',n:'Alimenta 2.3, 2.4 e 5. É uma das duas fontes que a lista chama de mais urgentes: metodologias de cálculo da vantagem, perdimento entre 70% e 100% dela, e dano e vantagem coincidentes contados uma só vez. Preferir o texto oficial, se você o localizar. Cabe no celular.',l:['https://conjur.com.br/2026-jan-08/cgu-e-agu-definem-novos-criterios-para-celebracao-de-acordos-de-leniencia/','Matéria do ConJur, 8/1/2026 (não é o texto oficial)']},
+{id:'s3-arla',w:'s3',k:'ler',u:1,f:1,t:'Íntegra do acordo Arla, com atenção ao Anexo II e à apuração do dano à parte',n:'Alimenta 4.6 e 5, e o teste prático da segregação do cap. 2. A outra fonte marcada como mais urgente. As demais íntegras não foram listadas no PDF de complementos. PDF oficial, também cabe no celular.',l:['https://www.gov.br/cgu/pt-br/assuntos/integridade-privada/acordo-leniencia/acordos-firmados/Arla-Acordo-de-Leniencia.pdf','PDF oficial do acordo Arla']},
+{id:'s3-integra2',w:'s3',k:'ler',o:1,f:1,t:'Se der, uma segunda íntegra no portal da CGU; senão, reler só as cláusulas de valores do Arla',n:'Alimenta 2.3, 2.4 e 4.6. Sessão opcional. O PDF de complementos não indica qual seria a segunda íntegra e não traz outro link.'},
+{id:'s3-brigagao',w:'s3',k:'ler',o:1,r:1,f:1,t:'BRIGAGÃO, Gustavo. Multas de leniência e sua dedução tributária. ConJur, 10/9/2025.',n:'Alimenta 3.6 e 4.4. Artigo curto, para abrir o cap. 3 sem peso. Argumento pró-dedução pelo art. 3º do CTN (tributo não é sanção). Bom para um dia leve da viagem, fora das festas.',l:['https://conjur.com.br/2025-set-10/multas-de-leniencia-e-sua-deducao-tributaria/?action=genpdf&id=860610','PDF do ConJur']},
+{id:'s3-gelbcke',w:'s3',k:'ler',o:1,r:1,f:1,t:'GELBCKE, Ernesto Rubens; SANTOS, Ariovaldo dos; IUDÍCIBUS, Sérgio de; MARTINS, Eliseu. Manual de contabilidade societária. 3. ed. São Paulo: Atlas, 2018 — só os trechos já marcados',n:'Alimenta 3.2 a 3.4 (a distinção entre multa compensatória e multa punitiva no lucro real), só como apoio de consulta. Não substitui Mariz, Adamy nem a legislação. Você já tem o PDF. Não trata de leniência, da Lei 12.846/2013, do CARF, do art. 47 da Lei 4.506/64 nem do art. 311 do RIR/2018 (o manual ainda cita o RIR/99). Vale o item 20.1.6.3 (PDF p. 1073-1074); também 20.1.10.2 (PDF p. 1096-1098), 20.1.6.1 (PDF p. 1064), 1.2 (PDF p. 64-65) e 21.4.2 (PDF p. 1123-1126). As páginas são as do PDF que você enviou (conversão Calibre). Não ler o manual inteiro. Se o arquivo for grande no celular, deixe para 09/01.'},
+{id:'s3-fich',w:'s3',k:'fich',t:'Um quadro com as rubricas que a Portaria e o Arla discriminam (multa / dano / vantagem ou perdimento)'},
+{id:'s3-fich-opc',w:'s3',k:'fich',o:1,t:'Só se ler o Brigagão: 5 linhas com o argumento do art. 3º do CTN e a objeção que você pretende fazer. Se ler o Gelbcke, uma frase sobre multa compensatória × punitiva, com a página do PDF'},
+
+{id:'s4-moreira',w:'s4',k:'ler',o:1,r:1,f:1,first:1,t:'MOREIRA, André Mendes; ANTUNES, Pedro Henrique Neves. Reflexões sobre ilícitos, sanções e a dedutibilidade de multas no imposto de renda. RDTA n. 49, p. 395-411, 2021.',n:'Alimenta 3.3 e 3.4. Sessão opcional. Completa a referência MOREIRA que está incompleta no projeto.',l:['https://bdjur.stj.jus.br/jspui/bitstream/2011/163733/16.reflexoes_ilicitos_sansoes_moreira.pdf','PDF no BDJur/STJ']},
+{id:'s4-pn61',w:'s4',k:'ler',o:1,f:1,t:'Parecer Normativo CST n. 61/1979 — origem da indedutibilidade da multa por infração a lei não tributária (não seria despesa necessária)',n:'Alimenta 3.2 a 3.4. Sessão opcional.',l:['https://www.normaslegais.com.br/legislacao/parecer-normativo-cst-61-1979.htm','Texto no Normas Legais']},
+{id:'s4-larissa',w:'s4',k:'ler',o:1,r:1,f:1,t:'ANDRADE, Larissa Ibraim de. Dedutibilidade de despesas em razão da celebração de acordo de leniência. RTFP, v. 168, 2026 — contraponto (dedução do acordo em bloco)',n:'Alimenta 4.2 (e a defesa da tese dos caps. 2 e 3). Sessão opcional. É a autora da referência que está sem autor no projeto. A lista de complementos não traz as páginas.',l:['https://rtrib.abdt.org.br/index.php/rtfp/article/view/1002','Artigo na RTFP']},
+{id:'s4-alencar',w:'s4',k:'ler',o:1,r:1,f:1,t:'ALENCAR, Carlos Higino Ribeiro de. A tributação da renda de pessoas jurídicas envolvidas em atos ilícitos decorrentes de corrupção. RIL, v. 62, n. 247, p. 193-214, jul./set. 2025.',n:'Útil ao cap. 3, fora da lista comentada (está no Doc Sm).',l:['https://www12.senado.leg.br/ril/edicoes/62/247/ril_v62_n247_p193','Artigo na RIL']},
+{id:'s4-lacaz',w:'s4',k:'ler',o:1,f:1,t:'Lacaz Martins, Dedutibilidade das Despesas no Regime do Lucro Real: Renda Líquida e Ilícito',n:'Útil ao cap. 3, fora da lista comentada (está no Doc Bibliografia Links, com o link repetido).',l:['https://www.lacazmartins.com.br/wp-content/uploads/2023/11/Dedutibilidade-das-Despesas-no-Regime-do-Lucro-Real-Renda-Liqudida-e-Ilicito.pdf','PDF da Lacaz Martins']},
+{id:'s4-fich',w:'s4',k:'fich',o:1,t:'De cada artigo que você ler: tese em 2–3 linhas, citações com página e se concorda ou discorda (sobretudo no contraponto da Larissa)'},
+
+{id:'s5-estg',w:'s5',k:'ler',f:1,t:'EStG, § 4 Abs. 5 Satz 1 Nr. 8 (Alemanha) — vedação da multa, exceção da parcela que absorve a vantagem do ilícito, e condições que só reparam o dano',n:'Alimenta 3.7 (e ilumina 2.3 e 2.4). Leitura curta de norma, para o comparado do cap. 3.',l:['https://www.gesetze-im-internet.de/estg/__4.html','Texto da lei alemã']},
+{id:'s5-treas',w:'s5',k:'ler',f:1,t:'Treas. Reg. § 1.162-21 (EUA, regulamento final de 2021) — quando disgorgement e forfeiture valem como restitution se identificados no acordo e sem fim punitivo',n:'Alimenta 2.4 e 3.7. Leitura curta. Preferir o texto da norma, que a lista de complementos não linka.',l:['https://skadden.com/insights/publications/2021/02/final-regulations-clarify-rules','Comentário da Skadden (não é o texto oficial)']},
+{id:'s5-ocde',w:'s5',k:'ler',o:1,f:1,t:'OCDE, Recommendation on Tax Measures for Further Combating Bribery, 25/5/2009 — só o padrão de indedutibilidade do suborno e a distinção entre propina e pagamentos do acordo',n:'Alimenta 3.6. Sessão opcional.',l:['https://legalinstruments.oecd.org/public/doc/202/202.en.pdf','PDF oficial da OCDE']},
+{id:'s5-fich',w:'s5',k:'fich',t:'Um quadro de 3 colunas (Brasil / Alemanha / EUA) só para multa, reparação e perdimento ou disgorgement, cruzando as normas curtas com o que Schoueri/Galdino e os artigos do cap. 3 tiverem oferecido'},
+
+{id:'s6-reler',w:'s6',k:'ler',o:1,t:'Se sobrar tempo: reler o Anexo II do Arla e a Portaria à luz do quadro comparado e dos fichamentos',n:'Alimenta 2.3, 2.4, 3.7, 4.6 e 5.'},
+{id:'s6-roteiro',w:'s6',k:'fich',t:'Roteiro do cap. 2 em tópicos (2.1 a 2.4), já com a fonte que sustenta cada afirmação, reunindo os fichamentos digitais e deixando um espaço em branco para o que ainda depende do bloco Quando o Mackenzie abrir'},
+
+{id:'b-visita',w:'bib',k:'tarefa',t:'Visita à biblioteca de Higienópolis (quando estiver em horário de atendimento)',n:'Para os 8 livros prioritários que ainda faltam no digital. Leve, se o Pergamum confirmar acervo físico: Palma (341.362 P171s 2015), Amaral/Bechara (341.5517 P769 2023, 14 ex.), Petean (TD/MACK 341.5517 P477e 2019) e Andrade Rodolpho (DM/MACK 341.23 A553r 2019). Voronoff, Rosenvald, Mariz, Adamy/Ferreira Neto/Folloni e Tipke/Lang ainda estão como conferir no Pergamum: se o catálogo mostrar papel, leve junto. Di Pietro e Marrara, 2. ed., 2018, tem chamada 341.5517 L525 2. ed./2018.'},
+{id:'b-voronoff',w:'bib',k:'ler',r:1,f:1,t:'VORONOFF, Alice. Direito administrativo sancionador no Brasil: justificação, interpretação e aplicação. Fórum, 2018.',n:'Alimenta 2.2. Conferir no Pergamum. Só as partes ligadas à sanção administrativa no tema do cap. 2; localizar pelo sumário do livro. Não ler o livro inteiro. Uma sessão.'},
+{id:'b-palma',w:'bib',k:'ler',r:1,f:1,t:'PALMA, Juliana Bonacorsi de. Sanção e acordo na administração pública. Malheiros, 2015.',n:'Alimenta 2.1 e 2.2. Acervo 341.362 P171s 2015. Só as partes sobre sanção e acordo; localizar pelo sumário do livro. Não ler o livro inteiro. Duas sessões, se o sumário indicar mais de um trecho útil.'},
+{id:'b-rosenvald',w:'bib',k:'ler',r:1,f:1,t:'ROSENVALD, Nelson. A responsabilidade civil pelo ilícito lucrativo: o disgorgement e a indenização restitutória. JusPodivm, 2019.',n:'Alimenta 2.3 e 2.4. Conferir no Pergamum. Só as partes sobre o ilícito lucrativo, o disgorgement e a indenização restitutória; localizar pelo sumário do livro. Não ler o livro inteiro. Duas sessões, se o sumário indicar mais de um trecho útil.'},
+{id:'b-amaral',w:'bib',k:'ler',r:1,f:1,t:'AMARAL, Antonio Carlos Rodrigues do; BECHARA, Fabio Ramazzini (coord.). Políticas de integridade e acordos de leniência. Lex, 2023.',n:'Alimenta 2.1. Acervo 341.5517 P769 2023 (14 ex.). Só as partes sobre acordos de leniência e políticas de integridade; localizar pelo sumário do livro. Não ler o livro inteiro. Duas sessões, se o sumário indicar mais de um trecho útil.'},
+{id:'b-mariz',w:'bib',k:'ler',r:1,f:1,t:'OLIVEIRA, Ricardo Mariz de. Fundamentos do imposto de renda. IBDT, 2020. 2 v.',n:'Alimenta 3.1. Conferir no Pergamum. São 2 volumes: só as partes sobre renda, despesa e, se o sumário indicar, ilícito. Localizar pelo sumário. Não ler os dois volumes inteiros. Duas sessões. Esta é a edição de 2020; o Doc Bibliografia Links aponta também a 1. ed., 2008, no Scribd, que é outra edição.'},
+{id:'b-adamy',w:'bib',k:'ler',r:1,f:1,t:'ADAMY, Pedro Augustin; FERREIRA NETO, Arthur M.; FOLLONI, André (coord.). Tributação do ilícito. Malheiros, 2018 — o restante do volume',n:'Alimenta 3.6, e também 3.3 e 3.4 se o sumário indicar. Conferir no Pergamum. O capítulo de Schoueri e Galdino já entra na semana 1, no PDF livre. Aqui fica o restante da coletânea, só se o sumário apontar outros trechos sobre multa ou ilícito. Não ler a coletânea inteira.'},
+{id:'b-tipke',w:'bib',k:'ler',r:1,f:1,t:'TIPKE, Klaus; LANG, Joachim. Direito tributário (Steuerrecht). Trad. Luiz Dória Furquim. Fabris, 2008. v. 1',n:'Alimenta 3.1, e 3.6 ou 3.7 se o sumário indicar. Conferir no Pergamum (ou retomar a compra, se você ainda quiser). Só o v. 1, e só as partes sobre renda e, se o sumário indicar, ilícito ou dedutibilidade. Não ler o volume inteiro. Duas sessões. Nada foi comprado ainda.'},
+{id:'b-petean',w:'bib',k:'ler',o:1,r:1,f:1,t:'PETEAN, Fabiano Augusto. Os efeitos das sanções da lei anticorrupção na defesa da livre concorrência (Tese, Mackenzie, 2019) — só o tratamento das sanções da Lei n. 12.846/2013, em especial a multa; localizar pelo sumário',n:'Alimenta 2.2. Sessão opcional. Acervo físico: TD/MACK 341.5517 P477e 2019. Sem hiperlink na lista de complementos.'},
+{id:'b-rodolpho',w:'bib',k:'ler',o:1,r:1,f:1,t:'ANDRADE, Rodolpho Pinto de. Reparação de danos decorrentes da prática de cartel (Dissertação, Mackenzie, 2019) — só a distinção entre reparação de dano e sanção; localizar pelo sumário',n:'Alimenta 2.3. Sessão opcional. Acervo físico: DM/MACK 341.23 A553r 2019. Sem hiperlink na lista de complementos.'},
+{id:'b-fernandes',w:'bib',k:'ler',o:1,r:1,f:1,t:'FERNANDES JUNIOR, José Carlos. Os reflexos das sanções pecuniárias para as microempresas e empresas de pequeno porte (Dissertação, 2025) — trechos sobre a multa pecuniária da Lei Anticorrupção; localizar pelo sumário',n:'Alimenta 2.2. Sessão opcional. On-line no Pergamum (se o acesso remoto estiver disponível, não precisa esperar a visita). A lista de complementos não traz instituição nem número de chamada.'},
+{id:'b-magno',w:'bib',k:'ler',o:1,r:1,f:1,t:'MAGNO, Levy Emanuel. O bis in idem no sistema sancionatório e os institutos de consensualidade como mitigadores de sua incidência — só bis in idem entre instâncias e compensação de valores entre acordos; localizar pelo sumário',n:'Alimenta 2.1. Sessão opcional. Tese on-line no Pergamum. Entrada incompleta na lista de complementos: sem ano, instituição ou número de chamada.'},
+{id:'b-fich',w:'bib',k:'fich',x:1,t:'Quando esses livros entrarem: um parágrafo contrastando multa, ressarcimento e perdimento com as fontes dos livros do cap. 2; e o que Mariz e Tipke/Lang derem para renda e despesa no cap. 3. Não invente capítulos — só o que o sumário indicar'},
+
+{id:'o-mp',w:'opc',k:'ler',o:1,t:'Livro a comprar: Imposto de Renda das Empresas (lucro real e lucro arbitrado) — MP Editora',n:'O Doc não diz se já foi comprado nem a que capítulo serve.',l:['https://mpeditora.com.br/produto/imposto-de-renda-das-empresas-lucro-real-e-lucro-arbitrado/','Página da MP Editora']},
+{id:'o-amz1',w:'opc',k:'ler',o:1,t:'Livro a comprar: Imposto de Renda das Empresas (Amazon, ISBN 8578980891)',n:'O Doc não diz se já foi comprado nem a que capítulo serve.',l:['https://www.amazon.com.br/Imposto-Renda-Das-Empresas-Tributa%C3%A7%C3%A3o/dp/8578980891','Página na Amazon']},
+{id:'o-amz2',w:'opc',k:'ler',o:1,t:'Livro a comprar: Manual dos Acordos de Leniência no Brasil (ebook Amazon, B09KY53WWZ)',n:'O Doc não diz se já foi comprado nem a que capítulo serve.',l:['https://www.amazon.com.br/Manual-Acordos-Leni%C3%AAncia-Brasil-Pr%C3%A1tica-ebook/dp/B09KY53WWZ','Página na Amazon']},
+{id:'o-amz3',w:'opc',k:'ler',o:1,t:'Livro a comprar: Renee Souza, Lei Anticorrupção Empresarial (Amazon, 8544244734)',n:'O Doc não diz se já foi comprado nem a que capítulo serve.',l:['https://www.amazon.com.br/Lei-Anticorrup%C3%A7%C3%A3o-Empresarial-Renee-Souza/dp/8544244734','Página na Amazon']}
+];
+// itens da biblioteca e opcionais não contam
+const counts=i=>!i.o&&i.w.startsWith('s');
+const MAND=I.filter(counts);
+
+const CONS=[
+['https://claude.ai/artifact/EYprkVw56HkFaJngvJUzRH','Livros para o TCC — lista comentada (artifact completo no Claude, 9/11/2026)'],
+['https://drive.google.com/file/d/1-BbmPluQqQVHEt7N_RROLpxP5yDMQlhd/view?usp=drivesdk','Livros para o TCC — lista comentada (PDF só dos complementos, Google Drive, 9/11/2026)'],
+['https://docs.google.com/document/d/13bTweOVU4Oe05rRe_DKQarc7hbw9ORDgaU-eAVIrZsU/edit','Bibliografia Links (Google Docs)'],
+['https://docs.google.com/document/d/1OKCl8LENJb3WBMy6bFvmC8uq-QKfyc4vKH0eCABDsC8/edit','Sm — Alencar e links comparados (Google Docs)'],
+['https://www.youtube.com/watch?v=xRS1UcxtOH8','Vídeo no YouTube (sem título no Doc)'],
+['https://conjur.com.br/2024-jun-05/carf-reconhece-a-dedutibilidade-das-multas-decorrentes-de-acordo-de-leniencia/','ConJur, 5/6/2024: CARF reconhece a dedutibilidade das multas decorrentes de acordo de leniência'],
+['https://revistatopicos.com.br/artigos/a-impossibilidade-de-deducao-da-multa-punitiva-resultante-do-acordo-de-leniencia-lei-n-12-846-2013-da-base-de-calculo-do-irpj-e-da-csll','Revista Tópicos: a impossibilidade de dedução da multa punitiva resultante do acordo de leniência'],
+['https://revista.ibdt.org.br/index.php/RDTA/article/view/1864','Artigo da RDTA/IBDT (o Doc não nomeia o autor; pode cruzar com o Moreira/Antunes)'],
+['https://teses.usp.br/teses/disponiveis/2/2133/tde-06092024-141532/publico/8592826MIO.pdf','Tese USP (arquivo 8592826MIO.pdf; o Doc não traz autor nem título)'],
+['https://apet.org.br/noticia/carf-permite-deducao-de-multa-de-leniencia-do-calculo-do-irpj/','APET: CARF permite dedução de multa de leniência do cálculo do IRPJ'],
+['https://pt.scribd.com/document/1072956375/Ricardo-Mariz-de-Oliveira-Fundamentos-Do-Imposto-de-Renda-1-Ed-2008','Ricardo Mariz de Oliveira, Fundamentos do Imposto de Renda, 1. ed., 2008 (Scribd; edição diferente da de 2020)'],
+['https://www.zotero.org/support','Documentação oficial do Zotero']
+];
+const RESTO=[
+['Leniência, sancionador e reparação',['Di Pietro e Marrara (coord.), Lei anticorrupção comentada','Pimenta, A construção dos acordos de leniência da lei anticorrupção','Athayde, Manual dos acordos de leniência no Brasil','Canetti, Acordo de leniência: fundamentos do instituto...','Jalil, Martins e Oliveira (org.), Lei anticorrupção: comentários à Lei n. 12.846/2013...','Santos, Kleber Bispo dos, Acordo de leniência na lei de improbidade administrativa e na lei anticorrupção','Cunha e Souza, Lei anticorrupção empresarial','Barros Filho e Oliveira (org.), Acordos administrativos no Brasil','Osório, Direito administrativo sancionador','Marrara, Manual de direito administrativo...','Gabriel, Sanções do direito administrativo','Mello, Princípios constitucionais de direito administrativo sancionador','Marzagão Jr. e Blazeck (coord.), Direito administrativo sancionador','Dal Pozzo e Oliveira (coord.), Lei de improbidade administrativa reformada','Sanseverino, Princípio da reparação integral','Rosenvald, As funções da responsabilidade civil','Savi, Responsabilidade civil e enriquecimento sem causa','Silva, Rodrigo da Guia, Enriquecimento sem causa']],
+['IRPJ, renda, multas e ilícito',['Pedreira, Imposto sobre a renda: pessoas jurídicas','Andrade Filho, Imposto de renda das empresas','Higuchi, Imposto de renda das empresas','Martins e Peixoto (coord.), Dedutibilidade de despesas no regime do lucro real','Coêlho, Teoria e prática das multas tributárias','Andrade Filho, Infrações e sanções tributárias','Pacheco, Sanções tributárias e sanções penais tributárias','Iglesias, Dedutibilidade de despesas com subornos e propinas da base de cálculo do IRPJ','Baleeiro, Direito tributário brasileiro','Falcão, Fato gerador da obrigação tributária','Torres, Direito tributário e direito privado','Schoueri, Direito tributário','Lemke, Imposto de renda: os conceitos de renda...','Mosquera, Renda e proventos de qualquer natureza','Ávila, Conceito de renda e compensação de prejuízos fiscais','Polizelli, O princípio da realização da renda']],
+['Comparado, processo e metodologia',['Garrett, Too big to jail','Pieth, Low e Cullen (ed.), The OECD Convention on Bribery','Bismuth, Dunin-Wasowicz e Nichols (ed.), The transnationalization of anti-corruption law','Chagas, Corrupção: processo sancionatório...','Rose-Ackerman e Palifka, Corruption and government','Cooter e Ulen, Direito & economia','Klitgaard, A corrupção sob controle','Neder e López, Processo administrativo fiscal federal comentado','Marins, Direito processual tributário brasileiro','Feferbaum e Queiroz (coord.), Metodologia da pesquisa em direito','Machado (org.), Pesquisar empiricamente o direito']]
+];
+const TPL='Referência ABNT completa:\n\nTese central (2–3 linhas):\n\nArgumentos-chave:\n\nCitações literais (com página): “…” (p. ___)\n\nOnde entra no meu TCC (qual capítulo):\n\nConcordo / discordo / pergunta de banca:';
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+const dnum=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const T0=dnum('2026-12-07'),TOT=dnum('2027-01-31')-T0+1;
+const curW=W.find(w=>today>=w.a&&today<=w.b);
+const br=s=>s.slice(8,10)+'/'+s.slice(5,7);
+
+// ---- estado ----
+const LK='tcc-ferias-v2-app';
+let st={};try{st=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){st={}}
+let filt='all',hideOpt=false,col=null;
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(st))}catch(e){}};
+const busy={};
+async function push(id){
+  if(!col)return;
+  if(busy[id]){busy[id]=2;return}
+  busy[id]=1;
+  try{await col.doc(id).set({done:!!st[id],at:Date.now()})}catch(e){}
+  const again=busy[id]===2;busy[id]=0;if(again)push(id);
+}
+function toggle(id){st[id]=!st[id];if(!st[id])delete st[id];saveLocal();push(id);update()}
+
+const ICON='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+function item(i){
+  const d=!!st[i.id],fd=!!st[i.id+'.f'];
+  const tags=[i.o?'<span class="tg op">Opcional</span>':(counts(i)?'<span class="tg ob">Obrigatório</span>':''),
+    i.k==='fich'?'<span class="tg fi">Fichamento</span>':'',i.u?'<span class="tg ur">Mais urgente</span>':'',i.first?'<span class="tg ob">Se couber um, comece por este</span>':''].join('');
+  let note='';
+  if(i.n){const m=i.n.match(/^.*?\.(?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ]|$)/);const first=m?m[0]:i.n;const rest=i.n.slice(first.length).trim();
+    note='<div class="nt">'+esc(first)+'</div>'+(rest?'<details class="more"><summary>Orientação</summary><p>'+esc(rest)+'</p></details>':'')}
+  const acts=[i.l?'<a class="lk" href="'+esc(i.l[0])+'" target="_blank" rel="noopener">'+esc(i.l[1])+' ↗</a>':'',
+    i.go?'<a class="lk" href="'+i.go+'">'+esc(i.gol)+'</a>':'',
+    i.f?'<button class="sm" data-t="'+i.id+'.f" aria-pressed="'+fd+'">'+(fd?'Fichamento feito ✓':'Fichamento feito?')+'</button>':''].join('');
+  return '<div class="it'+(d?' done':'')+'" data-id="'+i.id+'"><button class="ck'+(i.o||!counts(i)?' opt':'')+'" role="checkbox" aria-checked="'+d+'" data-t="'+i.id+'" aria-label="Marcar como feito">'+ICON+'</button><div>'+
+   '<div class="tags">'+tags+'</div><div class="ti'+(i.r?' ref':'')+'">'+esc(i.t)+'</div>'+note+(acts.trim()?'<div class="acts">'+acts+'</div>':'')+'</div></div>';
+}
+function list(w){
+  let xs=I.filter(i=>i.w===w);
+  if(hideOpt)xs=xs.filter(i=>!i.o);
+  if(filt==='pend')xs=xs.filter(i=>!st[i.id]);
+  if(filt==='done')xs=xs.filter(i=>st[i.id]);
+  return xs.length?xs.map(item).join(''):'<p class="empty">'+(filt==='done'?'Nada marcado aqui ainda.':'Tudo feito aqui.')+'</p>';
+}
+const SECS=[['metodo','Como estudar'],['zotero','Zotero'],...W.map(w=>[w.k,w.n]),['bib','Biblioteca'],['opc','Opcionais'],['consulta','Consulta']];
+document.getElementById('nav').innerHTML=SECS.map(([k,n])=>'<a class="chip" href="#'+k+'">'+n+(curW&&curW.k===k?' · agora':'')+'</a>').join('');
+
+function weekStat(w){const m=MAND.filter(i=>i.w===w);return[m.filter(i=>st[i.id]).length,m.length]}
+function renderHoje(){
+  const h=document.getElementById('hoje');
+  const segs=W.map(w=>{const days=dnum(w.b)-dnum(w.a)+1;const[a,b]=weekStat(w.k);
+    return '<button class="seg'+(w.trip?' trp':'')+(curW===w?' now':'')+'" style="flex:'+days+'" data-go="'+w.k+'" aria-label="'+w.n+', '+w.lab+'">'+(w.trip?'viagem':w.k.slice(1))+'<i style="width:'+(b?a/b*100:0)+'%"></i></button>'}).join('');
+  const pos=(dnum(today)-T0+.5)/TOT;
+  const mark=pos>0&&pos<1?'<span class="mark" style="left:calc('+(pos*100).toFixed(2)+'% - 1px)"></span>':'';
+  let head,body='';
+  if(today<W[0].a){head='Começa segunda, 07/12';body='<p>05 e 06/12 ficam de folga.</p>'}
+  else if(today>W[5].b){head='Plano de férias encerrado';body='<p>A escrita do cap. 2 começa em fev.–mar./2027, com o roteiro da semana 6.</p>'}
+  else{
+    const left=dnum(curW.b)-dnum(today);
+    head=curW.n+(curW.tag?' · '+curW.tag:'');
+    const[a,b]=weekStat(curW.k);
+    body='<p>'+curW.lab+(left?' · faltam '+left+(left>1?' dias':' dia')+' nesta semana':' · último dia desta semana')+(b?' · '+a+'/'+b+' obrigatórios feitos':'')+'</p>';
+    const md=today.slice(5);
+    if(['12-24','12-25','12-31','01-01'].includes(md))body+='<p class="trip">Hoje é quase folga: no máximo reler o quadro de rubricas.</p>';
+    else if(curW.trip)body+='<p class="trip">Argentina: só leitura leve e digital, no celular. A volta é em 08/01.</p>';
+    if(md==='01-25')body+='<p class="trip">25/01 é feriado municipal em São Paulo. Se for folgar, concentre as sessões nos outros dias.</p>';
+    const nx=I.find(i=>i.w===curW.k&&!i.o&&!st[i.id])||I.find(i=>i.w===curW.k&&!st[i.id]);
+    if(nx)body+='<div class="next"><button class="ck'+(nx.o?' opt':'')+'" role="checkbox" aria-checked="false" data-t="'+nx.id+'" aria-label="Marcar como feito">'+ICON+'</button><div><div class="lbl">Próximo passo</div><div class="ti'+(nx.r?' ref':'')+'">'+esc(nx.t)+'</div>'+(nx.l?'<a class="lk" href="'+esc(nx.l[0])+'" target="_blank" rel="noopener">'+esc(nx.l[1])+' ↗</a>':'')+'</div></div>';
+    else body+='<p><b>Tudo desta semana está feito.</b></p>';
+  }
+  h.innerHTML='<div class="lbl">Hoje, '+br(today)+'</div><h2>'+esc(head)+'</h2>'+body+'<div class="ruler">'+segs+mark+'</div><div class="rlab"><span>07/12</span><span>20/12 a 08/01: Argentina</span><span>31/01</span></div>';
+}
+function datesHtml(w){const[a,b]=weekStat(w.k);return w.lab+(w.k>'s2'?'/2027':'/2026')+(w.tag?' · '+esc(w.tag):'')+(curW===w?' <span class="now-tag">Esta semana</span>':'')+(w.trip?' <span class="trip-tag">Argentina</span>':'')+(b?' · '+a+'/'+b+' obrigatórios':' · só opcionais')}
+function top(){
+  renderHoje();
+  const done=MAND.filter(i=>st[i.id]).length,p=Math.round(done/MAND.length*100);
+  document.getElementById('pnum').textContent=done+'/'+MAND.length;
+  document.getElementById('ppct').textContent=p+'%';
+  document.getElementById('pbar').style.width=p+'%';
+}
+// muda só o que precisa, sem fechar as orientações abertas
+function update(){
+  top();
+  for(const w of W){const el=document.getElementById('d-'+w.k);if(el)el.innerHTML=datesHtml(w)}
+  document.querySelectorAll('#secs [data-t]').forEach(b=>{const v=!!st[b.dataset.t];
+    if(b.classList.contains('ck')){b.setAttribute('aria-checked',v);b.closest('.it').classList.toggle('done',v)}
+    else{b.setAttribute('aria-pressed',v);b.textContent=v?'Fichamento feito ✓':'Fichamento feito?'}});
+}
+function render(){
+  top();
+  let h='<section id="metodo"><h2>Como estudar pro TCC</h2><p class="intro">Você não precisa só ler, e também não precisa fichar cada parágrafo. O que funciona bem em pesquisa jurídica é um ritmo de três passos, curto e repetível.</p><ol class="steps">'+
+  '<li><div><b>Triagem (10 a 15 min)</b>Abra o sumário, a introdução e a conclusão (ou o resumo, no caso de artigo). Pergunte só isto: essa fonte entra no meu TCC? Se não entrar, anote o porquê em uma linha no Zotero e siga. Não leia o livro inteiro.</div></li>'+
+  '<li><div><b>Leitura ativa das partes úteis</b>Só então leia os capítulos ou trechos que a triagem escolheu. Destaque e anote à margem (ou no leitor de PDF do Zotero) o que for tese, argumento ou frase citável. Se a anotação não tiver página, ela não serve depois.</div></li>'+
+  '<li><div><b>Fichamento curto, no mesmo dia</b>Para cada fonte que passou da triagem, faça um fichamento curto, não um resumo longo. O lugar mais prático é uma nota filha no Zotero, com o modelo abaixo. Não acumule fichamento para depois: a nota esfria.</div></li></ol>'+
+  '<div class="gold"><b>Regra de ouro:</b> toda citação com página, senão não vale. Sem a página você não consegue citar na ABNT, não consegue voltar ao trecho e não consegue defender a frase na banca.</div>'+
+  '<p><b>Quanto fazer por dia:</b> cerca de 45 a 60 minutos, 5 dias por semana. Uma sessão cabe, por exemplo, uma triagem e o começo da leitura, ou o fim da leitura e o fichamento. Na viagem e nas festas, o ritmo pode cair; o que importa é não zerar.</p>'+
+  '<div class="copyrow"><span>Modelo para a nota filha do Zotero, uma fonte por nota</span><button class="chip" id="copy">Copiar</button></div><pre id="tpl">'+esc(TPL)+'</pre></section>';
+  h+='<section id="zotero"><h2>Zotero do zero</h2><p>Você já instalou o aplicativo no Mac. Falta configurar o restante, numa meia hora, e depois usar o programa como prateleira das fontes e caderno dos fichamentos. Sim: dá para fazer o fichamento no Zotero, numa nota filha de cada fonte.</p><p class="intro">O passo a passo detalhado do Zotero ficou recolhido na página original e não veio no PDF exportado. Ele saiu da documentação oficial, que está aqui: <a href="https://www.zotero.org/support" target="_blank" rel="noopener">zotero.org/support ↗</a>. Se algum nome de botão estiver diferente no seu app, confira no app.</p></section>';
+  for(const w of W){const[a,b]=weekStat(w.k);
+    h+='<section id="'+w.k+'"><h2>'+w.n+'</h2><div class="dates" id="d-'+w.k+'">'+datesHtml(w)+'</div><p class="intro">'+esc(w.intro)+'</p>'+list(w.k)+'</section>'}
+  h+='<section id="bib"><h2>Quando o Mackenzie abrir</h2><div class="dates">Sem data · não conta no progresso</div><p class="intro">Aqui ficam os livros prioritários (e alguns opcionais) que dependem do acervo em papel, ou cuja disponibilidade ainda está como conferir no Pergamum. Não precisa ir agora. Quando for, confira o calendário da biblioteca: nas férias o horário é especial e divulgado antes. Se o catálogo mostrar e-book (Minha Biblioteca, RT Online, ProView, pela Biblioteca Virtual Mackenzie), você pode ler antes da visita. Tipke/Lang, v. 1, também pode ser o volume cuja compra na Ábaco ficou para depois: nada foi comprado; só retome se você quiser.</p>'+list('bib')+'</section>';
+  h+='<section id="opc" class="'+(hideOpt?'hide':'')+'"><h2>Opcionais e livros a comprar</h2><p class="intro">Itens do Doc Bibliografia Links e do Doc Sm, sem obrigatoriedade. O Gelbcke já aparece na semana 3, se você quiser uma leitura curta na viagem (fora das festas).</p>'+list('opc')+'</section>';
+  h+='<section id="consulta"><h2>Consulta</h2><p class="intro">Também estão no Bibliografia Links e no Doc Sm, sem fichamento obrigatório.</p><ul class="plain">'+CONS.map(([u,t])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a></li>').join('')+'</ul>'+
+   '<h3 style="margin:22px 0 4px;font-size:18px">Resto da lista comentada</h3><p class="intro">Só autor e título, para consulta. Não entram no ritmo das férias. Pimenta é e-book de acesso aberto e pode adiantar o 2.1 enquanto Palma e Amaral/Bechara esperam a biblioteca: localizar o título na Biblioteca Virtual Mackenzie ou pelo nome da obra (a lista não trouxe um link direto).</p>'+
+   RESTO.map(([g,xs])=>'<details class="more"><summary>'+esc(g)+' ('+xs.length+')</summary><ul class="plain">'+xs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>').join('')+'</section>';
+  const y=window.scrollY;document.getElementById('secs').innerHTML=h;window.scrollTo(0,y);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){toggle(t.dataset.t);return}
+  const g=e.target.closest('[data-go]');if(g){document.getElementById(g.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));render();return}
+  if(e.target.closest('#optbtn')){hideOpt=!hideOpt;e.target.closest('#optbtn').setAttribute('aria-pressed',hideOpt);render();return}
+  const c=e.target.closest('#copy');if(c){navigator.clipboard.writeText(TPL).then(()=>{c.textContent='Copiado'},()=>{c.textContent='Selecione o texto abaixo'});setTimeout(()=>{c.textContent='Copiar'},2200)}
+});
+render();
+
+document.getElementById('sync').textContent='Progresso salvo neste aparelho. O iPhone e o Mac não compartilham as marcações.';
+}
+</script>
+</body>
+</html>
