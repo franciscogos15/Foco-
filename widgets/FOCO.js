@@ -169,7 +169,7 @@ function emptyPlan() {
   return {
     version: 1,
     url: FOCO_URL,
-    meta: { musculacao: 4, jiu: 5 },
+    meta: { musculacao: 4, jiu: 3 },
     trip: { from: TRIP_INI, to: TRIP_FIM },
     vacation: { from: INICIO_FERIAS, to: FIM_FERIAS },
     days: {},
@@ -233,7 +233,7 @@ function weekGoals(plan, now) {
     musc: musc,
     jiu: jiuN,
     muscTarget: meta.musculacao || 4,
-    jiuTarget: meta.jiu || 5,
+    jiuTarget: meta.jiu || 3,
   };
 }
 

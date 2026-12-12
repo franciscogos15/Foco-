@@ -385,7 +385,7 @@ const WEEK_AFTER = [
   [{ k: 'jiu', t: 'Jiu-jitsu · Adulto', s: '7h · Tetris BJJ (ou livre às 10h)' }, { k: 'gym', t: 'Treino Força · F', s: '9h–10h · opcional, cansado pula', when: 'sábado 9h', w: 'F', opt: true }],
   [{ k: 'rest', t: 'Descanso', s: 'Recuperar pro jiu e pro ABC' }],
 ];
-const META_FERIAS = 4, JIU_FERIAS = 5;
+const META_FERIAS = 4, JIU_FERIAS = 3;
 // v6 · O plano começou na segunda 23/11 com o C. Só na 1ª semana (23–29/11) seg e qui trocam: seg 23 = C, qui 26 = B.
 const INICIO_FERIAS = '2026-11-23', FIM_SEMANA1 = '2026-11-29';
 const WEEK_FIRST = WEEK_AFTER.map((d, i) => i === 0 ? [{ k: 'gym', t: 'Academia · C', s: '10h–11h15 · costas, bíceps e antebraço', when: 'segunda 10h', w: 'C' }]
@@ -1357,7 +1357,7 @@ function viewSemana() {
   const links = '<div class="card flat">' + [['ferias', 'Treino & Dieta – Férias', 'plano completo no Notion'], ['checkin', 'Check-in semanal de treinos', 'uma linha por treino, S0–S10'], ['evolucao', 'Check-in semanal de evolução', 'peso, medidas, fotos'], ['aval', 'Avaliações corporais', 'bioimpedância e dobras']]
     .map(a => '<a class="link" href="' + NOTION[a[0]] + '" target="_blank" rel="noopener"><div>' + a[1] + '<span class="s">' + a[2] + '</span></div>' + svg('ext') + '</a>').join('') + '</div>';
   const sum = '<div class="card" style="display:flex;flex-direction:column;gap:12px"><div><div class="kick">Notion</div><div class="sm mu" style="margin-top:6px">O app não escreve no Notion (não dá pra guardar chave aqui com segurança). Copie o resumo e cole pra mim: eu atualizo o check-in.</div></div><button class="cta red" data-a="copySum" data-v="' + ymd(m0) + '">Copiar resumo da semana</button>' + (ST.sumText != null ? '<textarea class="sumtx" readonly id="sumtx">' + esc(ST.sumText) + '</textarea>' : '') + '</div>';
-  return '<main>' + nav + segs + goalsHtml(ws) + '<div class="sm mu" style="margin-top:-4px">' + (ws.vac ? 'Meta da semana: 5 jiu + 4 musculação. ' : '') + 'Força ' + ws.forca + ' · Pump ' + ws.pump + ' (extras, não contam na meta).</div>' + dayHtml + prof + '<h2 class="sec">Notion</h2>' + sum + links + '</main>';
+  return '<main>' + nav + segs + goalsHtml(ws) + '<div class="sm mu" style="margin-top:-4px">' + (ws.vac ? 'Meta da semana: 3 jiu + 4 musculação. ' : '') + 'Força ' + ws.forca + ' · Pump ' + ws.pump + ' (extras, não contam na meta).</div>' + dayHtml + prof + '<h2 class="sec">Notion</h2>' + sum + links + '</main>';
 }
 
 // ───────── TREINO ─────────
