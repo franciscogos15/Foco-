@@ -288,6 +288,26 @@ svg.ch{width:100%;height:auto;display:block}
 .ebi.best .ebtip{color:var(--ok)}
 .ebadds{display:flex;flex-wrap:wrap;gap:6px}
 .ebwarn{font-size:12.5px;color:var(--mu);border-top:1px solid var(--line);padding-top:10px}
+
+/* v5.8 pausar / retomar */
+.pzbox{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pzbox .wkt{display:flex;flex-direction:column;gap:2px}
+.wkclock{font:800 30px/1 var(--hd);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.btn.pzpause{min-height:48px;padding:0 20px;border-color:var(--tx);font-size:16px}
+.pzbox.on{flex-direction:column;align-items:stretch}
+.pzbox.on .wkt{flex-direction:row;align-items:baseline;justify-content:space-between}
+.pzbox.on .wkclock{color:var(--mu)}
+.pzban{background:rgba(236,48,19,.14);border:1px solid var(--red);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.pzban b{font:800 20px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--red2)}
+.pzban span{font-size:13px;color:#d7d3cc}
+.cta.pzresume{min-height:56px;font-size:22px}
+.pzhome{display:flex;align-items:center;gap:12px;background:var(--s1);border:1.5px solid var(--red);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.pzhome .sp{flex:1;display:flex;flex-direction:column;gap:3px}
+.pzhome b{font:800 20px/1 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:var(--red2)}
+.pzhome span{font-size:12.5px;color:var(--mu)}
+.pzhome .btn{background:var(--red);border-color:var(--red);color:#fff;min-height:48px;padding:0 18px}
+.restbar.held{background:var(--s3);color:var(--tx);border:1px solid var(--line)}
+.restbar.held .btn{border-color:var(--tx);color:var(--tx)}
 </style>
 </head><body>
 <div id="app"></div>
@@ -812,11 +832,32 @@ function editDraft(W, fn, keep) {
 }
 function rowOf(dr, id, i) { if (!dr.sets) dr.sets = {}; if (!dr.sets[id]) dr.sets[id] = []; const a = dr.sets[id]; while (a.length <= i) a.push({ kg: '', reps: '', done: false }); if (!a[i]) a[i] = { kg: '', reps: '', done: false }; return a[i]; }
 function browOf(dr, i) { if (!dr.barra) dr.barra = []; while (dr.barra.length <= i) dr.barra.push({ v: '', done: false }); if (!dr.barra[i]) dr.barra[i] = { v: '', done: false }; return dr.barra[i]; }
-function startRest(sec) { ST.restEnd = Date.now() + sec * 1000; ST.restDur = sec; render(); }
+
+// ── v5.8 · pausar / retomar treino (A, B, C, F). Campos novos no rascunho: pausedAt (ms ou null) e pausedMs (acumulado). Rascunhos antigos sem eles = não pausado. ──
+const isPaused = dr => !!(dr && typeof dr.pausedAt === 'number' && isFinite(dr.pausedAt) && dr.pausedAt > 0);
+const pausedAcc = dr => (dr && typeof dr.pausedMs === 'number' && isFinite(dr.pausedMs) && dr.pausedMs > 0) ? dr.pausedMs : 0;
+function pausedTotal(dr, now) { return pausedAcc(dr) + (isPaused(dr) ? Math.max(0, now - dr.pausedAt) : 0); }
+function elapsedMs(dr, now) { if (!dr || !dr.start) return null; return Math.max(0, now - dr.start - pausedTotal(dr, now)); }
+function fmtClock(ms) { const s = Math.floor(ms / 1000); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60; return (h ? h + ':' + pad2(m) : String(m)) + ':' + pad2(ss); }
+const restPausedLeft = () => (typeof ST.restPausedLeft === 'number' && ST.restPausedLeft > 0) ? ST.restPausedLeft : 0;
+function pauseDraft(W) {
+  const dr = D().drafts && D().drafts[W]; if (!dr || !dr.start || isPaused(dr)) return;
+  if (ST.restEnd) { const left = Math.ceil((ST.restEnd - Date.now()) / 1000); ST.restPausedLeft = left > 0 ? left : 0; ST.restEnd = null; } else ST.restPausedLeft = 0;
+  mut(d => { const x = d.drafts && d.drafts[W]; if (!x || !x.start || isPaused(x)) return; x.pausedMs = pausedAcc(x); x.pausedAt = Date.now(); });
+}
+function resumeDraft(W) {
+  const dr = D().drafts && D().drafts[W]; if (!dr || !isPaused(dr)) return;
+  mut(d => { const x = d.drafts && d.drafts[W]; if (!x || !isPaused(x)) return; x.pausedMs = pausedAcc(x) + Math.max(0, Date.now() - x.pausedAt); x.pausedAt = null; });
+  if (restPausedLeft()) { ST.restEnd = Date.now() + restPausedLeft() * 1000; }
+  ST.restPausedLeft = 0;
+  render(); // redesenha a barra de descanso já retomada
+}
+function startRest(sec) { ST.restPausedLeft = 0; ST.restEnd = Date.now() + sec * 1000; ST.restDur = sec; render(); }
 function toggleSet(W, id, i, phKg, phReps) {
   let nowDone = false;
+  const wasPaused = isPaused(D().drafts && D().drafts[W]);
   editDraft(W, dr => { const r = rowOf(dr, id, i); r.done = !r.done; nowDone = r.done; if (r.done) { if (r.kg === '' && phKg !== '') r.kg = phKg; if (r.reps === '' && phReps !== '') r.reps = phReps; } });
-  const P = PLAN[W]; if (P && P.forca && nowDone) { const e = P.ex.find(x => x.id === id); if (e && e.rest) startRest(e.rest); }
+  const P = PLAN[W]; if (P && P.forca && nowDone && !wasPaused) { const e = P.ex.find(x => x.id === id); if (e && e.rest) startRest(e.rest); }
 }
 function finish() {
   const Dd = D(); const W = curW(Dd, nextW(Dd)); const dr = Dd.drafts[W]; if (!dr) return;
@@ -829,7 +870,7 @@ function finish() {
   const stage = Math.min(Dd.barra.stage, BARRA.length);
   const bvals = PLAN[W].barra ? (dr.barra || []).filter(r => r && r.done && num(r.v) != null).map(r => num(r.v)) : [];
   const nd = nowD(); const day = ST.fillDay || ymd(nd);
-  const mins = dr.start ? Math.round((Date.now() - dr.start) / 60000) : null;
+  const elMs = elapsedMs(dr, Date.now()); const mins = elMs != null ? Math.round(elMs / 60000) : null; // v5.8: sem o tempo pausado
   const sess = { id: 's' + Date.now(), ts: nd.toISOString(), day, w: W, dur: mins != null && mins > 0 && mins <= 240 ? mins : null, ex, cardio: !!(dr.checks && dr.checks.cardio), barra: bvals.length ? { stage, vals: bvals } : null };
   const prs = [], beat = [];
   PLAN[W].ex.forEach(e => {
@@ -1300,7 +1341,8 @@ function viewHoje() {
   const leftV = isVac(now) ? Math.round((pd(FIM_FERIAS) - pd(t0)) / 86400000) : 0;
   const stats = '<div class="stats3"><div class="stat"><b>' + S.length + '</b><span>treinos no total</span></div><div class="stat"><b>' + streakOf(m0) + '</b><span>sem. na meta</span></div><div class="stat"><b>' + (leftV > 0 ? leftV : '—') + '</b><span>dias de férias</span></div></div>';
   const tip = S.length < 4 && !Dd.tipOff ? '<div class="card row"><div class="sp"><div class="kick">Volta aos treinos</div><div class="sm" style="margin-top:6px;color:#d7d3cc">Último registro com mais de 60 dias vira “carga a reavaliar”: o app sugere ~75%. Bateu o topo das reps em todas as séries? Aparece “Subir carga”.</div></div><button class="x-btn" data-a="hideTip" aria-label="Fechar dica">' + svg('x') + '</button></div>' : '';
-  return '<main>' + hero + '<h2 class="sec">Hoje <small>' + esc(M.items.length ? 'agenda do dia' : '') + '</small></h2>' + ag
+  const pz = pausedBanner();
+  return '<main>' + pz + hero + '<h2 class="sec">Hoje <small>' + esc(M.items.length ? 'agenda do dia' : '') + '</small></h2>' + ag
     + '<h2 class="sec">Meta da semana <small>' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + '</small></h2>' + goalsHtml(ws) + faseCard(false) + forca + stats + tip + '</main>';
 }
 
@@ -1366,6 +1408,20 @@ function thumb(k, keys) {
   const im = imgOf(k);
   return '<button class="thumb" data-a="demo" data-v="' + keys.join(',') + '" aria-label="Como fazer ' + esc(EXI[k] ? EXI[k].n : '') + '">' + (im ? '<img src="ex/' + im + '-1.jpg" alt="" loading="lazy">' : svg('play')) + '<em>como fazer</em></button>';
 }
+
+// ── v5.8 · pausar / retomar ──
+function pauseBox(W, dr, elMs, paused) {
+  if (!dr || !dr.start || elMs == null) return '';
+  const clock = '<div class="wkt"><span class="xs mu">Tempo de treino</span><b class="wkclock" id="wktime" data-w="' + W + '">' + fmtClock(elMs) + '</b></div>';
+  if (paused) return '<div class="pzbox on">' + clock + '<div class="pzban"><b>⏸ Pausado</b><span>O tempo está parado. Toque em Retomar quando voltar.</span></div><button class="cta red pzresume" data-a="resumeW" data-v="' + W + '">▶ Retomar treino</button></div>';
+  return '<div class="pzbox">' + clock + '<button class="btn pzpause" data-a="pauseW" data-v="' + W + '">⏸ Pausar</button></div>';
+}
+function pausedBanner() {
+  const Dd = D(); const L = TABS.find(W => Dd.drafts && isPaused(Dd.drafts[W]));
+  if (!L) return '';
+  const el = elapsedMs(Dd.drafts[L], Date.now());
+  return '<div class="pzhome"><div class="sp"><b>⏸ Treino ' + esc(WL(L)) + ' pausado</b><span>' + (el != null ? 'Tempo parado em ' + fmtClock(el) + ' · ' : '') + 'suas séries estão salvas</span></div><button class="btn" data-a="resumeGo" data-v="' + L + '">Retomar</button></div>';
+}
 function viewTreino() {
   const Dd = D(), S = Dd.sessions, now = nowD(), t0 = ymd(now); const nw = nextW(Dd); const W = curW(Dd, nw); const P = PLAN[W]; const dr = (Dd.drafts && Dd.drafts[W]) || null;
   const jiuToday = planFor(now)[wdi(now)].some(p => p.k === 'jiu');
@@ -1415,10 +1471,12 @@ function viewTreino() {
   if (P.barra === 'end') items.push(barraItem());
   if (P.finisher) items.push(checkItem('finisher', 'Contagem regressiva (Dan Reynolds)', 'Agach. frontal + push press + burpee · 6-5-4-3-2-1 · sem descanso · ~8–10 min', 'Finisher', 'Só em dia sem jiu-jitsu; substitui parte da escada.'));
   if (P.cardio !== false) items.push(checkItem('cardio', 'Cárdio na escada', '400 kcal · só se não tiver jiu no dia', 'Cárdio', jiuToday ? 'Hoje tem jiu — pode pular.' : 'Se fez o finalizador, pode encurtar a escada.'));
-  const mins = dr && dr.start ? Math.max(0, Math.round((Date.now() - dr.start) / 60000)) : null;
-  const wtabs = '<div class="wtabs">' + TABS.map(L => '<button class="wtab ' + (L === W ? 'on' : '') + '" data-a="selW" data-v="' + L + '"><b>' + (L === 'F' ? 'F' : L) + '</b><span>' + (L === 'F' ? 'Força' : esc(PLAN[L].short.split(' · ')[0])) + '</span>' + (Dd.drafts && Dd.drafts[L] ? '<i>Aberto</i>' : L === nw ? '<i>Próximo</i>' : '') + '</button>').join('') + '</div>';
+  const elMs = dr ? elapsedMs(dr, Date.now()) : null;
+  const mins = elMs != null ? Math.round(elMs / 60000) : null;
+  const paused = isPaused(dr);
+  const wtabs = '<div class="wtabs">' + TABS.map(L => '<button class="wtab ' + (L === W ? 'on' : '') + '" data-a="selW" data-v="' + L + '"><b>' + (L === 'F' ? 'F' : L) + '</b><span>' + (L === 'F' ? 'Força' : esc(PLAN[L].short.split(' · ')[0])) + '</span>' + (Dd.drafts && Dd.drafts[L] ? '<i>' + (isPaused(Dd.drafts[L]) ? 'Pausado' : 'Aberto') + '</i>' : L === nw ? '<i>Próximo</i>' : '') + '</button>').join('') + '</div>';
   const fillNote = ST.fillDay ? '<div class="chip red" style="margin-bottom:8px">Registrando ' + esc(niceDay(ST.fillDay)) + '</div>' : '';
-  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div></div>';
+  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button></div>';
   return '<main>' + wtabs + head + faseCard(false) + quick + items.join('') + fin + '</main>';
@@ -1606,6 +1664,7 @@ function viewerHtml() {
   return '<div class="viewer"><div class="vb"><b>' + esc(V.title) + '</b><div class="row">' + (V.id ? '<button class="btn" data-a="delPhoto">Apagar</button>' : '') + '<button class="x-btn" data-a="viewClose" aria-label="Fechar">' + svg('x') + '</button></div></div><img src="' + V.src + '" alt="' + esc(V.title) + '"></div>';
 }
 function restHtml() {
+  if (!ST.restEnd && restPausedLeft()) { const l = restPausedLeft(); return '<div class="restbar held" id="restbar"><div class="sp"><b id="restt">' + Math.floor(l / 60) + ':' + pad2(l % 60) + '</b><div class="xs">descanso pausado · volta ao retomar o treino</div></div><button class="btn" data-a="restStop">Parar</button></div>'; }
   if (!ST.restEnd) return ''; const left = Math.max(0, Math.ceil((ST.restEnd - Date.now()) / 1000));
   return '<div class="restbar ' + (left === 0 ? 'go' : '') + '" id="restbar"><div class="sp"><b id="restt">' + (left > 0 ? Math.floor(left / 60) + ':' + pad2(left % 60) : 'Bora!') + '</b><div class="xs">' + (left > 0 ? 'descanso de ' + restTxt(ST.restDur) : 'próxima série') + '</div></div><button class="btn" data-a="restStop">' + (left > 0 ? 'Parar' : 'OK') + '</button></div>';
 }
@@ -1651,7 +1710,10 @@ const ACT = {
   tbarra(v, el) { const i = parseInt(el.dataset.i, 10), ph = el.dataset.ph || ''; editDraft(el.dataset.w, dr => { const r = browOf(dr, i); r.done = !r.done; if (r.done && r.v === '' && ph !== '') r.v = ph; }); },
   hist(v) { ST.hOpen = Object.assign({}, ST.hOpen, { [v]: !ST.hOpen[v] }); render(); },
   rest(v) { startRest(parseInt(v, 10)); },
-  restStop() { ST.restEnd = null; render(); },
+  restStop() { ST.restEnd = null; ST.restPausedLeft = 0; render(); },
+  pauseW(v) { pauseDraft(v); },
+  resumeW(v) { resumeDraft(v); },
+  resumeGo(v) { resumeDraft(v); ST.tab = 'treino'; ST.selW = v; render(); window.scrollTo(0, 0); },
   finish() { finish(); },
   discard(v, el) { const W = el.dataset.w; if (!window.confirm('Descartar o que foi registrado nesse treino?')) return; mut(d => { delete d.drafts[W]; }); },
   meal(v) { const d = JSON.parse(JSON.stringify(ST.dieta)); if (!d.days) d.days = {}; const t0 = ymd(nowD()); const x = d.days[t0] = d.days[t0] || {}; x[v] = !x[v]; saveJ(KEY_DIETA, d); ST.dieta = d; render(); },
@@ -1704,6 +1766,12 @@ setInterval(() => {
   if (Date.now() > ST.restEnd + 20000) { ST.restEnd = null; render(); return; }
   const t = document.getElementById('restt'); const bx = document.getElementById('restbar');
   if (t && bx) { if (left === 0 && !bx.classList.contains('go')) { render(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} } else if (left > 0) t.textContent = Math.floor(left / 60) + ':' + pad2(left % 60); }
+}, 1000);
+// v5.8: relógio do tempo de treino (para quando o treino está pausado)
+setInterval(() => {
+  const el = document.getElementById('wktime'); if (!el) return;
+  const dr = D().drafts && D().drafts[el.dataset.w]; const ms = dr ? elapsedMs(dr, Date.now()) : null;
+  if (ms != null) { const t = fmtClock(ms); if (el.textContent !== t) el.textContent = t; }
 }, 1000);
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 const _tab = (() => { try { return new URLSearchParams(location.search).get('tab'); } catch (e) { return null; } })();
