@@ -308,6 +308,14 @@ svg.ch{width:100%;height:auto;display:block}
 .pzhome .btn{background:var(--red);border-color:var(--red);color:#fff;min-height:48px;padding:0 18px}
 .restbar.held{background:var(--s3);color:var(--tx);border:1px solid var(--line)}
 .restbar.held .btn{border-color:var(--tx);color:var(--tx)}
+
+/* v5.9 frase motivacional */
+.qcard{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(236,48,19,.16),rgba(236,48,19,.05));border:1px solid rgba(236,48,19,.45);border-left:3px solid var(--red);border-radius:14px;padding:12px 10px 12px 14px}
+.qcard .qbody{flex:1;min-width:0}
+.qtxt{font-style:italic;font-size:15px;line-height:1.4;color:var(--tx)}
+.qau{margin-top:6px;font:700 12px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--red2)}
+.qnext{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,48,19,.45);color:var(--mu);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
+.qnext:active{color:var(--tx);border-color:var(--red)}
 </style>
 </head><body>
 <div id="app"></div>
@@ -827,8 +835,45 @@ function nextW(Dd) {
 }
 const curW = (Dd, nw) => (ST.selW && PLAN[ST.selW] ? ST.selW : null) || TABS.find(L => Dd.drafts && Dd.drafts[L]) || nw;
 const lastFor = (S, id) => { for (let k = S.length - 1; k >= 0; k--) if (S[k].ex && S[k].ex[id]) return S[k]; return null; };
+// ── v5.9 · frase motivacional do treino (A, B, C, F) ──
+const QUOTES = [{"t": "Não existe talento aqui, isto é trabalho duro. Isto é uma obsessão.", "a": "Conor McGregor"}, {"t": "Precisão vence potência, e timing vence velocidade.", "a": "Conor McGregor"}, {"t": "Quer saber qual é o meu anel favorito? O próximo.", "a": "Tom Brady"}, {"t": "Você está em perigo de viver uma vida tão confortável e fácil que vai morrer sem nunca perceber o seu verdadeiro potencial.", "a": "David Goggins"}, {"t": "Eu posso aceitar falhar, todo mundo falha em alguma coisa. Mas não posso aceitar não tentar.", "a": "Michael Jordan"}, {"t": "Eu errei mais de 9 mil arremessos na minha carreira. Perdi quase 300 jogos. 26 vezes confiaram em mim para fazer o arremesso da vitória e eu errei. Falhei muitas e muitas vezes na minha vida. E é por isso que tenho sucesso.", "a": "Michael Jordan"}, {"t": "Eu odiava cada minuto de treino, mas dizia: não desista. Sofra agora e viva o resto da vida como campeão.", "a": "Muhammad Ali"}, {"t": "A luta é ganha ou perdida longe das testemunhas: nos bastidores, na academia e na estrada, muito antes de eu dançar sob aquelas luzes.", "a": "Muhammad Ali"}, {"t": "Campeões não são feitos nas academias. Campeões são feitos de algo que têm lá dentro: um desejo, um sonho, uma visão.", "a": "Muhammad Ali"}, {"t": "Dentro ou fora do ringue, não tem nada de errado em cair. O errado é ficar caído.", "a": "Muhammad Ali"}, {"t": "As últimas três ou quatro repetições é que fazem o músculo crescer.", "a": "Arnold Schwarzenegger"}, {"t": "Não pare quando estiver cansado. Pare quando terminar."}, {"t": "A excelência não é uma habilidade, é uma atitude."}, {"t": "Constância ganha de motivação todo dia."}, {"t": "O treino que mais conta é o que você fez sem vontade."}, {"t": "Mais uma série bem feita. Sem pressa, sem roubar."}, {"t": "Disciplina é fazer o que precisa ser feito, mesmo no dia pesado."}, {"t": "Cada treino fechado é um tijolo no físico que você quer."}, {"t": "Não negocia com a preguiça. Começa a primeira série."}, {"t": "Ninguém nunca se arrependeu de ter ido treinar."}, {"t": "Carga sobe com paciência, técnica e presença."}, {"t": "Foco na próxima repetição. O resto é barulho."}, {"t": "Treino bom não é o perfeito — é o que foi feito."}, {"t": "Você não precisa estar 100% hoje. Só precisa aparecer."}, {"t": "Hoje é dia de construir o resultado que vai aparecer daqui a meses."}, {"t": "Respira. Mantém a calma sob pressão e confia no treino."}, {"t": "Um treino de cada vez. Uma série de cada vez."}, {"t": "O corpo alcança o que a mente insiste."}, {"t": "Começou? Então termina bem."}, {"t": "Pequenos ganhos somados viram resultado grande."}, {"t": "Técnica primeiro, carga depois."}, {"t": "Sua única competição hoje é o seu último treino."}];
+const KEY_QUOTE = 'foco.quote.v1'; // v5.9: frases recentes, pra não repetir (separado do foco.v1)
+const QUOTE_RECENT_N = 8;
+const quoteIdxOk = i => Number.isInteger(i) && i >= 0 && i < QUOTES.length;
+function quoteRecent() { const q = loadJ(KEY_QUOTE, {}); return Array.isArray(q.recent) ? q.recent.filter(quoteIdxOk) : []; }
+function pickQuote(exclude) {
+  const recent = quoteRecent(); const avoid = new Set(recent);
+  if (quoteIdxOk(exclude)) avoid.add(exclude);
+  let pool = QUOTES.map((_, i) => i).filter(i => !avoid.has(i));
+  if (!pool.length) pool = QUOTES.map((_, i) => i).filter(i => i !== exclude);
+  const idx = pool[Math.floor(Math.random() * pool.length)];
+  saveJ(KEY_QUOTE, { recent: recent.filter(i => i !== idx).concat([idx]).slice(-QUOTE_RECENT_N) });
+  return idx;
+}
+// Garante uma frase fixa no rascunho ativo. Rascunho antigo (ex.: Treino C em andamento) sem quoteIdx ganha uma agora.
+function ensureQuote(W) {
+  const dr = D().drafts && D().drafts[W]; if (!dr) return;
+  if (quoteIdxOk(dr.quoteIdx)) return;
+  const pre = ST.quotePre && ST.quotePre[W];
+  const idx = quoteIdxOk(pre) ? pre : pickQuote(null);
+  if (ST.quotePre) delete ST.quotePre[W];
+  const next = JSON.parse(JSON.stringify(ST.data)); next.drafts[W].quoteIdx = idx; saveData(next); ST.data = next;
+}
+function quoteCard(W, dr) {
+  let idx;
+  if (dr) { ensureQuote(W); idx = D().drafts[W].quoteIdx; }
+  else { ST.quotePre = ST.quotePre || {}; if (!quoteIdxOk(ST.quotePre[W])) ST.quotePre[W] = pickQuote(null); idx = ST.quotePre[W]; }
+  const q = QUOTES[idx]; if (!q) return '';
+  return '<div class="qcard" id="qcard"><div class="qbody"><div class="qtxt">“' + esc(q.t) + '”</div>' + (q.a ? '<div class="qau">— ' + esc(q.a) + '</div>' : '') + '</div><button class="qnext" data-a="quoteNext" data-v="' + W + '" aria-label="Outra frase" title="Outra frase">↻</button></div>';
+}
+function nextQuote(W) {
+  const dr = D().drafts && D().drafts[W];
+  if (dr) { const cur = quoteIdxOk(dr.quoteIdx) ? dr.quoteIdx : null; const idx = pickQuote(cur); const next = JSON.parse(JSON.stringify(ST.data)); next.drafts[W].quoteIdx = idx; saveData(next); ST.data = next; }
+  else { ST.quotePre = ST.quotePre || {}; ST.quotePre[W] = pickQuote(quoteIdxOk(ST.quotePre[W]) ? ST.quotePre[W] : null); }
+  render();
+}
 function editDraft(W, fn, keep) {
-  (keep ? mutKeep : mut)(d => { if (!d.drafts[W]) d.drafts[W] = { start: null, sets: {}, checks: {}, barra: [] }; const dr = d.drafts[W]; if (!dr.start) dr.start = Date.now(); fn(dr); });
+  (keep ? mutKeep : mut)(d => { if (!d.drafts[W]) d.drafts[W] = { start: null, sets: {}, checks: {}, barra: [] }; const dr = d.drafts[W]; if (!dr.start) dr.start = Date.now(); if (!quoteIdxOk(dr.quoteIdx)) { const pre = ST.quotePre && ST.quotePre[W]; dr.quoteIdx = quoteIdxOk(pre) ? pre : pickQuote(null); if (ST.quotePre) delete ST.quotePre[W]; } fn(dr); });
 }
 function rowOf(dr, id, i) { if (!dr.sets) dr.sets = {}; if (!dr.sets[id]) dr.sets[id] = []; const a = dr.sets[id]; while (a.length <= i) a.push({ kg: '', reps: '', done: false }); if (!a[i]) a[i] = { kg: '', reps: '', done: false }; return a[i]; }
 function browOf(dr, i) { if (!dr.barra) dr.barra = []; while (dr.barra.length <= i) dr.barra.push({ v: '', done: false }); if (!dr.barra[i]) dr.barra[i] = { v: '', done: false }; return dr.barra[i]; }
@@ -1479,7 +1524,7 @@ function viewTreino() {
   const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button></div>';
-  return '<main>' + wtabs + head + faseCard(false) + quick + items.join('') + fin + '</main>';
+  return '<main>' + wtabs + head + quoteCard(W, dr) + faseCard(false) + quick + items.join('') + fin + '</main>';
 }
 
 // ───────── DIETA ─────────
@@ -1711,6 +1756,7 @@ const ACT = {
   hist(v) { ST.hOpen = Object.assign({}, ST.hOpen, { [v]: !ST.hOpen[v] }); render(); },
   rest(v) { startRest(parseInt(v, 10)); },
   restStop() { ST.restEnd = null; ST.restPausedLeft = 0; render(); },
+  quoteNext(v) { nextQuote(v); },
   pauseW(v) { pauseDraft(v); },
   resumeW(v) { resumeDraft(v); },
   resumeGo(v) { resumeDraft(v); ST.tab = 'treino'; ST.selW = v; render(); window.scrollTo(0, 0); },
