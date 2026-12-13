@@ -322,22 +322,15 @@ a.ilha{text-decoration:none;white-space:nowrap}
 .quick a.ilha{flex:0 0 auto;padding:0 14px;border-color:rgba(236,48,19,.55)}
 .restbar a.ilha{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #111;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;color:#111}
 .restbar.held a.ilha{border-color:var(--tx);color:var(--tx)}
-/* v5.11 progresso do treino em % */
-.pct{font:800 30px/1 var(--hd);letter-spacing:.01em;min-width:64px;text-align:right}
-.pct small{font-size:18px;color:var(--mu)}
-.progress.full .bar i{background:var(--ok)}.progress.full .pct,.progress.full .pct small{color:var(--ok)}
-.ring{position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:3.5}
-.ring .bg{stroke:var(--s3)}.ring .fg{stroke:var(--red2);stroke-linecap:round}
-.ring b{position:relative;font:800 15px/1 var(--hd);color:var(--mu)}
-.ex.done .ring .fg{stroke:var(--ok)}.ex.done .ring b{color:var(--ok)}
-.ring.pop,.fullban.pop{animation:rpop .45s ease}
-@keyframes rpop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
-.fullban{margin-top:12px;border-radius:14px;background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.45);padding:12px 14px;display:flex;align-items:center;gap:12px}
-.fullban b{display:block;font:800 22px/1 var(--hd);text-transform:uppercase;letter-spacing:.03em;color:var(--ok)}
-.fullban span{display:block;font-size:13px;color:var(--mu);margin-top:4px}
-.fullban .btn{flex:none;border-color:var(--ok);color:var(--ok)}
+
+/* v5.11 Construindo hoje */
+.bcard{position:relative;height:158px;border-radius:var(--r);overflow:hidden;border:1px solid rgba(236,48,19,.38);background:var(--s1)}
+.bcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.bcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,10,0) 35%,rgba(9,9,10,.55) 62%,rgba(9,9,10,.94) 100%);pointer-events:none}
+.bcard .btxt{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.bcard .bey{font:700 12px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--red2)}
+.bcard .bsub{margin-top:5px;font:800 21px/1.05 var(--hd);text-transform:uppercase;letter-spacing:.02em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.bcard.jiu{margin-top:4px}
 </style>
 </head><body>
 <div id="app"></div>
@@ -898,25 +891,6 @@ function editDraft(W, fn, keep) {
   (keep ? mutKeep : mut)(d => { if (!d.drafts[W]) d.drafts[W] = { start: null, sets: {}, checks: {}, barra: [] }; const dr = d.drafts[W]; if (!dr.start) dr.start = Date.now(); if (!quoteIdxOk(dr.quoteIdx)) { const pre = ST.quotePre && ST.quotePre[W]; dr.quoteIdx = quoteIdxOk(pre) ? pre : pickQuote(null); if (ST.quotePre) delete ST.quotePre[W]; } fn(dr); });
 }
 function rowOf(dr, id, i) { if (!dr.sets) dr.sets = {}; if (!dr.sets[id]) dr.sets[id] = []; const a = dr.sets[id]; while (a.length <= i) a.push({ kg: '', reps: '', done: false }); if (!a[i]) a[i] = { kg: '', reps: '', done: false }; return a[i]; }
-// ── v5.11 · progresso do treino em % (só leitura dos rascunhos; não muda nada salvo) ──
-function progOf(Dd, W) {
-  const P = PLAN[W]; const dr = (Dd.drafts && Dd.drafts[W]) || null; let done = 0, tot = 0;
-  if (!P) return { done: 0, tot: 0, pct: 0 };
-  P.ex.forEach(e => { for (let i = 0; i < e.s; i++) { tot++; const r = dr && dr.sets && dr.sets[e.id] && dr.sets[e.id][i]; if (r && r.done) done++; } });
-  if (P.barra) { const st = Math.min((Dd.barra && Dd.barra.stage) || 0, BARRA.length); const B = BARRA[st] || { sets: 3 }; for (let i = 0; i < B.sets; i++) { tot++; const r = dr && dr.barra && dr.barra[i]; if (r && r.done) done++; } }
-  return { done, tot, pct: tot ? Math.round(done / tot * 100) : 0 };
-}
-function ringHtml(done, tot, label, pop) {
-  const C = 2 * Math.PI * 15, f = tot ? Math.min(1, done / tot) : 0;
-  return '<div class="ring' + (pop ? ' pop' : '') + '" role="img" aria-label="' + done + ' de ' + tot + ' séries"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + (C * (1 - f)).toFixed(2) + '"' + (f === 0 ? ' style="opacity:0"' : '') + '/></svg><b>' + (tot && done >= tot ? '✓' : esc(label)) + '</b></div>';
-}
-function watchProg(W, popKey, fn) {
-  const b = progOf(D(), W);
-  ST.ringPop = popKey; clearTimeout(watchProg._r); watchProg._r = setTimeout(() => { ST.ringPop = null; }, 600);
-  fn();
-  const a = progOf(D(), W);
-  if (a.tot && a.done === a.tot && b.done < a.tot) { ST.fullPop = W; clearTimeout(watchProg._f); watchProg._f = setTimeout(() => { ST.fullPop = null; }, 2600); toast('Treino ' + WL(W) + ' 100% fechado! 💪'); }
-}
 function browOf(dr, i) { if (!dr.barra) dr.barra = []; while (dr.barra.length <= i) dr.barra.push({ v: '', done: false }); if (!dr.barra[i]) dr.barra[i] = { v: '', done: false }; return dr.barra[i]; }
 
 // ── v5.8 · pausar / retomar treino (A, B, C, F). Campos novos no rascunho: pausedAt (ms ou null) e pausedMs (acumulado). Rascunhos antigos sem eles = não pausado. ──
@@ -1427,7 +1401,7 @@ function viewHoje() {
     const cnt = { up: 0, reav: 0, down: 0 }; PLAN[nw].ex.forEach(e => { const k = sugOf(e, S, t0).k; if (cnt[k] != null) cnt[k]++; });
     const sg = [cnt.up ? '↑ ' + cnt.up + ' pra subir carga' : '', cnt.down ? '↓ ' + cnt.down + ' pra manter/baixar' : '', cnt.reav ? '! ' + cnt.reav + ' com carga a reavaliar' : ''].filter(Boolean).join(' · ');
     const when = nx ? (nx.i === 0 ? 'Treino de hoje' : 'Próximo treino · ' + (nx.i === 1 ? 'amanhã' : (nx.when || ''))) : 'Próximo treino';
-    hero = '<div class="hero"><div class="big">' + esc(nw) + '</div><div class="kick">' + esc(when) + '</div><div class="ttl">' + esc(PLAN[nw].title) + '</div><div class="meta">' + PLAN[nw].ex.length + ' exercícios · ~' + estMin(nw) + ' min' + (nx && nx.i === 0 ? ' · ' + esc((nx.s || '').split(' · ')[0]) : '') + '</div>' + (sg ? '<div class="sg">' + esc(sg) + '</div>' : '') + '<div style="flex:1;min-height:10px"></div><button class="cta" data-a="startW" data-v="' + nw + '">' + (hasDraft ? 'Continuar' : 'Começar') + ' treino ' + nw + (hasDraft ? ' · ' + progOf(Dd, nw).pct + '%' : '') + '</button></div>';
+    hero = '<div class="hero"><div class="big">' + esc(nw) + '</div><div class="kick">' + esc(when) + '</div><div class="ttl">' + esc(PLAN[nw].title) + '</div><div class="meta">' + PLAN[nw].ex.length + ' exercícios · ~' + estMin(nw) + ' min' + (nx && nx.i === 0 ? ' · ' + esc((nx.s || '').split(' · ')[0]) : '') + '</div>' + (sg ? '<div class="sg">' + esc(sg) + '</div>' : '') + '<div style="flex:1;min-height:10px"></div><button class="cta" data-a="startW" data-v="' + nw + '">' + (hasDraft ? 'Continuar' : 'Começar') + ' treino ' + nw + '</button></div>';
   }
   const ag = M.items.length ? '<div class="card flat">' + M.items.map(agendaRow).join('') + '</div>' : '';
   const wkDone = S.filter(s => s.w === 'F' && s.day >= ymd(m0) && s.day <= ymd(addD(m0, 6))).length;
@@ -1437,7 +1411,7 @@ function viewHoje() {
   const tip = S.length < 4 && !Dd.tipOff ? '<div class="card row"><div class="sp"><div class="kick">Volta aos treinos</div><div class="sm" style="margin-top:6px;color:#d7d3cc">Último registro com mais de 60 dias vira “carga a reavaliar”: o app sugere ~75%. Bateu o topo das reps em todas as séries? Aparece “Subir carga”.</div></div><button class="x-btn" data-a="hideTip" aria-label="Fechar dica">' + svg('x') + '</button></div>' : '';
   const pz = pausedBanner();
   return '<main>' + pz + hero + '<h2 class="sec">Hoje <small>' + esc(M.items.length ? 'agenda do dia' : '') + '</small></h2>' + ag
-    + '<h2 class="sec">Meta da semana <small>' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + '</small></h2>' + goalsHtml(ws) + faseCard(false) + forca + stats + tip + '</main>';
+    + buildCard('J') + '<h2 class="sec">Meta da semana <small>' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + '</small></h2>' + goalsHtml(ws) + faseCard(false) + forca + stats + tip + '</main>';
 }
 
 // ───────── SEMANA ─────────
@@ -1516,10 +1490,24 @@ function pausedBanner() {
   const el = elapsedMs(Dd.drafts[L], Date.now());
   return '<div class="pzhome"><div class="sp"><b>⏸ Treino ' + esc(WL(L)) + ' pausado</b><span>' + (el != null ? 'Tempo parado em ' + fmtClock(el) + ' · ' : '') + 'suas séries estão salvas</span></div><button class="btn" data-a="resumeGo" data-v="' + L + '">Retomar</button></div>';
 }
+// ── v5.11 · cartão "Construindo hoje" (foto do que ele está construindo) ──
+// Obs.: as fotos build-B.jpg (costas/barra fixa) e build-C.jpg (agachamento) vieram com as letras trocadas em relação à ficha (B = pernas, C = costas), então cada treino usa a foto do seu conteúdo.
+const BUILD = {
+  A: { img: 'A', sub: 'Peito, ombros largos e tríceps definidos' },
+  B: { img: 'C', sub: 'Pernas explosivas e core atlético' },
+  C: { img: 'B', sub: 'Costas em V, bíceps e sua 1ª barra fixa' },
+  F: { img: 'F', sub: 'Força bruta, base sólida e explosão' },
+  J: { img: 'J', sub: 'Faixa azul 1º grau · construindo os próximos graus no tatame' },
+};
+function buildCard(k) {
+  const b = BUILD[k]; if (!b) return '';
+  const eye = k === 'J' ? 'Rumo à faixa roxa' : 'Construindo hoje';
+  return '<div class="bcard' + (k === 'J' ? ' jiu' : '') + '" data-build="' + k + '"><img src="img/build-' + b.img + '.jpg" alt="' + esc(eye + ': ' + b.sub) + '" loading="lazy" decoding="async"><div class="btxt"><div class="bey">' + esc(eye) + '</div><div class="bsub">' + esc(b.sub) + '</div></div></div>';
+}
 function viewTreino() {
   const Dd = D(), S = Dd.sessions, now = nowD(), t0 = ymd(now); const nw = nextW(Dd); const W = curW(Dd, nw); const P = PLAN[W]; const dr = (Dd.drafts && Dd.drafts[W]) || null;
   const jiuToday = planFor(now)[wdi(now)].some(p => p.k === 'jiu');
-  let n = 0; const nn = () => String(++n).padStart(2, '0');
+  let n = 0, doneSets = 0, totalSets = 0; const nn = () => String(++n).padStart(2, '0');
   const st = Math.min(Dd.barra.stage || 0, BARRA.length); const blogs = S.filter(s => s.barra).map(s => ({ day: s.day, stage: s.barra.stage, vals: s.barra.vals }));
   const tgt = b => (b.sets > 1 ? b.sets + ' × ' : '') + b.target + ' ' + unitTxt(b.unit, b.target);
   const checkItem = (k, name, meta, g, info) => {
@@ -1530,19 +1518,18 @@ function viewTreino() {
   const barraItem = () => {
     const B = BARRA[st] || { n: 'Barra livre', sets: 3, target: null, unit: 'reps', how: 'Máximo de repetições limpas por série.' };
     const lastB = blogs.slice().reverse().find(l => l.stage === st); const dk = [DEMO_BARRA[Math.min(st, 5)]];
-    let bDone = 0;
     const rows = Array.from({ length: B.sets }, (_, i) => {
-      const r = (dr && dr.barra && dr.barra[i]) || { v: '', done: false }; if (r.done) bDone++; const ph = lastB ? String(lastB.vals[Math.min(i, lastB.vals.length - 1)]) : '';
+      const r = (dr && dr.barra && dr.barra[i]) || { v: '', done: false }; const ph = lastB ? String(lastB.vals[Math.min(i, lastB.vals.length - 1)]) : '';
       return '<div class="set ' + (r.done ? 'd' : '') + '" style="grid-template-columns:26px 1fr 52px"><div class="i">' + (i + 1) + '</div><input inputmode="numeric" data-in="barra" data-w="' + W + '" data-i="' + i + '" data-ph="' + esc(ph) + '" value="' + esc(r.v) + '" placeholder="' + esc(ph || (B.unit === 's' ? 'seg' : 'reps')) + '" aria-label="Série ' + (i + 1) + ' (' + (B.unit === 's' ? 'segundos' : 'repetições') + ')"><button class="ok" data-a="tbarra" data-w="' + W + '" data-i="' + i + '" data-ph="' + esc(ph) + '" aria-label="Marcar série">' + svg('check') + '</button></div>';
     }).join('');
-    return '<div class="ex ' + (bDone >= B.sets ? 'done' : '') + '"><div class="h">' + ringHtml(bDone, B.sets, nn(), ST.ringPop === '_barra') + '<div class="sp"><div class="nm">Barra · ' + esc(B.n) + '</div><div class="mt">' + (B.target ? 'Meta ' + tgt(B) + ' · etapa ' + (st + 1) + '/6' : '3 séries no máximo') + '</div></div>' + thumb(dk[0], dk) + '</div><div class="info">' + esc(B.how) + '</div><div class="sets">' + rows + '</div></div>';
+    return '<div class="ex"><div class="h"><div class="num">' + nn() + '</div><div class="sp"><div class="nm">Barra · ' + esc(B.n) + '</div><div class="mt">' + (B.target ? 'Meta ' + tgt(B) + ' · etapa ' + (st + 1) + '/6' : '3 séries no máximo') + '</div></div>' + thumb(dk[0], dk) + '</div><div class="info">' + esc(B.how) + '</div><div class="sets">' + rows + '</div></div>';
   };
   const liftItem = e => {
     const sg = sugOf(e, S, t0); const lrows = sg.lastRows; const dkey = DEMO_OF[e.id];
     const phOf = i => { if (lrows && sg.k === 'hold') { const r = lrows[Math.min(i, lrows.length - 1)]; return { kg: fk(r.kg), reps: String(r.reps) }; } return { kg: sg.kg != null ? fk(sg.kg) : '', reps: String(sg.reps ?? e.hi ?? e.lo ?? e.ph ?? 10) }; };
-    let allDone = true, eDone = 0;
+    let allDone = true;
     const rows = Array.from({ length: e.s }, (_, i) => {
-      const r = (dr && dr.sets && dr.sets[e.id] && dr.sets[e.id][i]) || { kg: '', reps: '', done: false }; const p = phOf(i); if (r.done) eDone++; else allDone = false;
+      const r = (dr && dr.sets && dr.sets[e.id] && dr.sets[e.id][i]) || { kg: '', reps: '', done: false }; const p = phOf(i); totalSets++; if (r.done) doneSets++; else allDone = false;
       return '<div class="set ' + (r.done ? 'd' : '') + '"><div class="i">' + (i + 1) + '</div><input inputmode="decimal" data-in="kg" data-w="' + W + '" data-id="' + e.id + '" data-i="' + i + '" value="' + esc(r.kg) + '" placeholder="' + esc(p.kg || 'kg') + '" aria-label="Carga em kg, série ' + (i + 1) + '"><div class="x">×</div><input inputmode="numeric" data-in="reps" data-w="' + W + '" data-id="' + e.id + '" data-i="' + i + '" value="' + esc(r.reps) + '" placeholder="' + esc(p.reps) + '" aria-label="Repetições, série ' + (i + 1) + '"><button class="ok" data-a="tset" data-w="' + W + '" data-id="' + e.id + '" data-i="' + i + '" data-kg="' + esc(p.kg) + '" data-reps="' + esc(p.reps) + '" aria-label="Marcar série feita">' + svg('check') + '</button></div>';
     }).join('');
     const info = e.mode === 'forca' ? (lrows ? 'Último treino de força (' + dm(pd(sg.lastDay)) + '): ' + kgRange(lrows) + ' kg × ' + repsTxt(lrows) + '.' : 'Sem carga de força ainda — defina no 1º treino.' + (hintOf(e, S) ? ' ' + hintOf(e, S) : '')) + (e.tip ? ' ' + e.tip : '')
@@ -1550,7 +1537,7 @@ function viewTreino() {
       : (e.kg == null ? 'Sem carga anterior — defina no 1º treino' : 'Planilha: ' + fk(e.kg) + ' kg' + (sg.last.d && (sg.last.kg !== e.kg || sg.last.src !== 'planilha') ? ' · último registro: ' + fk(sg.last.kg) + ' kg em ' + dmY(pd(sg.last.d)) : sg.last.d ? ' em ' + dmY(pd(sg.last.d)) : ''));
     const open = !!ST.hOpen[e.id];
     const hist = open ? '<div>' + sg.H.slice().reverse().map(h => '<div class="hrow"><span>' + (h.d ? dmY(pd(h.d)) : 'sem data') + ' <span class="s ' + (h.src === 'app' ? 'a' : '') + '">· ' + SRC_L[h.src] + (h.src === 'nota' ? ' · ' + esc(h.txt) : h.src === 'app' ? ' · ' + esc(h.txt) : '') + '</span></span><b>' + (h.kg != null ? fk(h.kg) + ' kg' : '—') + '</b></div>').join('') + '</div>' : '';
-    return '<div class="ex ' + (allDone ? 'done' : '') + '"><div class="h">' + ringHtml(eDone, e.s, nn(), ST.ringPop === e.id) + '<div class="sp"><div class="nm">' + esc(e.n) + '</div><div class="mt"><span class="chip ' + (PRIOR.includes(e.g) ? 'red' : '') + '">' + esc(e.g) + '</span> ' + e.s + ' × ' + esc(e.r) + ' · descanso ' + restTxt(e.rest) + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + (dkey ? thumb(dkey, [dkey]) : '') + '</div>'
+    return '<div class="ex ' + (allDone ? 'done' : '') + '"><div class="h"><div class="num">' + nn() + '</div><div class="sp"><div class="nm">' + esc(e.n) + '</div><div class="mt"><span class="chip ' + (PRIOR.includes(e.g) ? 'red' : '') + '">' + esc(e.g) + '</span> ' + e.s + ' × ' + esc(e.r) + ' · descanso ' + restTxt(e.rest) + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + (dkey ? thumb(dkey, [dkey]) : '') + '</div>'
       + (e.cue ? '<div class="cue"><b>Fique de olho</b>' + esc(e.cue) + '</div>' : '')
       + (badgeHtml(sg) ? '<div>' + badgeHtml(sg) + '</div>' : '') + '<div class="sug">' + esc(sg.txt) + '</div><div class="sets">' + rows + '</div><div class="info">' + esc(info) + '</div>'
       + '<button class="hl" data-a="hist" data-v="' + e.id + '"><span>Histórico de cargas · ' + sg.H.length + '</span><span>' + (open ? '−' : '+') + '</span></button>' + hist + '</div>';
@@ -1571,12 +1558,10 @@ function viewTreino() {
   const paused = isPaused(dr);
   const wtabs = '<div class="wtabs">' + TABS.map(L => '<button class="wtab ' + (L === W ? 'on' : '') + '" data-a="selW" data-v="' + L + '"><b>' + (L === 'F' ? 'F' : L) + '</b><span>' + (L === 'F' ? 'Força' : esc(PLAN[L].short.split(' · ')[0])) + '</span>' + (Dd.drafts && Dd.drafts[L] ? '<i>' + (isPaused(Dd.drafts[L]) ? 'Pausado' : 'Aberto') + '</i>' : L === nw ? '<i>Próximo</i>' : '') + '</button>').join('') + '</div>';
   const fillNote = ST.fillDay ? '<div class="chip red" style="margin-bottom:8px">Registrando ' + esc(niceDay(ST.fillDay)) + '</div>' : '';
-  const pr = progOf(Dd, W); const full = pr.tot > 0 && pr.done === pr.tot;
-  const fullBan = full ? '<div class="fullban' + (ST.fullPop === W ? ' pop' : '') + '"><div class="sp"><b>🏁 Treino fechado · 100%</b><span>Todas as ' + pr.tot + ' séries feitas. Finalize pra salvar.</span></div><button class="btn" data-a="finish">Finalizar</button></div>' : '';
-  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + pr.tot + ' séries · ~' + estMin(W) + ' min</div><div class="progress' + (full ? ' full' : '') + '" style="margin-top:12px"><div class="sp">' + bar(pr.done, pr.tot) + '</div><b class="pct">' + pr.pct + '<small>%</small></b></div><div class="xs mu" style="margin-top:8px">' + pr.done + ' de ' + pr.tot + ' séries · ' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + fullBan + pauseBox(W, dr, elMs, paused) + '</div>';
-  const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (pr.done === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
+  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
+  const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button>' + ilhaLink('btn ilha', ilhaSecs()) + '</div>';
-  return '<main>' + wtabs + head + quoteCard(W, dr) + faseCard(false) + quick + items.join('') + fin + '</main>';
+  return '<main>' + wtabs + head + quoteCard(W, dr) + buildCard(W) + faseCard(false) + quick + items.join('') + fin + '</main>';
 }
 
 // ───────── DIETA ─────────
@@ -1803,8 +1788,8 @@ const ACT = {
   demoI(v) { ST.demo.i = parseInt(v, 10); render(); const s = document.querySelector('.sheet'); if (s) s.scrollTop = 0; },
   demoClose() { ST.demo = null; render(); },
   check(v, el) { const W = el.dataset.w; editDraft(W, dr => { dr.checks = dr.checks || {}; dr.checks[v] = !dr.checks[v]; }); },
-  tset(v, el) { watchProg(el.dataset.w, el.dataset.id, () => toggleSet(el.dataset.w, el.dataset.id, parseInt(el.dataset.i, 10), el.dataset.kg || '', el.dataset.reps || '')); },
-  tbarra(v, el) { const i = parseInt(el.dataset.i, 10), ph = el.dataset.ph || ''; watchProg(el.dataset.w, '_barra', () => editDraft(el.dataset.w, dr => { const r = browOf(dr, i); r.done = !r.done; if (r.done && r.v === '' && ph !== '') r.v = ph; })); },
+  tset(v, el) { toggleSet(el.dataset.w, el.dataset.id, parseInt(el.dataset.i, 10), el.dataset.kg || '', el.dataset.reps || ''); },
+  tbarra(v, el) { const i = parseInt(el.dataset.i, 10), ph = el.dataset.ph || ''; editDraft(el.dataset.w, dr => { const r = browOf(dr, i); r.done = !r.done; if (r.done && r.v === '' && ph !== '') r.v = ph; }); },
   hist(v) { ST.hOpen = Object.assign({}, ST.hOpen, { [v]: !ST.hOpen[v] }); render(); },
   rest(v) { startRest(parseInt(v, 10)); },
   restStop() { ST.restEnd = null; ST.restPausedLeft = 0; render(); },

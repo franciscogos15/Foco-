@@ -1,0 +1,85 @@
+# FOCO v5 (redesign) — notas
+- Base: site publicado (commit e27c824f, 848722 B). App reescrito como HTML/CSS/JS standalone (sem bundler); dados/regras (PLAN, PHASES, DIET_CONTENT, AVAL, sugOf/sugForca...) copiados do v3 do Cobi (código-fonte em /workspace/foco-ferias3/template-new.html).
+- Fonte: src/*.js + src/style.css → `python3 src/build.py` → /workspace/foco_site_v5/index.html
+- Testes: tools/compat.js (compat foco.v1), tools/shots.js (screenshots), tools/dates.js (datas diferentes). Servidor: `cd /workspace/foco_site_v5 && python3 -m http.server 8765`.
+- Debug: ?d=AAAA-MM-DD simula a data; ?tab=evolucao.fotos abre uma aba.
+- Chave nova: foco.extra.v1 (marcação do pump). foco.v1/foco.dieta.v1/foco.corpo.v1 inalteradas.
+- Fotos dos exercícios: free-exercise-db (Unlicense), mapeamento em exmap.json.
+
+# FOCO v5.1 (ajuste Treino A — 03/12)
+- Treino A: saem push press, finisher (contagem regressiva), pendurar na barra e o aquecimento inchworm + bear crawl.
+- Aquecimento A: rotação externa (elástico/polia) + 1–2 séries leves do supino.
+- Mobilidade de quadril vai para o Treino B. Barra (pendurar) fica só no Treino C (costas).
+- Desenvolvimento vira na máquina, 4 séries, 17,5 kg, com destaque “ombro fechado”. Mesmo id (`desenv`) para o histórico.
+- Paralela vira Mergulho assistido (mesmo id `paralela`, mesmos pesos). Fotos: Dips - Triceps Version.
+- Entra Elevação lateral na polia (unilateral) 3×12–15 para deltoide lateral.
+- Força inalterada. Chaves localStorage iguais.
+
+# FOCO v5.2 (adiar treino + Grade — 04/12)
+- Em Hoje e na Agenda da semana: botão separado por item, “Não fiz o Treino X hoje” e “Não fiz o jiu hoje”.
+- Musculação A/B/C: marca o dia como adiado e empurra o treino (e os que faltam na semana) pro próximo dia disponível. Domingo de férias continua descanso. Se não couber na semana, vai pra segunda seguinte. Desfazer independente.
+- Jiu: marca “faltou” (não muda de dia, não conta na meta 5). Desfazer independente.
+- Se ontem ele treinou outra letra (ex.: A no lugar do C), hoje segue A→B→C.
+- Nova sub-aba Grade (em Semana): grade da semana com A/B/C/Força e jiu, já com feito / faltou / adiado.
+- “Lembrete no iPhone”: baixa um .ics da semana (alerta 1h antes). Sem servidor. Depois de adiar, baixa de novo.
+- Chaves: foco.v1 / dieta / corpo iguais. Grade e adiamentos em foco.extra.v1.grade (além do pump).
+
+# FOCO v5.3 (marcar dias que passaram — 05/12)
+- Dias passados na Agenda, na Grade (toque no dia) e no detalhe do dia: por item, “Fui” e “Não fui”, com Desfazer.
+- Fui na musculação marca o treino como feito, sem precisar das cargas (conta na meta x/4). Dá pra “Lançar cargas” depois.
+- Fui no jiu entra em foco.v1.jiu (mesmo lugar de sempre) e conta na meta y/5.
+- Não fui marca “faltou”. Em dia passado, não empurra o treino (diferente do “Não fiz hoje”, que adia).
+- Se ele marca Fui numa letra diferente da planejada (ex.: A na quinta), a rotação A→B→C vale pros dias seguintes.
+- Chaves iguais: jiu feito em foco.v1; faltas e adiamentos em foco.extra.v1.grade.
+
+# FOCO v5.4 (ajuste Treino B — 07/12)
+- Treino B: sai "Avanço em 3 direções (frente, lado, diagonal)" e sai o finisher "Contagem regressiva (Dan Reynolds)". Finisher fica só no C.
+- Mobilidade de quadril continua no B. A, C e Força inalterados. Cabeçalho do B: 8 exercícios · 27 séries · ~60 min.
+- Ids de imagem/demo do avanço (avanco3) continuam no código, sem uso. Chaves localStorage iguais. plan.json/widgets inalterados.
+
+# FOCO v5.5 (lanchonete da academia na Dieta — 11/12)
+- Aba Dieta: novo card recolhível "Lanchonete da academia · Energy Bar" abaixo das orientações da nutricionista, com botões Pré-treino / Pós-treino.
+- Pré-treino: shakes de whey leves (Super Mocha, Banana Nut, Açaí Power, Energy, Pitaya Fit, Passion Fruit, Mango Fruit) e lanches rápidos (Pão Energy Fit, Panqueca, Tapioca de Banana c/ Queijo).
+- Pós-treino: opções de patinho (Combo Maromba de Patinho em destaque, Escondidinho, Cuscuz Recheado, Tapioca/Crepioca de Patinho, Sanduíche Natural), de ovo (Box Combo 1 e 2, Tapioca/Crepioca de Ovo Mexido, Toast Natural, Avocado com ovo), shakes mais encorpados (Big Banana, Choco Banana, Morangurt, Staff Açaí, Staff Duo) e adicionais. Aviso: cozinha encerra 30 min antes do fechamento.
+- Sem opções de atum e sem opções de frango. Plano da nutricionista (DIET_CONTENT) intacto. Só leitura: nenhuma chave localStorage nova.
+
+# FOCO v5.6 (nova ordem do Treino A — 11/12)
+- Treino A reordenado a pedido do Francisco: Supino reto → Desenvolvimento na máquina → Francês → Tríceps polia → Mergulho assistido → Elevação lateral sentado → Elevação lateral na polia (unilateral) → Crucifixo inverso máquina → Incline dumbbell press → Voador sentado.
+- Aquecimento (rotação externa + 1–2 séries leves de supino) igual. Mesmos 10 exercícios, ids, séries, reps, descanso, cargas e dicas. B, C e Força inalterados.
+- Remada alta NÃO entrou (ele pediu pra deixar como estava). Dieta/Energy Bar da v5.5 intacta. Chaves localStorage iguais.
+
+# FOCO v5.7 (meta semanal de jiu 5 → 3 — 12/12)
+- Meta semanal de jiu-jitsu nas férias passa de 5 para 3, a pedido do Francisco. Musculação continua 4. Dias e horários da semana iguais (o jiu segue na agenda nos mesmos dias).
+- App: `JIU_FERIAS = 3` (code.js) e texto da Semana “Meta da semana: 3 jiu + 4 musculação.” (src/ui2.js). Os “/5” do jiu (meta, resumo da semana) passam a “/3” pela constante.
+- plan.json: `meta.jiu = 3`. Widget Scriptable (widgets/FOCO.js): fallback `meta.jiu = 3` e `jiuTarget` padrão 3.
+- v5.5 (Energy Bar) e v5.6 (ordem do Treino A) intactas. Chaves localStorage iguais.
+
+# FOCO v5.8 (pausar / retomar treino — 12/12)
+- Treinos A, B, C e F: no cartão do topo, abaixo do tempo, novo "Tempo de treino" (relógio m:ss ao vivo) com botão "⏸ Pausar".
+- Pausar: grava `pausedAt` no rascunho do treino em foco.v1 na hora (continua pausado se fechar/atualizar o Safari). Mostra o aviso "⏸ Pausado", troca o botão por "▶ Retomar treino" e a aba do treino mostra "Pausado".
+- Retomar: soma o tempo pausado em `pausedMs`, limpa `pausedAt` e o relógio continua de onde parou.
+- Hoje: se algum treino está pausado, aparece no topo "⏸ Treino X pausado" com botão "Retomar" (retoma e abre o treino).
+- Duração salva ao finalizar (e o resumo) desconta o tempo pausado, inclusive se finalizar com o treino pausado.
+- Descanso (Força / botões de descanso): ao pausar, o descanso em andamento fica parado mostrando "descanso pausado" e volta a contar ao retomar. O descanso não fica salvo, então depois de atualizar a página ele não volta (como antes).
+- Compatível com treino em andamento do formato antigo: sem `pausedAt`/`pausedMs` conta como não pausado. Chaves localStorage iguais. v5.5, v5.6 e v5.7 intactas.
+
+# FOCO v5.9 (frase motivacional ao começar o treino — 12/12)
+- Treinos A, B, C e F: cartão de frase logo abaixo do cartão do topo (antes da fase e dos exercícios), com a frase em itálico, o autor embaixo só quando tem autor, e um botão pequeno "↻" (Outra frase) à direita.
+- Banco com 32 frases em português: 11 com autor (Conor McGregor, Tom Brady, David Goggins, Michael Jordan, Muhammad Ali, Arnold Schwarzenegger) e 21 sem autor.
+- A frase aparece já ao abrir a tela do treino e fica fixa quando o treino começa: `quoteIdx` é gravado no rascunho em foco.v1, então não muda ao marcar série, pausar ou atualizar. Treino em andamento do formato antigo (ex.: Treino C) sem `quoteIdx` ganha uma frase ao abrir, sem perder nada.
+- Sem repetição: as últimas 8 frases sorteadas ficam em `foco.quote.v1` e não voltam a sair. Chaves antigas iguais.
+- v5.5, v5.6, v5.7 e v5.8 (pausar/retomar) intactas.
+
+# FOCO v5.10 (botão 🏝️ Ilha · Atalho "FOCO Descanso" — 13/12)
+- Novo botão compacto "🏝️ Ilha" que abre `shortcuts://run-shortcut?name=FOCO%20Descanso&input=text&text=<segundos>` pra jogar o descanso na Dynamic Island.
+- Na barra de descanso (embaixo), ao lado do "Parar", enquanto a contagem roda: manda os segundos que faltam. Também aparece na barra de descanso pausado (v5.8), com os segundos guardados. O link é atualizado a cada segundo junto com a contagem.
+- Na barra rápida do treino, ao lado de "Descanso 2:00" e "Descanso 3:00": manda 90 s, ou os segundos que faltam se tiver um descanso rodando. O link é atualizado na hora do toque.
+- É um link `<a href>` sem target, então o Safari/PWA abre o Atalho direto, sem aba vazia.
+- v5.5 a v5.9 intactas. Chaves localStorage iguais.
+
+## FOCO v5.11
+- Cartão com foto "Construindo hoje" logo abaixo da frase motivacional nos treinos A, B, C e F (158px, borda vermelha sutil, degradê escuro embaixo, texto branco).
+- Jiu-jitsu: banner "Rumo à faixa roxa · Faixa azul 1º grau · construindo os próximos graus no tatame" (img/build-J.jpg) na aba Hoje, entre a agenda do dia e "Meta da semana" (não existe tela própria de jiu).
+- Fotos em /workspace/foco_site_v5/img/build-{A,B,C,F,J}.jpg, caminhos relativos img/...
+- Atenção: build-B.jpg é a foto de barra fixa/costas e build-C.jpg é o agachamento. Como no app o Treino B é Pernas e o C é Costas, o Treino B mostra img/build-C.jpg ("Pernas explosivas e core atlético") e o Treino C mostra img/build-B.jpg ("Costas em V, bíceps e sua 1ª barra fixa").
+- Recursos v5.5 a v5.10 mantidos. Não publicado.
