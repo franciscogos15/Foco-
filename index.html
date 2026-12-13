@@ -331,6 +331,36 @@ a.ilha{text-decoration:none;white-space:nowrap}
 .bcard .bey{font:700 12px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--red2)}
 .bcard .bsub{margin-top:5px;font:800 21px/1.05 var(--hd);text-transform:uppercase;letter-spacing:.02em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .bcard.jiu{margin-top:4px}
+
+/* v5.12 Progresso do treino */
+.wprog{margin-top:14px;padding:12px 14px 13px;border-radius:14px;background:rgba(236,48,19,.07);border:1px solid rgba(236,48,19,.32)}
+.wprog .wprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wprog .wpk{display:block;font:700 12px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--red2)}
+.wprog .wpc{display:block;margin-top:5px;font-size:14px;font-weight:600;color:var(--tx)}
+.wprog .wpp{font:800 32px/1 var(--hd);color:#fff;letter-spacing:.01em}
+.wprog .wptrack{height:8px;border-radius:99px;background:var(--s3);overflow:hidden;margin-top:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03)}
+.wprog .wptrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--redd),var(--red) 55%,var(--red2));transition:width .35s ease}
+.wprog.full{background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.45)}
+.wprog.full .wpk,.wprog.full .wpp{color:var(--ok)}
+.wprog.full .wptrack i{background:linear-gradient(90deg,#2aa873,var(--ok))}
+
+/* v5.12 polish: faltam X + botão 📲 Atalho (FOCO Progresso) */
+.wprog .wpl{min-width:0}
+.wprog .wpc{line-height:1.35}
+.wprog .wpr{color:var(--red2);font-weight:800}
+.wprog.full .wpr{color:var(--ok)}
+.wprog .wpright{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.wprog .wpsc{display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:99px;border:1px solid rgba(236,48,19,.5);background:rgba(236,48,19,.12);color:var(--tx);font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap}
+.wprog.full .wpsc{border-color:rgba(62,207,142,.5);background:rgba(62,207,142,.12)}
+/* layout: Atalho na linha do título, subtítulo com largura quase toda */
+.wprog .wptop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.wprog .wprow{align-items:center}
+.wprog .wpc{margin-top:0;flex:1;min-width:0}
+.wprog .wpp{flex:none}
+.wprog .wpc{font-size:13px;letter-spacing:-.1px}
+.wprog .wpc{font-size:12.5px}
+.wprog .wps{white-space:nowrap}
+.wprog.full .wpc br{display:block;content:""}
 </style>
 </head><body>
 <div id="app"></div>
@@ -1504,6 +1534,28 @@ function buildCard(k) {
   const eye = k === 'J' ? 'Rumo à faixa roxa' : 'Construindo hoje';
   return '<div class="bcard' + (k === 'J' ? ' jiu' : '') + '" data-build="' + k + '"><img src="img/build-' + b.img + '.jpg" alt="' + esc(eye + ': ' + b.sub) + '" loading="lazy" decoding="async"><div class="btxt"><div class="bey">' + esc(eye) + '</div><div class="bsub">' + esc(b.sub) + '</div></div></div>';
 }
+// ── v5.12 · "Progresso do treino": barra do treino inteiro (séries de trabalho + barra fixa da jornada no C). Aquecimento, finisher e cárdio são marcações opcionais e não entram. ──
+function workoutProgress(W, dr, Dd) {
+  const P = PLAN[W]; let sd = 0, stot = 0, ed = 0, etot = 0;
+  const tally = flags => { etot++; stot += flags.length; const d = flags.filter(Boolean).length; sd += d; if (flags.length && d === flags.length) ed++; };
+  const barraFlags = () => { const st = Math.min((Dd.barra && Dd.barra.stage) || 0, BARRA.length); const B = BARRA[st] || { sets: 3 }; return Array.from({ length: B.sets }, (_, i) => !!(dr && dr.barra && dr.barra[i] && dr.barra[i].done)); };
+  if (P.barra === 'start') tally(barraFlags());
+  P.ex.forEach(e => tally(Array.from({ length: e.s }, (_, i) => !!(dr && dr.sets && dr.sets[e.id] && dr.sets[e.id][i] && dr.sets[e.id][i].done))));
+  if (P.barra === 'end') tally(barraFlags());
+  const pct = stot ? Math.round(sd / stot * 100) : 0;
+  return { sd, stot, ed, etot, pct, full: stot > 0 && sd >= stot };
+}
+function workoutProgressHtml(W, dr, Dd) {
+  const g = workoutProgress(W, dr, Dd); const rem = Math.max(0, g.etot - g.ed);
+  const remTxt = rem === 0 ? 'treino completo!' : rem === 1 ? 'falta 1' : 'faltam ' + rem;
+  const nome = 'Treino ' + WL(W);
+  const scTxt = nome + ' · ' + g.pct + '% · ' + (rem === 0 ? 'Treino completo!' : rem === 1 ? 'Falta 1 exercício' : 'Faltam ' + rem + ' exercícios') + ' (' + g.sd + '/' + g.stot + ' séries)';
+  const scHref = 'shortcuts://run-shortcut?name=FOCO%20Progresso&input=text&text=' + encodeURIComponent(scTxt);
+  return '<div class="wprog' + (g.full ? ' full' : '') + '" id="wprog" data-sets="' + g.sd + '/' + g.stot + '" data-ex="' + g.ed + '/' + g.etot + '" data-rem="' + rem + '" data-pct="' + g.pct + '">'
+    + '<div class="wptop"><span class="wpk">Progresso do treino</span><a class="wpsc" href="' + esc(scHref) + '" data-sc="' + esc(scTxt) + '" aria-label="Mandar o progresso do treino pro Atalho">📲 Atalho</a></div>'
+    + '<div class="wprow"><span class="wpc">' + g.ed + '/' + g.etot + ' exercícios · <b class="wpr">' + remTxt + '</b> ' + (rem === 0 ? '<br>' : '') + '<span class="wps">' + (rem === 0 ? '' : '· ') + g.sd + '/' + g.stot + ' séries</span></span><b class="wpp" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + g.pct + '" aria-label="Progresso do treino">' + g.pct + '%</b></div>'
+    + '<div class="wptrack"><i style="width:' + g.pct + '%"></i></div></div>';
+}
 function viewTreino() {
   const Dd = D(), S = Dd.sessions, now = nowD(), t0 = ymd(now); const nw = nextW(Dd); const W = curW(Dd, nw); const P = PLAN[W]; const dr = (Dd.drafts && Dd.drafts[W]) || null;
   const jiuToday = planFor(now)[wdi(now)].some(p => p.k === 'jiu');
@@ -1558,7 +1610,7 @@ function viewTreino() {
   const paused = isPaused(dr);
   const wtabs = '<div class="wtabs">' + TABS.map(L => '<button class="wtab ' + (L === W ? 'on' : '') + '" data-a="selW" data-v="' + L + '"><b>' + (L === 'F' ? 'F' : L) + '</b><span>' + (L === 'F' ? 'Força' : esc(PLAN[L].short.split(' · ')[0])) + '</span>' + (Dd.drafts && Dd.drafts[L] ? '<i>' + (isPaused(Dd.drafts[L]) ? 'Pausado' : 'Aberto') + '</i>' : L === nw ? '<i>Próximo</i>' : '') + '</button>').join('') + '</div>';
   const fillNote = ST.fillDay ? '<div class="chip red" style="margin-bottom:8px">Registrando ' + esc(niceDay(ST.fillDay)) + '</div>' : '';
-  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
+  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div>' + workoutProgressHtml(W, dr, Dd) + '<div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button>' + ilhaLink('btn ilha', ilhaSecs()) + '</div>';
   return '<main>' + wtabs + head + quoteCard(W, dr) + buildCard(W) + faseCard(false) + quick + items.join('') + fin + '</main>';

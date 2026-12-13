@@ -83,3 +83,14 @@
 - Fotos em /workspace/foco_site_v5/img/build-{A,B,C,F,J}.jpg, caminhos relativos img/...
 - Atenção: build-B.jpg é a foto de barra fixa/costas e build-C.jpg é o agachamento. Como no app o Treino B é Pernas e o C é Costas, o Treino B mostra img/build-C.jpg ("Pernas explosivas e core atlético") e o Treino C mostra img/build-B.jpg ("Costas em V, bíceps e sua 1ª barra fixa").
 - Recursos v5.5 a v5.10 mantidos. Não publicado.
+
+## FOCO v5.12
+- Treinos A, B, C e F: novo "Progresso do treino" dentro do cartão do topo, no lugar da barrinha antiga de séries. Mostra "X/Y exercícios · X/Y séries" à esquerda, a % em negrito à direita e uma barra de 8px (trilho escuro, preenchimento vermelho; verde ao chegar em 100%). Atualiza na hora ao marcar ou desmarcar série.
+- Contagem: séries de trabalho dos exercícios + séries da barra fixa da jornada (Treino C, conta como 1 exercício). Exercício conta como feito quando todas as séries dele estão marcadas. Aquecimento, finisher e cárdio (marcações opcionais) não entram, pra dar pra chegar em 100%.
+- Totais: A 10 exercícios/32 séries · B 8/27 · C 11/35 (inclui barra fixa) · F 5/17.
+- Fotos v3 em img/build-{A,B,C,F,J}.jpg e recursos v5.5 a v5.11 mantidos. Não publicado.
+
+## FOCO v5.12 (ajuste)
+- "Progresso do treino": o subtítulo agora mostra quantos exercícios faltam: "1/10 exercícios · faltam 9 · 4/32 séries", "9/10 exercícios · falta 1 · 29/32 séries" e, no fim, "10/10 exercícios · treino completo!" com "32/32 séries" na linha de baixo.
+- Novo botão compacto "📲 Atalho" na linha do título do bloco, à direita. Abre `shortcuts://run-shortcut?name=FOCO%20Progresso&input=text&text=...` com o progresso atual, ex.: "Treino A · 13% · Faltam 9 exercícios (4/32 séries)", "Treino A · 91% · Falta 1 exercício (29/32 séries)", "Treino A · 100% · Treino completo! (32/32 séries)". Atualiza a cada série marcada/desmarcada.
+- Botão "🏝️ Ilha" (FOCO Descanso) sem mudança. Não publicado.
