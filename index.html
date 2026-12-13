@@ -361,6 +361,14 @@ a.ilha{text-decoration:none;white-space:nowrap}
 .wprog .wpc{font-size:12.5px}
 .wprog .wps{white-space:nowrap}
 .wprog.full .wpc br{display:block;content:""}
+
+/* v5.13 Mural de Mentalidade */
+.idols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.idols button{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:0;background:none;border:0;color:var(--tx)}
+.idols .ph{display:block;width:100%;aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:1px solid rgba(236,48,19,.30);background:#000;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.idols img{display:block;width:100%;height:100%;object-fit:cover}
+.idols b{font:700 12px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.idols button:active .ph{border-color:var(--red)}
 </style>
 </head><body>
 <div id="app"></div>
@@ -821,6 +829,8 @@ const NOTION = {
   aval: 'https://app.notion.com/p/421a735170a28102a538d757cbe8f8d7',
 };
 const INSPO = [['3', '50% 40%'], ['6', '50% 78%'], ['1', '50% 20%'], ['4', '50% 40%'], ['5', '72% 50%'], ['2', '50% 55%']].map(a => ({ src: 'img/inspo-' + a[0] + '.jpg', pos: a[1] }));
+// v5.13 · Mural de Mentalidade (retratos padronizados 360x480, P&B)
+const IDOLS = [['goggins', 'Goggins', 'David Goggins'], ['brady', 'Tom Brady', 'Tom Brady'], ['mcgregor', 'McGregor', 'Conor McGregor'], ['jones', 'Jon Jones', 'Jon Jones'], ['arnold', 'Arnold', 'Arnold Schwarzenegger'], ['cr7', 'CR7', 'Cristiano Ronaldo'], ['messi', 'Messi', 'Lionel Messi'], ['kobe', 'Kobe', 'Kobe Bryant'], ['jordan', 'Jordan', 'Michael Jordan']].map(a => ({ src: 'img/idol-' + a[0] + '.jpg', short: a[1], full: a[2] }));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const QD = (() => { try { const q = new URLSearchParams(location.search).get('d'); return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : null; } catch (e) { return null; } })();
 const nowD = () => { const t = new Date(); if (!QD) return t; const d = pd(QD); d.setHours(t.getHours(), t.getMinutes(), 0, 0); return d; };
@@ -1767,8 +1777,9 @@ function segFotos() {
   const pair = ph.length >= 2 ? '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="kick">Antes e agora · ' + Math.round((pd(pl.day) - pd(pf.day)) / 86400000) + ' dias</div><div class="pair"><div><img src="' + pf.src + '" alt="Primeira foto"><em>' + dm(pd(pf.day)) + '</em></div><div><img src="' + pl.src + '" alt="Foto mais recente"><em>' + dm(pd(pl.day)) + '</em></div></div></div>' : '';
   const grid = ph.length ? '<div class="photos">' + ph.slice().reverse().map(p => '<button data-a="photo" data-v="' + esc(p.id) + '"><img src="' + p.src + '" alt="Foto"><em>' + dm(pd(p.day)) + '</em></button>').join('') + '</div>' : '<div class="card mu sm">Nenhuma foto ainda. As fotos ficam só neste aparelho.</div>';
   const insp = '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="kick">Referências de shape</div><div class="insp">' + INSPO.map((im, i) => '<button data-a="inspo" data-v="' + i + '"><img src="' + im.src + '" alt="Referência ' + (i + 1) + '" style="object-position:' + im.pos + '" loading="lazy"></button>').join('') + '</div></div>';
+  const mural = '<div class="card" id="mural" style="display:flex;flex-direction:column;gap:12px"><div><div class="kick">Mentalidade</div><div class="sm mu" style="margin-top:4px">Referências · foco e disciplina</div></div><div class="idols">' + IDOLS.map((p, i) => '<button data-a="idol" data-v="' + i + '" aria-label="' + esc(p.full) + '"><span class="ph"><img src="' + p.src + '" alt="' + esc(p.full) + '" width="360" height="480" loading="lazy" decoding="async"></span><b>' + esc(p.short) + '</b></button>').join('') + '</div></div>';
   const bk = '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="kick">Backup</div><div class="sm mu">Tudo fica salvo só neste aparelho. Exporte um backup de vez em quando.</div><div class="quick"><button class="btn" data-a="export">Exportar</button><label class="btn" style="cursor:pointer">Importar<input type="file" accept="application/json,.json" hidden data-in="import"></label></div></div>';
-  return add + pair + grid + insp + bk;
+  return add + pair + grid + insp + mural + bk;
 }
 function viewEvolucao() {
   const seg = '<div class="seg">' + [['cargas', 'Cargas'], ['corpo', 'Corpo'], ['barra', 'Barra'], ['fotos', 'Fotos']].map(s => '<button class="' + (ST.seg === s[0] ? 'on' : '') + '" data-a="seg" data-v="' + s[0] + '">' + s[1] + '</button>').join('') + '</div>';
@@ -1864,6 +1875,7 @@ const ACT = {
   sumClose() { ST.summary = null; render(); },
   photo(v) { const p = ST.photos.find(x => x.id === v); if (p) { ST.viewer = { src: p.src, title: dm(pd(p.day)), id: p.id }; render(); } },
   inspo(v) { const im = INSPO[parseInt(v, 10)]; ST.viewer = { src: im.src, title: 'Referência ' + (parseInt(v, 10) + 1), id: null }; render(); },
+  idol(v) { const p = IDOLS[parseInt(v, 10)]; if (!p) return; ST.viewer = { src: p.src, title: p.full, id: null }; render(); },
   viewClose() { ST.viewer = null; render(); },
   async delPhoto() { const V = ST.viewer; if (!V || !V.id) return; if (!window.confirm('Apagar essa foto?')) return; try { await idb.tx(st => st.delete(V.id)); } catch (e) {} ST.viewer = null; ST.photos = await idb.all(); render(); },
   async export() {

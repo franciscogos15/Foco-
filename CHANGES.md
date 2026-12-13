@@ -94,3 +94,9 @@
 - "Progresso do treino": o subtítulo agora mostra quantos exercícios faltam: "1/10 exercícios · faltam 9 · 4/32 séries", "9/10 exercícios · falta 1 · 29/32 séries" e, no fim, "10/10 exercícios · treino completo!" com "32/32 séries" na linha de baixo.
 - Novo botão compacto "📲 Atalho" na linha do título do bloco, à direita. Abre `shortcuts://run-shortcut?name=FOCO%20Progresso&input=text&text=...` com o progresso atual, ex.: "Treino A · 13% · Faltam 9 exercícios (4/32 séries)", "Treino A · 91% · Falta 1 exercício (29/32 séries)", "Treino A · 100% · Treino completo! (32/32 séries)". Atualiza a cada série marcada/desmarcada.
 - Botão "🏝️ Ilha" (FOCO Descanso) sem mudança. Não publicado.
+
+## FOCO v5.13 (Mural de Mentalidade)
+- Evolução › Fotos: novo cartão "Mentalidade · Referências · foco e disciplina" logo abaixo de "Referências de shape" (as inspo-*), com grade 3×3 (gap 8px) de 9 retratos 3:4: Goggins, Tom Brady, McGregor, Jon Jones, Arnold, CR7, Messi, Kobe e Jordan. Moldura escura de 10px com borda vermelha sutil e nome em caixa alta embaixo. Tocar no retrato abre o visualizador de tela cheia já existente com o nome completo.
+- Retratos reais (Wikimedia Commons), padronizados em estilo foto de RG: 360×480, JPEG progressivo q84, preto e branco de alto contraste, olhos a ~40% do topo, cabeça centralizada e com o mesmo tamanho, exposição do rosto normalizada, vinheta/foco escuro igual em todos. Arquivos img/idol-{goggins,brady,mcgregor,jones,arnold,cr7,messi,kobe,jordan}.jpg.
+- Obs.: a foto do Goggins é de baixa resolução (única frontal e livre achada); Kobe e Jordan estão com sorriso leve.
+- v5.5 a v5.12 mantidos (barra de progresso do treino + 📲 Atalho, fotos build-*, 🏝️ Ilha, 32 frases, pausar/retomar, meta 3 jiu, ordem do Treino A, Energy Bar). Não publicado.
