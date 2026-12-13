@@ -316,6 +316,12 @@ svg.ch{width:100%;height:auto;display:block}
 .qau{margin-top:6px;font:700 12px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--red2)}
 .qnext{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,48,19,.45);color:var(--mu);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
 .qnext:active{color:var(--tx);border-color:var(--red)}
+
+/* v5.10 botão Ilha (Atalho FOCO Descanso) */
+a.ilha{text-decoration:none;white-space:nowrap}
+.quick a.ilha{flex:0 0 auto;padding:0 14px;border-color:rgba(236,48,19,.55)}
+.restbar a.ilha{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid #111;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;color:#111}
+.restbar.held a.ilha{border-color:var(--tx);color:var(--tx)}
 </style>
 </head><body>
 <div id="app"></div>
@@ -897,6 +903,14 @@ function resumeDraft(W) {
   ST.restPausedLeft = 0;
   render(); // redesenha a barra de descanso já retomada
 }
+// ── v5.10 · botão "🏝️ Ilha": abre o Atalho "FOCO Descanso" com os segundos do descanso (Dynamic Island) ──
+function ilhaSecs() {
+  if (ST.restEnd) { const left = Math.ceil((ST.restEnd - Date.now()) / 1000); if (left > 0) return left; }
+  if (restPausedLeft()) return restPausedLeft();
+  return 90;
+}
+const ilhaUrl = s => 'shortcuts://run-shortcut?name=FOCO%20Descanso&input=text&text=' + Math.max(1, Math.round(s));
+const ilhaLink = (cls, secs) => '<a class="' + cls + '" href="' + ilhaUrl(secs) + '" data-ilha="1" aria-label="Mandar o descanso pra Dynamic Island">🏝️ Ilha</a>';
 function startRest(sec) { ST.restPausedLeft = 0; ST.restEnd = Date.now() + sec * 1000; ST.restDur = sec; render(); }
 function toggleSet(W, id, i, phKg, phReps) {
   let nowDone = false;
@@ -1523,7 +1537,7 @@ function viewTreino() {
   const fillNote = ST.fillDay ? '<div class="chip red" style="margin-bottom:8px">Registrando ' + esc(niceDay(ST.fillDay)) + '</div>' : '';
   const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div><div class="progress" style="margin-top:12px"><div class="sp">' + bar(doneSets, totalSets) + '</div><b class="hd" style="font-size:22px">' + doneSets + '/' + totalSets + '</b></div><div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
-  const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button></div>';
+  const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button>' + ilhaLink('btn ilha', ilhaSecs()) + '</div>';
   return '<main>' + wtabs + head + quoteCard(W, dr) + faseCard(false) + quick + items.join('') + fin + '</main>';
 }
 
@@ -1709,9 +1723,9 @@ function viewerHtml() {
   return '<div class="viewer"><div class="vb"><b>' + esc(V.title) + '</b><div class="row">' + (V.id ? '<button class="btn" data-a="delPhoto">Apagar</button>' : '') + '<button class="x-btn" data-a="viewClose" aria-label="Fechar">' + svg('x') + '</button></div></div><img src="' + V.src + '" alt="' + esc(V.title) + '"></div>';
 }
 function restHtml() {
-  if (!ST.restEnd && restPausedLeft()) { const l = restPausedLeft(); return '<div class="restbar held" id="restbar"><div class="sp"><b id="restt">' + Math.floor(l / 60) + ':' + pad2(l % 60) + '</b><div class="xs">descanso pausado · volta ao retomar o treino</div></div><button class="btn" data-a="restStop">Parar</button></div>'; }
+  if (!ST.restEnd && restPausedLeft()) { const l = restPausedLeft(); return '<div class="restbar held" id="restbar"><div class="sp"><b id="restt">' + Math.floor(l / 60) + ':' + pad2(l % 60) + '</b><div class="xs">descanso pausado · volta ao retomar o treino</div></div>' + ilhaLink('btn ilha', l) + '<button class="btn" data-a="restStop">Parar</button></div>'; }
   if (!ST.restEnd) return ''; const left = Math.max(0, Math.ceil((ST.restEnd - Date.now()) / 1000));
-  return '<div class="restbar ' + (left === 0 ? 'go' : '') + '" id="restbar"><div class="sp"><b id="restt">' + (left > 0 ? Math.floor(left / 60) + ':' + pad2(left % 60) : 'Bora!') + '</b><div class="xs">' + (left > 0 ? 'descanso de ' + restTxt(ST.restDur) : 'próxima série') + '</div></div><button class="btn" data-a="restStop">' + (left > 0 ? 'Parar' : 'OK') + '</button></div>';
+  return '<div class="restbar ' + (left === 0 ? 'go' : '') + '" id="restbar"><div class="sp"><b id="restt">' + (left > 0 ? Math.floor(left / 60) + ':' + pad2(left % 60) : 'Bora!') + '</b><div class="xs">' + (left > 0 ? 'descanso de ' + restTxt(ST.restDur) : 'próxima série') + '</div></div>' + (left > 0 ? ilhaLink('btn ilha', left) : '') + '<button class="btn" data-a="restStop">' + (left > 0 ? 'Parar' : 'OK') + '</button></div>';
 }
 
 // ───────── render ─────────
@@ -1785,6 +1799,7 @@ const ACT = {
   },
 };
 document.addEventListener('click', e => {
+  const il = e.target.closest && e.target.closest('a[data-ilha]'); if (il) il.setAttribute('href', ilhaUrl(ilhaSecs()));
   const el = e.target.closest('[data-a]'); if (!el) return;
   if (el.classList.contains('ov') && e.target !== el) return;
   const f = ACT[el.dataset.a]; if (f) { e.preventDefault(); f(el.dataset.v, el); }
@@ -1812,6 +1827,7 @@ setInterval(() => {
   if (Date.now() > ST.restEnd + 20000) { ST.restEnd = null; render(); return; }
   const t = document.getElementById('restt'); const bx = document.getElementById('restbar');
   if (t && bx) { if (left === 0 && !bx.classList.contains('go')) { render(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} } else if (left > 0) t.textContent = Math.floor(left / 60) + ':' + pad2(left % 60); }
+  const ia = bx && bx.querySelector('a[data-ilha]'); if (ia && left > 0) ia.setAttribute('href', ilhaUrl(left));
 }, 1000);
 // v5.8: relógio do tempo de treino (para quando o treino está pausado)
 setInterval(() => {
