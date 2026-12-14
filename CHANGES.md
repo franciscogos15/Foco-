@@ -117,3 +117,10 @@
 - Fotos de ação: Goggins correndo a Badwater 2007; Brady lançando no Super Bowl XLVI; Rodgers lançando (2018); Arnold levantando peso nas filmagens de Pumping Iron; Ali golpeando Liston (1964); Tyson golpeando Holmes (1988); Jordan na enterrada do concurso de 1985; Senna na McLaren no GP da Inglaterra de 1993; CR7 correndo com a bola (2009); Messi cobrando pênalti (Copa 2018); Pelé marcando gol de cabeça (Copa 1970); Neymar em jogada contra a Croácia (Copa 2014); Kobe prestes a enterrar (2008); LeBron enterrando (2011). Todas do Wikimedia Commons, com a identidade conferida pelas categorias do arquivo.
 - Fora do fundo por falta de foto real de luta no Commons: McGregor, Jon Jones, Khabib, Chimaev e Charles do Bronx (continuam no mural). Giannis ficou de fora para manter o fundo em 14 fotos de ação.
 - v5.5 a v5.14 mantidos. Não publicado.
+
+## FOCO v5.16 (complemento do Progresso do treino — 14/12, feito pelo Claude)
+- Só acrescenta; o "Progresso do treino" da v5.12 (barra, %, 📲 Atalho) ficou igual e é ele que faz a contagem (workoutProgress).
+- Anel por exercício: o número de cada exercício (e da barra fixa no C) fica dentro de um anel que enche a cada série marcada e vira ✓ quando fecha (ringHtml).
+- Aviso de 100%: ao marcar a última série aparece "Treino X 100% fechado! 💪" e, abaixo do Progresso do treino, o quadro "🏁 Treino fechado" com botão Finalizar (watchProg, fullBanHtml).
+- Hoje: botão "Continuar treino X · 67%" quando há treino aberto.
+- Atenção para quem gera o index.html a partir de outra cópia: puxe o index.html do GitHub antes, senão este complemento some. Chaves localStorage iguais.
