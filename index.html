@@ -369,6 +369,36 @@ a.ilha{text-decoration:none;white-space:nowrap}
 .idols img{display:block;width:100%;height:100%;object-fit:cover}
 .idols b{font:700 12px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;text-align:center;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .idols button:active .ph{border-color:var(--red)}
+
+/* v5.15 Jiu maior: retrato alto focado em você de costas com a faixa azul */
+.bcard.jiu{height:auto;aspect-ratio:4/5;cursor:pointer}
+.bcard.jiu img{object-position:center center}
+.bcard.jiu::after{background:linear-gradient(180deg,rgba(9,9,10,.9) 0%,rgba(9,9,10,.55) 16%,rgba(9,9,10,0) 34%,rgba(9,9,10,0) 80%,rgba(9,9,10,.55) 100%)}
+.bcard.jiu .btxt{top:14px;bottom:auto}
+.bcard.jiu .bhint{position:absolute;right:12px;bottom:10px;z-index:1;font:700 11px/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:6px 9px;border-radius:999px}
+/* v5.15 Antes do treino: visualize */
+.viz{margin-top:0}
+.viz summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.viz summary::-webkit-details-marker{display:none}
+.viz .vsub{margin:14px 0 8px;font:700 12px/1 var(--hd);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.viz .vrow{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.viz .vrow button{flex:0 0 31%;scroll-snap-align:start;padding:0;border:0;background:none}
+.viz .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.viz .vgrid .ph{border-radius:7px}
+/* v5.15 plano de fundo de ação no treino */
+#actbg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#actbg{visibility:hidden}
+body.actbg #actbg{visibility:visible}
+#actbg .ly{position:absolute;inset:-14px;background:#09090a center/cover no-repeat;opacity:0;transition:opacity 1.6s ease;filter:blur(2.5px) saturate(.85);transform:scale(1.03)}
+#actbg .ly.on{opacity:1}
+#actbg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,10,.80) 0%,rgba(9,9,10,.70) 40%,rgba(9,9,10,.80) 100%)}
+body.actbg{background:transparent}
+body.actbg #app,body.actbg .app{position:relative;z-index:1}
+body.actbg .card,body.actbg .ex,body.actbg .goal{background:rgba(19,19,21,.90)}
+body.actbg .wtabs .wtab{background:rgba(19,19,21,.88)}
+.bgsw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(19,19,21,.9);font:700 13px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--tx)}
+.bgsw b{font:700 12px/1 var(--hd);letter-spacing:.1em;padding:6px 10px;border-radius:999px;background:var(--s3);color:var(--mu)}
+.bgsw b.on{background:rgba(236,48,19,.18);color:var(--red2)}
 </style>
 </head><body>
 <div id="app"></div>
@@ -830,7 +860,7 @@ const NOTION = {
 };
 const INSPO = [['3', '50% 40%'], ['6', '50% 78%'], ['1', '50% 20%'], ['4', '50% 40%'], ['5', '72% 50%'], ['2', '50% 55%']].map(a => ({ src: 'img/inspo-' + a[0] + '.jpg', pos: a[1] }));
 // v5.13 · Mural de Mentalidade (retratos padronizados 360x480, P&B)
-const IDOLS = [['goggins', 'Goggins', 'David Goggins'], ['brady', 'Tom Brady', 'Tom Brady'], ['mcgregor', 'McGregor', 'Conor McGregor'], ['jones', 'Jon Jones', 'Jon Jones'], ['arnold', 'Arnold', 'Arnold Schwarzenegger'], ['cr7', 'CR7', 'Cristiano Ronaldo'], ['messi', 'Messi', 'Lionel Messi'], ['kobe', 'Kobe', 'Kobe Bryant'], ['jordan', 'Jordan', 'Michael Jordan'], ['ali', 'Ali', 'Muhammad Ali'], ['senna', 'Senna', 'Ayrton Senna'], ['khabib', 'Khabib', 'Khabib Nurmagomedov'], ['chimaev', 'Chimaev', 'Khamzat Chimaev'], ['charles', 'Do Bronx', 'Charles do Bronx'], ['tyson', 'Tyson', 'Mike Tyson'], ['lebron', 'LeBron', 'LeBron James'], ['rodgers', 'Rodgers', 'Aaron Rodgers'], ['giannis', 'Giannis', 'Giannis Antetokounmpo']].map(a => ({ src: 'img/idol-' + a[0] + '.jpg', short: a[1], full: a[2] }));
+const IDOLS = [['goggins', 'Goggins', 'David Goggins'], ['brady', 'Tom Brady', 'Tom Brady'], ['mcgregor', 'McGregor', 'Conor McGregor'], ['jones', 'Jon Jones', 'Jon Jones'], ['arnold', 'Arnold', 'Arnold Schwarzenegger'], ['cr7', 'CR7', 'Cristiano Ronaldo'], ['messi', 'Messi', 'Lionel Messi'], ['kobe', 'Kobe', 'Kobe Bryant'], ['jordan', 'Jordan', 'Michael Jordan'], ['ali', 'Ali', 'Muhammad Ali'], ['senna', 'Senna', 'Ayrton Senna'], ['khabib', 'Khabib', 'Khabib Nurmagomedov'], ['chimaev', 'Chimaev', 'Khamzat Chimaev'], ['charles', 'Do Bronx', 'Charles do Bronx'], ['tyson', 'Tyson', 'Mike Tyson'], ['lebron', 'LeBron', 'LeBron James'], ['rodgers', 'Rodgers', 'Aaron Rodgers'], ['giannis', 'Giannis', 'Giannis Antetokounmpo'], ['pele', 'Pelé', 'Pelé'], ['neymar', 'Neymar', 'Neymar']].map(a => ({ src: 'img/idol-' + a[0] + '.jpg', short: a[1], full: a[2] }));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const QD = (() => { try { const q = new URLSearchParams(location.search).get('d'); return q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : null; } catch (e) { return null; } })();
 const nowD = () => { const t = new Date(); if (!QD) return t; const d = pd(QD); d.setHours(t.getHours(), t.getMinutes(), 0, 0); return d; };
@@ -1450,7 +1480,7 @@ function viewHoje() {
   const stats = '<div class="stats3"><div class="stat"><b>' + S.length + '</b><span>treinos no total</span></div><div class="stat"><b>' + streakOf(m0) + '</b><span>sem. na meta</span></div><div class="stat"><b>' + (leftV > 0 ? leftV : '—') + '</b><span>dias de férias</span></div></div>';
   const tip = S.length < 4 && !Dd.tipOff ? '<div class="card row"><div class="sp"><div class="kick">Volta aos treinos</div><div class="sm" style="margin-top:6px;color:#d7d3cc">Último registro com mais de 60 dias vira “carga a reavaliar”: o app sugere ~75%. Bateu o topo das reps em todas as séries? Aparece “Subir carga”.</div></div><button class="x-btn" data-a="hideTip" aria-label="Fechar dica">' + svg('x') + '</button></div>' : '';
   const pz = pausedBanner();
-  return '<main>' + pz + hero + '<h2 class="sec">Hoje <small>' + esc(M.items.length ? 'agenda do dia' : '') + '</small></h2>' + ag
+  return '<main>' + pz + hero + vizCard() + '<h2 class="sec">Hoje <small>' + esc(M.items.length ? 'agenda do dia' : '') + '</small></h2>' + ag
     + buildCard('J') + '<h2 class="sec">Meta da semana <small>' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + '</small></h2>' + goalsHtml(ws) + faseCard(false) + forca + stats + tip + '</main>';
 }
 
@@ -1542,7 +1572,9 @@ const BUILD = {
 function buildCard(k) {
   const b = BUILD[k]; if (!b) return '';
   const eye = k === 'J' ? 'Rumo à faixa roxa' : 'Construindo hoje';
-  return '<div class="bcard' + (k === 'J' ? ' jiu' : '') + '" data-build="' + k + '"><img src="img/build-' + b.img + '.jpg" alt="' + esc(eye + ': ' + b.sub) + '" loading="lazy" decoding="async"><div class="btxt"><div class="bey">' + esc(eye) + '</div><div class="bsub">' + esc(b.sub) + '</div></div></div>';
+  const tap = k === 'J' ? ' data-a="jiuBig" role="button" tabindex="0" aria-label="Ver em tela cheia: você de costas com a faixa azul"' : '';
+  const hint = k === 'J' ? '<span class="bhint">Toque para ampliar</span>' : '';
+  return '<div class="bcard' + (k === 'J' ? ' jiu' : '') + '" data-build="' + k + '"' + tap + '><img src="img/build-' + (k === 'J' ? 'J-tall' : b.img) + '.jpg"' + ' alt="' + esc(eye + ': ' + b.sub) + '" loading="lazy" decoding="async">' + hint + '<div class="btxt"><div class="bey">' + esc(eye) + '</div><div class="bsub">' + esc(b.sub) + '</div></div></div>';
 }
 // ── v5.12 · "Progresso do treino": barra do treino inteiro (séries de trabalho + barra fixa da jornada no C). Aquecimento, finisher e cárdio são marcações opcionais e não entram. ──
 function workoutProgress(W, dr, Dd) {
@@ -1623,7 +1655,46 @@ function viewTreino() {
   const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div>' + workoutProgressHtml(W, dr, Dd) + '<div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button>' + ilhaLink('btn ilha', ilhaSecs()) + '</div>';
-  return '<main>' + wtabs + head + quoteCard(W, dr) + buildCard(W) + faseCard(false) + quick + items.join('') + fin + '</main>';
+  return '<main>' + wtabs + head + quoteCard(W, dr) + buildCard(W) + vizCard() + actToggle() + faseCard(false) + quick + items.join('') + fin + '</main>';
+}
+
+// ── v5.15 · "Antes do treino: visualize" (Referências de shape + Mural de Mentalidade, antes de treinar) ──
+function vizCard() {
+  return '<details class="card viz" id="visualize" open><summary><div><div class="kick">Antes do treino: visualize</div><div class="xs mu" style="margin-top:3px">Suas referências de shape e o mural de mentalidade</div></div><span class="chip">ver</span></summary>'
+    + '<div class="vsub">Referências de shape</div><div class="insp vrow">' + INSPO.map((im, i) => '<button data-a="inspo" data-v="' + i + '"><img src="' + im.src + '" alt="Referência ' + (i + 1) + '" style="object-position:' + im.pos + '" loading="lazy" decoding="async"></button>').join('') + '</div>'
+    + '<div class="vsub">Mentalidade · foco e disciplina</div><div class="idols vgrid">' + IDOLS.map((p, i) => '<button data-a="idol" data-v="' + i + '" aria-label="' + esc(p.full) + '"><span class="ph"><img src="' + p.src + '" alt="' + esc(p.full) + '" width="360" height="480" loading="lazy" decoding="async"></span></button>').join('') + '</div>'
+    + '<div class="xs mu" style="margin-top:10px">Toque numa foto para ver em tela cheia.</div></details>';
+}
+// ── v5.15 · plano de fundo de ação durante o treino (lendas em ação + referências de shape) ──
+const ACTBG = ['img/act-goggins.jpg', 'img/inspo-3.jpg', 'img/act-brady.jpg', 'img/act-kobe.jpg', 'img/inspo-6.jpg', 'img/act-cr7.jpg', 'img/act-arnold.jpg', 'img/inspo-1.jpg', 'img/act-jordan.jpg', 'img/act-neymar.jpg', 'img/inspo-4.jpg', 'img/act-ali.jpg', 'img/act-lebron.jpg', 'img/inspo-5.jpg', 'img/act-messi.jpg', 'img/act-rodgers.jpg', 'img/inspo-2.jpg', 'img/act-tyson.jpg', 'img/act-pele.jpg', 'img/act-senna.jpg'];
+const ACTBG_MS = 45000;
+let actBgOn = (() => { try { return localStorage.getItem('foco_actbg') !== '0'; } catch (e) { return true; } })();
+let actBgI = 0, actBgT = null, actBgCur = 0, actBgSeq = 0;
+function actToggle() {
+  return '<button class="bgsw" data-a="bgTog" aria-pressed="' + (actBgOn ? 'true' : 'false') + '"><span>🖼️ Fundo com as lendas em ação</span><b class="' + (actBgOn ? 'on' : '') + '">' + (actBgOn ? 'Ligado' : 'Desligado') + '</b></button>';
+}
+function actBgEl() {
+  let el = document.getElementById('actbg');
+  if (!el) { el = document.createElement('div'); el.id = 'actbg'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<div class="ly"></div><div class="ly"></div>'; document.body.insertBefore(el, document.body.firstChild); }
+  return el;
+}
+function actBgShow(i) {
+  const el = actBgEl(); const lys = el.children; const nx = 1 - actBgCur;
+  const src = ACTBG[i % ACTBG.length];
+  const im = new Image(); const seq = ++actBgSeq;
+  let done = false;
+  const go = () => { if (done || seq !== actBgSeq) return; done = true; lys[nx].style.backgroundImage = 'url("' + src + '")'; lys[nx].classList.add('on'); lys[actBgCur].classList.remove('on'); actBgCur = nx; };
+  im.onload = go; im.onerror = () => {}; im.src = src; if (im.complete && im.naturalWidth) go();
+}
+function actBgSync() {
+  const want = ST.tab === 'treino' && actBgOn;
+  const el = actBgEl();
+  document.body.classList.toggle('actbg', want);
+  if (want) {
+    if (!actBgT) { actBgShow(actBgI); actBgT = setInterval(() => { if (document.hidden) return; actBgI = (actBgI + 1) % ACTBG.length; actBgShow(actBgI); }, ACTBG_MS); }
+  } else if (actBgT) { clearInterval(actBgT); actBgT = null; }
+  if (!want) { for (const l of el.children) l.classList.remove('on'); }
+  else if (!el.children[actBgCur].classList.contains('on')) actBgShow(actBgI);
 }
 
 // ───────── DIETA ─────────
@@ -1823,6 +1894,7 @@ function render() {
   A.innerHTML = '<div class="app">' + header(ctx) + body + '</div>' + tabBar() + restHtml() + demoSheet() + daySheet() + summaryModal() + viewerHtml() + (ST.toast ? '<div class="toast">' + esc(ST.toast) + '</div>' : '');
   document.body.classList.toggle('lock', !!(ST.demo || ST.summary || ST.viewer || ST.dayOpen));
   if (!ST._noScroll) window.scrollTo(0, y); ST._noScroll = false;
+  actBgSync();
 }
 
 // ───────── eventos ─────────
@@ -1876,6 +1948,8 @@ const ACT = {
   photo(v) { const p = ST.photos.find(x => x.id === v); if (p) { ST.viewer = { src: p.src, title: dm(pd(p.day)), id: p.id }; render(); } },
   inspo(v) { const im = INSPO[parseInt(v, 10)]; ST.viewer = { src: im.src, title: 'Referência ' + (parseInt(v, 10) + 1), id: null }; render(); },
   idol(v) { const p = IDOLS[parseInt(v, 10)]; if (!p) return; ST.viewer = { src: p.src, title: p.full, id: null }; render(); },
+  jiuBig() { ST.viewer = { src: 'img/build-J-big.jpg', title: 'Rumo à faixa roxa', id: null }; render(); },
+  bgTog() { actBgOn = !actBgOn; try { localStorage.setItem('foco_actbg', actBgOn ? '1' : '0'); } catch (e) {} render(); },
   viewClose() { ST.viewer = null; render(); },
   async delPhoto() { const V = ST.viewer; if (!V || !V.id) return; if (!window.confirm('Apagar essa foto?')) return; try { await idb.tx(st => st.delete(V.id)); } catch (e) {} ST.viewer = null; ST.photos = await idb.all(); render(); },
   async export() {
