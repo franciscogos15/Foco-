@@ -118,7 +118,14 @@
 - Fora do fundo por falta de foto real de luta no Commons: McGregor, Jon Jones, Khabib, Chimaev e Charles do Bronx (continuam no mural). Giannis ficou de fora para manter o fundo em 14 fotos de ação.
 - v5.5 a v5.14 mantidos. Não publicado.
 
-## FOCO v5.16 (Dieta com fotos + fundo do treino a cada 20 s)
+## FOCO v5.16 (complemento do Progresso do treino — 14/12, feito pelo Claude)
+- Só acrescenta; o "Progresso do treino" da v5.12 (barra, %, 📲 Atalho) ficou igual e é ele que faz a contagem (workoutProgress).
+- Anel por exercício: o número de cada exercício (e da barra fixa no C) fica dentro de um anel que enche a cada série marcada e vira ✓ quando fecha (ringHtml).
+- Aviso de 100%: ao marcar a última série aparece "Treino X 100% fechado! 💪" e, abaixo do Progresso do treino, o quadro "🏁 Treino fechado" com botão Finalizar (watchProg, fullBanHtml).
+- Hoje: botão "Continuar treino X · 67%" quando há treino aberto.
+- Atenção para quem gera o index.html a partir de outra cópia: puxe o index.html do GitHub antes, senão este complemento some. Chaves localStorage iguais.
+
+## FOCO v5.17 (Dieta com fotos + fundo do treino a cada 20 s)
 - Aba Dieta mais visual, só no visual: refeições, horários, itens, quantidades, substituições, orientações e cardápio da Energy Bar continuam iguais.
 - Banner no topo da Dieta (foto de mesa de café da manhã) com o tipo do dia e o contador de refeições de hoje.
 - Cada refeição virou um cartão com foto no topo, degradê escuro e horário + nome (com emoji) por cima; selo "Feito" na foto quando marcada. O botão Marcar/Feito continua igual.
@@ -141,3 +148,6 @@
 - `img/food-eb-ovos.jpg` (720×300, 36 KB) — File:Scrambled Eggs at Cracker Barrel.jpg — Studio Sarah Lou — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Scrambled_Eggs_at_Cracker_Barrel.jpg
 - Fundo de ação na tela Treino: troca a cada 20 s (antes 45 s). Não havia texto na tela citando 45 s.
 - Chaves e resto do app inalterados.
+
+## FOCO v5.17 (junção: Dieta com fotos + complemento do Progresso do treino)
+- Junta num só index.html as duas mudanças chamadas de v5.16: a Dieta com fotos e o fundo do treino a cada 20 s (nossa) e o complemento do Progresso do treino (anel por exercício, aviso de 100%, "Continuar treino X · %" em Hoje, commit e9e9b84 do Claude), que tinha sido sobrescrito. As duas estão mantidas. Não publicado.
