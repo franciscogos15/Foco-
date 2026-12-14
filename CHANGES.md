@@ -100,3 +100,9 @@
 - Retratos reais (Wikimedia Commons), padronizados em estilo foto de RG: 360×480, JPEG progressivo q84, preto e branco de alto contraste, olhos a ~40% do topo, cabeça centralizada e com o mesmo tamanho, exposição do rosto normalizada, vinheta/foco escuro igual em todos. Arquivos img/idol-{goggins,brady,mcgregor,jones,arnold,cr7,messi,kobe,jordan}.jpg.
 - Obs.: a foto do Goggins é de baixa resolução (única frontal e livre achada); Kobe e Jordan estão com sorriso leve.
 - v5.5 a v5.12 mantidos (barra de progresso do treino + 📲 Atalho, fotos build-*, 🏝️ Ilha, 32 frases, pausar/retomar, meta 3 jiu, ordem do Treino A, Energy Bar). Não publicado.
+
+## FOCO v5.14 (Mural de Mentalidade: 18 retratos)
+- Evolução › Fotos, cartão "Mentalidade": a grade passa de 9 para 18 retratos (3 colunas × 6 linhas), no mesmo estilo RG padronizado (360×480, P&B alto contraste, mesma vinheta e enquadramento). Novos, nesta ordem: Muhammad Ali, Ayrton Senna, Khabib Nurmagomedov, Khamzat Chimaev, Charles do Bronx, Mike Tyson, LeBron James, Aaron Rodgers e Giannis Antetokounmpo.
+- Saíram os nomes escritos embaixo dos retratos: agora aparecem só as fotos. O nome completo continua no visualizador ao tocar e no texto alternativo da imagem.
+- Obs.: as fotos do Chimaev e do Rodgers são de resolução menor (melhores fotos livres frontais encontradas) e ficam um pouco mais suaves.
+- v5.5 a v5.13 mantidos. Não publicado.
