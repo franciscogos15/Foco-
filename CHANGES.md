@@ -118,9 +118,26 @@
 - Fora do fundo por falta de foto real de luta no Commons: McGregor, Jon Jones, Khabib, Chimaev e Charles do Bronx (continuam no mural). Giannis ficou de fora para manter o fundo em 14 fotos de ação.
 - v5.5 a v5.14 mantidos. Não publicado.
 
-## FOCO v5.16 (complemento do Progresso do treino — 14/12, feito pelo Claude)
-- Só acrescenta; o "Progresso do treino" da v5.12 (barra, %, 📲 Atalho) ficou igual e é ele que faz a contagem (workoutProgress).
-- Anel por exercício: o número de cada exercício (e da barra fixa no C) fica dentro de um anel que enche a cada série marcada e vira ✓ quando fecha (ringHtml).
-- Aviso de 100%: ao marcar a última série aparece "Treino X 100% fechado! 💪" e, abaixo do Progresso do treino, o quadro "🏁 Treino fechado" com botão Finalizar (watchProg, fullBanHtml).
-- Hoje: botão "Continuar treino X · 67%" quando há treino aberto.
-- Atenção para quem gera o index.html a partir de outra cópia: puxe o index.html do GitHub antes, senão este complemento some. Chaves localStorage iguais.
+## FOCO v5.16 (Dieta com fotos + fundo do treino a cada 20 s)
+- Aba Dieta mais visual, só no visual: refeições, horários, itens, quantidades, substituições, orientações e cardápio da Energy Bar continuam iguais.
+- Banner no topo da Dieta (foto de mesa de café da manhã) com o tipo do dia e o contador de refeições de hoje.
+- Cada refeição virou um cartão com foto no topo, degradê escuro e horário + nome (com emoji) por cima; selo "Feito" na foto quando marcada. O botão Marcar/Feito continua igual.
+- Ícones/emoji em cada item (aveia, leite, whey, banana, frutas, pão, queijo, carne, arroz, feijão, legumes, suco, chá...) e nos títulos "Opção doce" / "Opção salgada". Pequena legenda por refeição (ex.: "arroz · feijão · carne · salada").
+- Energy Bar: cabeçalho com foto de açaí; cada grupo ganhou uma foto (shake de banana, torrada com pasta de amendoim e banana, carne desfiada, ovos mexidos). Nenhuma foto com atum.
+- Fotos reais do Wikimedia Commons, livres:
+- `img/food-hero.jpg` (900×393, 64 KB) — File:Wholesome Breakfast Spread.jpg — Sannidhishetty — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Wholesome_Breakfast_Spread.jpg
+- `img/food-cafe.jpg` (720×313, 61 KB) — File:Healthy Oatmeal with Berries.jpg — FitTasteTic — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Healthy_Oatmeal_with_Berries.jpg
+- `img/food-supl.jpg` (720×313, 34 KB) — File:Vitamin E (31992676570).jpg — Oregon State University — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Vitamin_E_(31992676570).jpg
+- `img/food-almoco.jpg` (612×266, 41 KB) — File:Brazilian lunch, 2012.jpg — Sebástian Freire — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Brazilian_lunch,_2012.jpg
+- `img/food-lanche.jpg` (720×313, 24 KB) — File:Protein shake.jpg — Sandstein — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Protein_shake.jpg
+- `img/food-pre.jpg` (720×313, 16 KB) — File:Grape Juice.jpg — Augustus Binu/ facebook — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Grape_Juice.jpg
+- `img/food-jantar.jpg` (720×313, 36 KB) — File:Smoked chicken and avocado wrap.jpg — Takeaway — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg
+- `img/food-cha.jpg` (720×313, 33 KB) — File:Glass of chamomile tea.jpg — Greg — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Glass_of_chamomile_tea.jpg
+- `img/food-agua.jpg` (720×313, 22 KB) — File:Glass of Water (50838445027).jpg — Alabama Extension — CC0 — https://commons.wikimedia.org/wiki/File:Glass_of_Water_(50838445027).jpg
+- `img/food-eb.jpg` (800×307, 48 KB) — File:Açaí na tigela - Acai bowl.jpg — Joe Crawford from San Diego, California, USA — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:A%C3%A7a%C3%AD_na_tigela_-_Acai_bowl.jpg
+- `img/food-eb-shake.jpg` (720×300, 19 KB) — File:Banana Smoothie.jpg — Ourlibrary — CC0 — https://commons.wikimedia.org/wiki/File:Banana_Smoothie.jpg
+- `img/food-eb-pao.jpg` (720×300, 45 KB) — File:Peanut butter and banana on toasted homemade bread - Massachusetts.jpg — Daderot — CC0 — https://commons.wikimedia.org/wiki/File:Peanut_butter_and_banana_on_toasted_homemade_bread_-_Massachusetts.jpg
+- `img/food-eb-patinho.jpg` (720×300, 50 KB) — File:Shredded beef.jpg — David Boté Estrada from Suzhou, People's Republic of China — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Shredded_beef.jpg
+- `img/food-eb-ovos.jpg` (720×300, 36 KB) — File:Scrambled Eggs at Cracker Barrel.jpg — Studio Sarah Lou — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Scrambled_Eggs_at_Cracker_Barrel.jpg
+- Fundo de ação na tela Treino: troca a cada 20 s (antes 45 s). Não havia texto na tela citando 45 s.
+- Chaves e resto do app inalterados.

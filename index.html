@@ -399,19 +399,31 @@ body.actbg .wtabs .wtab{background:rgba(19,19,21,.88)}
 .bgsw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(19,19,21,.9);font:700 13px/1 var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--tx)}
 .bgsw b{font:700 12px/1 var(--hd);letter-spacing:.1em;padding:6px 10px;border-radius:999px;background:var(--s3);color:var(--mu)}
 .bgsw b.on{background:rgba(236,48,19,.18);color:var(--red2)}
-/* v5.16 complemento: anel por exercício + aviso de 100% (não mexe no Progresso do treino da v5.12) */
-.ring{position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center}
-.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:3.5}
-.ring .bg{stroke:var(--s3)}.ring .fg{stroke:var(--red2);stroke-linecap:round}
-.ring b{position:relative;font:800 15px/1 var(--hd);color:var(--mu)}
-.ex.done .ring .fg{stroke:var(--ok)}.ex.done .ring b{color:var(--ok)}
-.ring.pop,.fullban.pop{animation:rpop .45s ease}
-@keyframes rpop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
-.fullban{margin-top:10px;border-radius:14px;background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.45);padding:12px 14px;display:flex;align-items:center;gap:12px}
-.fullban b{display:block;font:800 20px/1 var(--hd);text-transform:uppercase;letter-spacing:.03em;color:var(--ok)}
-.fullban span{display:block;font-size:13px;color:var(--mu);margin-top:4px}
-.fullban .btn{flex:none;border-color:var(--ok);color:var(--ok)}
+
+/* v5.16 Dieta com fotos */
+.dhero{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:180px;display:flex;align-items:flex-end;background:#151517}
+.dhero>img,.dph>img,.ebph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dgrad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,10,.15) 0%,rgba(9,9,10,.35) 40%,rgba(9,9,10,.92) 100%)}
+.dhc{position:relative;width:100%;padding:14px}
+.dcard{padding:0;overflow:hidden;gap:0}
+.dph{position:relative;height:138px;background:#151517}
+.dtx{position:absolute;left:14px;right:14px;bottom:10px;display:flex;align-items:flex-end;gap:12px}
+.dtx .tm{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);font-size:30px}
+.dtx .nm{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7);font-size:22px}
+.dtx .dsub{color:#e6e2db;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.ddone{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:999px;background:rgba(62,207,142,.92);color:#06210f;font-size:12px;font-weight:800}
+.dbd{padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px}
+.dact{min-height:44px}
+.meal ul li .dic{display:inline-block;width:22px;margin-left:-20px;text-align:left;font-size:14px}
+.meal ul li{list-style:none}
+.meal ul{margin-left:20px}
+.meal ul li.h{margin-left:-20px}
+.ebph{position:relative;overflow:hidden;min-height:128px;align-items:flex-end;padding-top:40px}
+.ebph .ebtx{position:relative}
+.ebph .kick,.ebph .ebt{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.ebph .ebx{position:relative;background:rgba(9,9,10,.55);color:#fff}
+.ebgp{position:relative;height:104px;border-radius:12px;overflow:hidden;background:#151517;margin-top:4px}
+.ebgp img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head><body>
 <div id="app"></div>
@@ -1484,7 +1496,7 @@ function viewHoje() {
     const cnt = { up: 0, reav: 0, down: 0 }; PLAN[nw].ex.forEach(e => { const k = sugOf(e, S, t0).k; if (cnt[k] != null) cnt[k]++; });
     const sg = [cnt.up ? '↑ ' + cnt.up + ' pra subir carga' : '', cnt.down ? '↓ ' + cnt.down + ' pra manter/baixar' : '', cnt.reav ? '! ' + cnt.reav + ' com carga a reavaliar' : ''].filter(Boolean).join(' · ');
     const when = nx ? (nx.i === 0 ? 'Treino de hoje' : 'Próximo treino · ' + (nx.i === 1 ? 'amanhã' : (nx.when || ''))) : 'Próximo treino';
-    hero = '<div class="hero"><div class="big">' + esc(nw) + '</div><div class="kick">' + esc(when) + '</div><div class="ttl">' + esc(PLAN[nw].title) + '</div><div class="meta">' + PLAN[nw].ex.length + ' exercícios · ~' + estMin(nw) + ' min' + (nx && nx.i === 0 ? ' · ' + esc((nx.s || '').split(' · ')[0]) : '') + '</div>' + (sg ? '<div class="sg">' + esc(sg) + '</div>' : '') + '<div style="flex:1;min-height:10px"></div><button class="cta" data-a="startW" data-v="' + nw + '">' + (hasDraft ? 'Continuar' : 'Começar') + ' treino ' + nw + (hasDraft ? ' · ' + progNow(nw).pct + '%' : '') + '</button></div>';
+    hero = '<div class="hero"><div class="big">' + esc(nw) + '</div><div class="kick">' + esc(when) + '</div><div class="ttl">' + esc(PLAN[nw].title) + '</div><div class="meta">' + PLAN[nw].ex.length + ' exercícios · ~' + estMin(nw) + ' min' + (nx && nx.i === 0 ? ' · ' + esc((nx.s || '').split(' · ')[0]) : '') + '</div>' + (sg ? '<div class="sg">' + esc(sg) + '</div>' : '') + '<div style="flex:1;min-height:10px"></div><button class="cta" data-a="startW" data-v="' + nw + '">' + (hasDraft ? 'Continuar' : 'Começar') + ' treino ' + nw + '</button></div>';
   }
   const ag = M.items.length ? '<div class="card flat">' + M.items.map(agendaRow).join('') + '</div>' : '';
   const wkDone = S.filter(s => s.w === 'F' && s.day >= ymd(m0) && s.day <= ymd(addD(m0, 6))).length;
@@ -1590,23 +1602,6 @@ function buildCard(k) {
   return '<div class="bcard' + (k === 'J' ? ' jiu' : '') + '" data-build="' + k + '"' + tap + '><img src="img/build-' + (k === 'J' ? 'J-tall' : b.img) + '.jpg"' + ' alt="' + esc(eye + ': ' + b.sub) + '" loading="lazy" decoding="async">' + hint + '<div class="btxt"><div class="bey">' + esc(eye) + '</div><div class="bsub">' + esc(b.sub) + '</div></div></div>';
 }
 // ── v5.12 · "Progresso do treino": barra do treino inteiro (séries de trabalho + barra fixa da jornada no C). Aquecimento, finisher e cárdio são marcações opcionais e não entram. ──
-// ── v5.16 · complemento: anel por exercício e aviso de 100%. Usa a contagem da v5.12 (workoutProgress), não muda nada salvo. ──
-function ringHtml(done, tot, label, pop) {
-  const C = 2 * Math.PI * 15, f = tot ? Math.min(1, done / tot) : 0;
-  return '<div class="ring' + (pop ? ' pop' : '') + '" role="img" aria-label="' + done + ' de ' + tot + ' séries"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + (C * (1 - f)).toFixed(2) + '"' + (f === 0 ? ' style="opacity:0"' : '') + '/></svg><b>' + (tot && done >= tot ? '✓' : esc(label)) + '</b></div>';
-}
-const progNow = W => { const Dd = D(); return PLAN[W] ? workoutProgress(W, (Dd.drafts && Dd.drafts[W]) || null, Dd) : { sd: 0, stot: 0, pct: 0, full: false }; };
-function watchProg(W, popKey, fn) {
-  const b = progNow(W);
-  ST.ringPop = popKey; clearTimeout(watchProg._r); watchProg._r = setTimeout(() => { ST.ringPop = null; }, 600);
-  fn();
-  const a = progNow(W);
-  if (a.full && !b.full) { ST.fullPop = W; clearTimeout(watchProg._f); watchProg._f = setTimeout(() => { ST.fullPop = null; }, 2600); toast('Treino ' + WL(W) + ' 100% fechado! 💪'); }
-}
-function fullBanHtml(W) {
-  const g = progNow(W); if (!g.full) return '';
-  return '<div class="fullban' + (ST.fullPop === W ? ' pop' : '') + '"><div class="sp"><b>🏁 Treino fechado</b><span>Todas as ' + g.stot + ' séries feitas. Finalize pra salvar.</span></div><button class="btn" data-a="finish">Finalizar</button></div>';
-}
 function workoutProgress(W, dr, Dd) {
   const P = PLAN[W]; let sd = 0, stot = 0, ed = 0, etot = 0;
   const tally = flags => { etot++; stot += flags.length; const d = flags.filter(Boolean).length; sd += d; if (flags.length && d === flags.length) ed++; };
@@ -1646,8 +1641,7 @@ function viewTreino() {
       const r = (dr && dr.barra && dr.barra[i]) || { v: '', done: false }; const ph = lastB ? String(lastB.vals[Math.min(i, lastB.vals.length - 1)]) : '';
       return '<div class="set ' + (r.done ? 'd' : '') + '" style="grid-template-columns:26px 1fr 52px"><div class="i">' + (i + 1) + '</div><input inputmode="numeric" data-in="barra" data-w="' + W + '" data-i="' + i + '" data-ph="' + esc(ph) + '" value="' + esc(r.v) + '" placeholder="' + esc(ph || (B.unit === 's' ? 'seg' : 'reps')) + '" aria-label="Série ' + (i + 1) + ' (' + (B.unit === 's' ? 'segundos' : 'repetições') + ')"><button class="ok" data-a="tbarra" data-w="' + W + '" data-i="' + i + '" data-ph="' + esc(ph) + '" aria-label="Marcar série">' + svg('check') + '</button></div>';
     }).join('');
-    const bDone = Array.from({ length: B.sets }, (_, i) => !!(dr && dr.barra && dr.barra[i] && dr.barra[i].done)).filter(Boolean).length;
-    return '<div class="ex ' + (bDone >= B.sets ? 'done' : '') + '"><div class="h">' + ringHtml(bDone, B.sets, nn(), ST.ringPop === '_barra') + '<div class="sp"><div class="nm">Barra · ' + esc(B.n) + '</div><div class="mt">' + (B.target ? 'Meta ' + tgt(B) + ' · etapa ' + (st + 1) + '/6' : '3 séries no máximo') + '</div></div>' + thumb(dk[0], dk) + '</div><div class="info">' + esc(B.how) + '</div><div class="sets">' + rows + '</div></div>';
+    return '<div class="ex"><div class="h"><div class="num">' + nn() + '</div><div class="sp"><div class="nm">Barra · ' + esc(B.n) + '</div><div class="mt">' + (B.target ? 'Meta ' + tgt(B) + ' · etapa ' + (st + 1) + '/6' : '3 séries no máximo') + '</div></div>' + thumb(dk[0], dk) + '</div><div class="info">' + esc(B.how) + '</div><div class="sets">' + rows + '</div></div>';
   };
   const liftItem = e => {
     const sg = sugOf(e, S, t0); const lrows = sg.lastRows; const dkey = DEMO_OF[e.id];
@@ -1662,8 +1656,7 @@ function viewTreino() {
       : (e.kg == null ? 'Sem carga anterior — defina no 1º treino' : 'Planilha: ' + fk(e.kg) + ' kg' + (sg.last.d && (sg.last.kg !== e.kg || sg.last.src !== 'planilha') ? ' · último registro: ' + fk(sg.last.kg) + ' kg em ' + dmY(pd(sg.last.d)) : sg.last.d ? ' em ' + dmY(pd(sg.last.d)) : ''));
     const open = !!ST.hOpen[e.id];
     const hist = open ? '<div>' + sg.H.slice().reverse().map(h => '<div class="hrow"><span>' + (h.d ? dmY(pd(h.d)) : 'sem data') + ' <span class="s ' + (h.src === 'app' ? 'a' : '') + '">· ' + SRC_L[h.src] + (h.src === 'nota' ? ' · ' + esc(h.txt) : h.src === 'app' ? ' · ' + esc(h.txt) : '') + '</span></span><b>' + (h.kg != null ? fk(h.kg) + ' kg' : '—') + '</b></div>').join('') + '</div>' : '';
-    const eDone = Array.from({ length: e.s }, (_, i) => !!(dr && dr.sets && dr.sets[e.id] && dr.sets[e.id][i] && dr.sets[e.id][i].done)).filter(Boolean).length;
-    return '<div class="ex ' + (allDone ? 'done' : '') + '"><div class="h">' + ringHtml(eDone, e.s, nn(), ST.ringPop === e.id) + '<div class="sp"><div class="nm">' + esc(e.n) + '</div><div class="mt"><span class="chip ' + (PRIOR.includes(e.g) ? 'red' : '') + '">' + esc(e.g) + '</span> ' + e.s + ' × ' + esc(e.r) + ' · descanso ' + restTxt(e.rest) + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + (dkey ? thumb(dkey, [dkey]) : '') + '</div>'
+    return '<div class="ex ' + (allDone ? 'done' : '') + '"><div class="h"><div class="num">' + nn() + '</div><div class="sp"><div class="nm">' + esc(e.n) + '</div><div class="mt"><span class="chip ' + (PRIOR.includes(e.g) ? 'red' : '') + '">' + esc(e.g) + '</span> ' + e.s + ' × ' + esc(e.r) + ' · descanso ' + restTxt(e.rest) + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + (dkey ? thumb(dkey, [dkey]) : '') + '</div>'
       + (e.cue ? '<div class="cue"><b>Fique de olho</b>' + esc(e.cue) + '</div>' : '')
       + (badgeHtml(sg) ? '<div>' + badgeHtml(sg) + '</div>' : '') + '<div class="sug">' + esc(sg.txt) + '</div><div class="sets">' + rows + '</div><div class="info">' + esc(info) + '</div>'
       + '<button class="hl" data-a="hist" data-v="' + e.id + '"><span>Histórico de cargas · ' + sg.H.length + '</span><span>' + (open ? '−' : '+') + '</span></button>' + hist + '</div>';
@@ -1684,7 +1677,7 @@ function viewTreino() {
   const paused = isPaused(dr);
   const wtabs = '<div class="wtabs">' + TABS.map(L => '<button class="wtab ' + (L === W ? 'on' : '') + '" data-a="selW" data-v="' + L + '"><b>' + (L === 'F' ? 'F' : L) + '</b><span>' + (L === 'F' ? 'Força' : esc(PLAN[L].short.split(' · ')[0])) + '</span>' + (Dd.drafts && Dd.drafts[L] ? '<i>' + (isPaused(Dd.drafts[L]) ? 'Pausado' : 'Aberto') + '</i>' : L === nw ? '<i>Próximo</i>' : '') + '</button>').join('') + '</div>';
   const fillNote = ST.fillDay ? '<div class="chip red" style="margin-bottom:8px">Registrando ' + esc(niceDay(ST.fillDay)) + '</div>' : '';
-  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div>' + workoutProgressHtml(W, dr, Dd) + fullBanHtml(W) + '<div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
+  const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div>' + workoutProgressHtml(W, dr, Dd) + '<div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button>' + ilhaLink('btn ilha', ilhaSecs()) + '</div>';
   return '<main>' + wtabs + head + quoteCard(W, dr) + buildCard(W) + vizCard() + actToggle() + faseCard(false) + quick + items.join('') + fin + '</main>';
@@ -1699,7 +1692,7 @@ function vizCard() {
 }
 // ── v5.15 · plano de fundo de ação durante o treino (lendas em ação + referências de shape) ──
 const ACTBG = ['img/act-goggins.jpg', 'img/inspo-3.jpg', 'img/act-brady.jpg', 'img/act-kobe.jpg', 'img/inspo-6.jpg', 'img/act-cr7.jpg', 'img/act-arnold.jpg', 'img/inspo-1.jpg', 'img/act-jordan.jpg', 'img/act-neymar.jpg', 'img/inspo-4.jpg', 'img/act-ali.jpg', 'img/act-lebron.jpg', 'img/inspo-5.jpg', 'img/act-messi.jpg', 'img/act-rodgers.jpg', 'img/inspo-2.jpg', 'img/act-tyson.jpg', 'img/act-pele.jpg', 'img/act-senna.jpg'];
-const ACTBG_MS = 45000;
+const ACTBG_MS = 20000;
 let actBgOn = (() => { try { return localStorage.getItem('foco_actbg') !== '0'; } catch (e) { return true; } })();
 let actBgI = 0, actBgT = null, actBgCur = 0, actBgSeq = 0;
 function actToggle() {
@@ -1729,6 +1722,24 @@ function actBgSync() {
   else if (!el.children[actBgCur].classList.contains('on')) actBgShow(actBgI);
 }
 
+// ───────── v5.16 · Dieta com fotos (só visual: itens, quantidades e cardápio iguais) ─────────
+const DIET_IMG = {
+  cafe: { ic: '🥣', tag: 'aveia · whey · frutas', alt: 'Tigela de aveia com frutas vermelhas' },
+  supl: { ic: '💊', tag: 'creatina + vitamina D', alt: 'Cápsulas de vitamina' },
+  almoco: { ic: '🍛', tag: 'arroz · feijão · carne · salada', alt: 'Prato brasileiro com arroz, feijão, carne e salada' },
+  lanche: { ic: '🥤', tag: 'whey · iogurte · ovo', alt: 'Shake de proteína (whey)' },
+  pre: { ic: '🍇', tag: 'suco de uva', alt: 'Taças de suco de uva' },
+  jantar: { ic: '🌯', tag: 'wrap · frango · salada', alt: 'Wrap de frango com salada' },
+  cha: { ic: '🍵', tag: 'chás + melatonina', alt: 'Xícara de chá de camomila' },
+  agua: { ic: '💧', tag: 'garrafinha sempre junto', alt: 'Copo de água' },
+};
+function foodIc(x) {
+  const t = String(x).toLowerCase();
+  const R = [[/whey/, '🥤'], [/ovo/, '🥚'], [/aveia/, '🥣'], [/leite|iogurte/, '🥛'], [/banana/, '🍌'], [/frutas vermelhas|morango|amora/, '🫐'], [/pão|rap10|tapioca|cuscuz/, '🍞'], [/queijo|muçarela|mussarela|ricota/, '🧀'], [/tomate/, '🍅'], [/maçã/, '🍎'], [/pera/, '🍐'], [/arroz/, '🍚'], [/feijão/, '🫘'], [/frango/, '🍗'], [/carne|patinho/, '🥩'], [/brócolis|salada|folhas/, '🥦'], [/suco/, '🍇'], [/chá/, '🍵'], [/melatonina/, '🌙'], [/água/, '💧'], [/creatina|vit/, '💊']];
+  for (const r of R) if (r[0].test(t)) return r[1];
+  return '•';
+}
+
 // ───────── DIETA ─────────
 function viewDieta() {
   const now = nowD(), t0 = ymd(now); const vac = isVac(now); const dayT = vac ? DIET_TIME[wdi(now)] : null; const dDay = (ST.dieta.days || {})[t0] || {};
@@ -1738,15 +1749,17 @@ function viewDieta() {
     return { mm, time: ov ? ov[0] : mm.t, ov, C, on, open: !!ST.dOpen[mm.id] };
   }).sort((x, y) => { const a = x.time === 'dia todo' ? 'zz' : x.time, b = y.time === 'dia todo' ? 'zz' : y.time; return a < b ? -1 : a > b ? 1 : 0; });
   const html = meals.map(o => {
-    const itens = o.C.itens || [], subs = o.C.subs || [];
-    return '<div class="meal ' + (o.on ? 'on' : '') + '"><div class="row" style="align-items:flex-start"><div class="tm">' + esc(o.time === 'dia todo' ? 'o dia' : o.time) + '</div><div class="sp"><div class="nm">' + esc(o.mm.n) + '</div>' + (o.mm.sub ? '<div class="sm mu">' + esc(o.mm.sub) + '</div>' : '') + '</div><button class="btn ' + (o.on ? 'on' : '') + '" data-a="meal" data-v="' + o.mm.id + '">' + (o.on ? svg('check', 18) + 'Feito' : 'Marcar') + '</button></div>'
+    const itens = o.C.itens || [], subs = o.C.subs || []; const M = DIET_IMG[o.mm.id] || {};
+    return '<div class="meal dcard ' + (o.on ? 'on' : '') + '"><div class="dph"><img src="img/food-' + o.mm.id + '.jpg" alt="' + esc(M.alt || o.mm.n) + '" loading="lazy" decoding="async"><div class="dgrad"></div><div class="dtx"><div class="tm">' + esc(o.time === 'dia todo' ? 'o dia' : o.time) + '</div><div class="sp"><div class="nm">' + (M.ic ? M.ic + ' ' : '') + esc(o.mm.n) + '</div>' + (o.mm.sub ? '<div class="sm dsub">' + esc(o.mm.sub) + '</div>' : '') + '</div></div>' + (o.on ? '<div class="ddone">' + svg('check', 16) + 'Feito</div>' : '') + '</div>'
+      + '<div class="dbd"><div class="row dact"><div class="sp sm mu">' + esc(M.tag || '') + '</div><button class="btn ' + (o.on ? 'on' : '') + '" data-a="meal" data-v="' + o.mm.id + '">' + (o.on ? svg('check', 18) + 'Feito' : 'Marcar') + '</button></div>'
       + (o.ov && o.ov[0] !== o.mm.t ? '<div class="sugh">Sugestão de horário: ' + esc(o.ov[1]) + ' (plano: ' + o.mm.t + ') · confirmar com a nutricionista</div>' : '')
-      + (itens.length ? '<ul>' + itens.map(x => /:$/.test(x) || /^OU /.test(x) ? '<li class="h">' + esc(x) + '</li>' : '<li>' + esc(x) + '</li>').join('') + '</ul>' : (!['agua', 'supl', 'cha', 'pre'].includes(o.mm.id) ? '<div class="sm mu">Sem itens no plano.</div>' : ''))
-      + (subs.length ? '<button class="hl" data-a="dsub" data-v="' + o.mm.id + '"><span>' + (o.open ? 'Esconder substituições' : 'Ver substituições (' + subs.length + ')') + '</span></button>' + (o.open ? '<ul>' + subs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') : '') + '</div>';
+      + (itens.length ? '<ul>' + itens.map(x => /:$/.test(x) || /^OU /.test(x) ? '<li class="h">' + (/DOCE/.test(x) ? '🍯 ' : /SALGAD/.test(x) ? '🥪 ' : '') + esc(x) + '</li>' : '<li><span class="dic">' + foodIc(x) + '</span> ' + esc(x) + '</li>').join('') + '</ul>' : (!['agua', 'supl', 'cha', 'pre'].includes(o.mm.id) ? '<div class="sm mu">Sem itens no plano.</div>' : ''))
+      + (subs.length ? '<button class="hl" data-a="dsub" data-v="' + o.mm.id + '"><span>' + (o.open ? 'Esconder substituições' : 'Ver substituições (' + subs.length + ')') + '</span></button>' + (o.open ? '<ul>' + subs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') : '') + '</div></div>';
   }).join('');
   const notas = (DIET_CONTENT.notas || []).length ? '<div class="card"><div class="kick">Orientações da nutricionista</div><ul style="margin:10px 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#d7d3cc">' + DIET_CONTENT.notas.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
-  return '<main><div class="card"><div class="kick">' + esc(dayT ? dayT.tipo : (vac ? '' : 'Rotina do semestre')) + '</div><div class="row" style="margin-top:8px"><div class="hd" style="font-size:40px">' + done + '<span class="mu" style="font-size:24px">/' + MEALS.length + '</span></div><div class="sp"><div class="sm mu">refeições de hoje</div>' + bar(done, MEALS.length) + '</div></div></div>' + html + notas + viewEnergyBar() + '</main>';
+  return '<main><div class="dhero"><img src="img/food-hero.jpg" alt="Mesa de café da manhã com ovos, frutas e pães" decoding="async"><div class="dgrad"></div><div class="dhc"><div class="kick">' + esc(dayT ? dayT.tipo : (vac ? '' : 'Rotina do semestre')) + '</div><div class="row" style="margin-top:8px"><div class="hd" style="font-size:40px">' + done + '<span class="mu" style="font-size:24px">/' + MEALS.length + '</span></div><div class="sp"><div class="sm" style="color:#e6e2db">refeições de hoje</div>' + bar(done, MEALS.length) + '</div></div></div></div>' + html + notas + viewEnergyBar() + '</main>';
 }
+const EB_IMG = { 'Shakes de whey leves': ['food-eb-shake.jpg', 'Vitamina de banana (shake)'], 'Shakes de whey mais encorpados': ['food-eb-shake.jpg', 'Vitamina de banana (shake)'], 'Lanches rápidos': ['food-eb-pao.jpg', 'Torrada com pasta de amendoim e banana'], 'Com carne (patinho)': ['food-eb-patinho.jpg', 'Carne desfiada'], 'Com ovo': ['food-eb-ovos.jpg', 'Ovos mexidos cremosos'] };
 // ───────── v5.5 · Lanchonete da academia (Energy Bar) — sugestões de pré e pós-treino (só leitura, não mexe no plano da nutricionista) ─────────
 const ENERGY_BAR = {
   pre: {
@@ -1798,12 +1811,12 @@ const ENERGY_BAR = {
 };
 function viewEnergyBar() {
   const open = !!ST.ebOpen, seg = ST.ebSeg === 'pos' ? 'pos' : 'pre', S = ENERGY_BAR[seg];
-  const head = '<button type="button" class="ebh" data-a="ebToggle" aria-expanded="' + open + '"><div class="sp"><div class="kick">Lanchonete da academia</div><div class="ebt">Energy Bar</div><div class="sm mu" style="margin-top:4px">Sugestões de pré e pós-treino com patinho, ovo e whey</div></div><span class="ebx">' + (open ? '−' : '+') + '</span></button>';
+  const head = '<button type="button" class="ebh ebph" data-a="ebToggle" aria-expanded="' + open + '"><img src="img/food-eb.jpg" alt="Tigela de açaí com frutas" loading="lazy" decoding="async"><div class="dgrad"></div><div class="sp ebtx"><div class="kick">Lanchonete da academia</div><div class="ebt">Energy Bar</div><div class="sm" style="margin-top:4px;color:#e6e2db">Sugestões de pré e pós-treino com patinho, ovo e whey</div></div><span class="ebx">' + (open ? '−' : '+') + '</span></button>';
   if (!open) return '<div class="card flat eb">' + head + '</div>';
   const segs = '<div class="seg"><button data-a="ebSeg" data-v="pre" class="' + (seg === 'pre' ? 'on' : '') + '">Pré-treino</button><button data-a="ebSeg" data-v="pos" class="' + (seg === 'pos' ? 'on' : '') + '">Pós-treino</button></div>';
   const item = it => '<div class="ebi' + (it.best ? ' best' : '') + '"><div class="row" style="align-items:flex-start;gap:10px"><div class="sp ebn">' + esc(it.n) + '</div>' + (it.m ? '<span class="chip">' + esc(it.m) + '</span>' : '') + '</div>'
     + '<div class="ebp">' + esc(it.p) + '</div>' + (it.d ? '<div class="ebd">' + esc(it.d) + '</div>' : '') + (it.tip ? '<div class="ebtip">' + esc(it.tip) + '</div>' : '') + '</div>';
-  const grupos = S.grupos.map(g => '<div class="ebg"><div class="ebgh">' + esc(g.t) + (g.s ? ' <span>· ' + esc(g.s) + '</span>' : '') + '</div>'
+  const grupos = S.grupos.map(g => '<div class="ebg">' + (EB_IMG[g.t] ? '<div class="ebgp"><img src="img/' + EB_IMG[g.t][0] + '" alt="' + esc(EB_IMG[g.t][1]) + '" loading="lazy" decoding="async"></div>' : '') + '<div class="ebgh">' + esc(g.t) + (g.s ? ' <span>· ' + esc(g.s) + '</span>' : '') + '</div>'
     + (g.adds ? '<div class="ebadds">' + g.adds.map(a => '<span class="chip">' + esc(a) + '</span>').join('') + '</div>' : g.itens.map(item).join('')) + '</div>').join('');
   return '<div class="card flat eb open">' + head + '<div class="ebb">' + segs + '<div class="sm mu">' + esc(S.kick) + ': ' + esc(S.sub) + '</div>' + grupos
     + '<div class="ebwarn">Atenção: a cozinha encerra 30 minutos antes do fechamento.</div></div></div>';
@@ -1955,8 +1968,8 @@ const ACT = {
   demoI(v) { ST.demo.i = parseInt(v, 10); render(); const s = document.querySelector('.sheet'); if (s) s.scrollTop = 0; },
   demoClose() { ST.demo = null; render(); },
   check(v, el) { const W = el.dataset.w; editDraft(W, dr => { dr.checks = dr.checks || {}; dr.checks[v] = !dr.checks[v]; }); },
-  tset(v, el) { watchProg(el.dataset.w, el.dataset.id, () => { toggleSet(el.dataset.w, el.dataset.id, parseInt(el.dataset.i, 10), el.dataset.kg || '', el.dataset.reps || ''); }); },
-  tbarra(v, el) { watchProg(el.dataset.w, '_barra', () => { const i = parseInt(el.dataset.i, 10), ph = el.dataset.ph || ''; editDraft(el.dataset.w, dr => { const r = browOf(dr, i); r.done = !r.done; if (r.done && r.v === '' && ph !== '') r.v = ph; }); }); },
+  tset(v, el) { toggleSet(el.dataset.w, el.dataset.id, parseInt(el.dataset.i, 10), el.dataset.kg || '', el.dataset.reps || ''); },
+  tbarra(v, el) { const i = parseInt(el.dataset.i, 10), ph = el.dataset.ph || ''; editDraft(el.dataset.w, dr => { const r = browOf(dr, i); r.done = !r.done; if (r.done && r.v === '' && ph !== '') r.v = ph; }); },
   hist(v) { ST.hOpen = Object.assign({}, ST.hOpen, { [v]: !ST.hOpen[v] }); render(); },
   rest(v) { startRest(parseInt(v, 10)); },
   restStop() { ST.restEnd = null; ST.restPausedLeft = 0; render(); },
