@@ -151,3 +151,11 @@
 
 ## FOCO v5.17 (junção: Dieta com fotos + complemento do Progresso do treino)
 - Junta num só index.html as duas mudanças chamadas de v5.16: a Dieta com fotos e o fundo do treino a cada 20 s (nossa) e o complemento do Progresso do treino (anel por exercício, aviso de 100%, "Continuar treino X · %" em Hoje, commit e9e9b84 do Claude), que tinha sido sobrescrito. As duas estão mantidas. Não publicado.
+
+## FOCO v5.18 (Destaque na Dieta: Ovos cremosos do reel)
+- Novo cartão "⭐ Destaque" na aba Dieta, logo abaixo do banner do topo e antes das refeições: receita "Ovos cremosos – o melhor ovo da sua vida" do reel da nutricionista @lauramalheirosnutri (https://www.instagram.com/reel/Dgh5K7pReGk/).
+- Visual: borda e brilho dourados, selo "⭐ Destaque", foto grande do prato (`img/food-ovos-cremosos.jpg`, 720×313, 36 KB, quadro 114,8 s do reel).
+- Ingredientes com emoji e a dica do fogo baixo sempre visíveis. Modo de preparo em 6 passos, aberto por padrão, com botão para esconder/mostrar e uma foto dos ovos na frigideira (`img/food-ovos-cremosos-pan.jpg`, 480×256, 20 KB, quadro 94,0 s).
+- Botão "▶ Ver o reel no Instagram" abre o reel em nova aba.
+- Fotos: quadros do próprio reel enviado pelo Francisco.
+- Refeições, quantidades, substituições, orientações e Energy Bar iguais. Não publicado.

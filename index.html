@@ -438,6 +438,28 @@ body.actbg .wtabs .wtab{background:rgba(19,19,21,.88)}
 .fullban b{display:block;font:800 20px/1 var(--hd);text-transform:uppercase;letter-spacing:.03em;color:var(--ok)}
 .fullban span{display:block;font-size:13px;color:var(--mu);margin-top:4px}
 .fullban .btn{flex:none;border-color:var(--ok);color:var(--ok)}
+
+/* v5.18 Destaque na Dieta: Ovos cremosos (reel) */
+.dstk{position:relative;border-radius:var(--r);overflow:hidden;border:2px solid #f2b632;background:var(--s1);box-shadow:0 0 0 4px rgba(242,182,50,.12),0 8px 28px rgba(242,182,50,.18)}
+.dstkph{height:190px}
+.dstkbadge{position:absolute;top:12px;left:12px;padding:6px 11px;border-radius:999px;background:#f2b632;color:#1a1204;font:800 12px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.dstktx .nm{font-size:28px}
+.dstktx .dsub{font-size:13.5px}
+.dstkbd{gap:12px}
+.dstking{margin:0 0 0 22px;font-size:14.5px;color:#ddd8d0;display:flex;flex-direction:column;gap:5px;list-style:none}
+.dstking li .dic{display:inline-block;width:22px;margin-left:-22px}
+.dstktip{border-radius:12px;padding:10px 12px;background:rgba(242,182,50,.12);border:1px solid rgba(242,182,50,.4);font-size:14px;color:#f4e3b8}
+.dstktip b{color:#f2b632}
+.dstktg{border-top:1px solid var(--line)}
+.dstksteps{display:flex;flex-direction:column;gap:10px}
+.dstkpan{position:relative;border-radius:12px;overflow:hidden;height:150px;background:#151517}
+.dstkpan img{width:100%;height:100%;object-fit:cover;display:block}
+.dstkpan span{position:absolute;left:10px;bottom:8px;padding:4px 8px;border-radius:8px;background:rgba(9,9,10,.7);font-size:12px;font-weight:700;color:#fff}
+.dstksteps ol{margin:0 0 0 22px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:#ddd8d0}
+.dstksteps ol li::marker{color:#f2b632;font-weight:800}
+.dstksteps b{color:#fff}
+.dstkbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-color:#f2b632;color:#f2b632;text-decoration:none;font-weight:800}
+
 </style>
 </head><body>
 <div id="app"></div>
@@ -1773,6 +1795,23 @@ function foodIc(x) {
   return '•';
 }
 
+// ───────── v5.18 · Destaque na Dieta: receita "Ovos cremosos" do reel da @lauramalheirosnutri (só acrescenta; plano da nutricionista igual) ─────────
+const REEL_OVOS = {
+  url: 'https://www.instagram.com/reel/Dgh5K7pReGk/',
+  ing: [['🥚', '1 ovo inteiro + 2 claras (ou 2 ovos inteiros, fica igual)'], ['🧀', '~30 g de requeijão light (dá a cremosidade)'], ['🧂', 'Sal a gosto']],
+  steps: ['Com o fogo <b>desligado</b>, quebre os ovos/claras direto na frigideira.', 'Ligue o fogo <b>baixo</b> e nunca aumente (o segredo).', 'Junte o requeijão e tempere só com sal.', 'Mexa o tempo inteiro, sem parar.', 'Quando ficar cremoso, desligue e deixe terminar no calor da própria panela.', 'Sirva na hora.'],
+};
+function destaqueOvos() {
+  const open = ST.dstkOpen !== false; const R = REEL_OVOS;
+  return '<section class="dstk" aria-label="Destaque: Ovos cremosos"><div class="dph dstkph"><img src="img/food-ovos-cremosos.jpg" alt="Prato com ovos cremosos, do reel da nutricionista Laura Malheiros" decoding="async"><div class="dgrad"></div>'
+    + '<div class="dstkbadge">⭐ Destaque</div><div class="dtx dstktx"><div class="sp"><div class="nm">🍳 Ovos cremosos</div><div class="sm dsub">o melhor ovo da sua vida · receita da @lauramalheirosnutri</div></div></div></div>'
+    + '<div class="dbd dstkbd"><div class="kick">Ingredientes</div><ul class="dstking">' + R.ing.map(x => '<li><span class="dic">' + x[0] + '</span> ' + esc(x[1]) + '</li>').join('') + '</ul>'
+    + '<div class="dstktip"><b>🔥 Dica:</b> Fogo baixo sempre — é por isso que o ovo mexido comum fica seco.</div>'
+    + '<button class="hl dstktg" data-a="dstkToggle" aria-expanded="' + open + '"><span>' + (open ? 'Esconder o modo de preparo' : 'Ver o modo de preparo (' + R.steps.length + ' passos)') + '</span><span>' + (open ? '−' : '+') + '</span></button>'
+    + (open ? '<div class="dstksteps"><div class="dstkpan"><img src="img/food-ovos-cremosos-pan.jpg" alt="Ovos cremosos sendo mexidos na frigideira" loading="lazy" decoding="async"><span>Mexendo sem parar, em fogo baixo</span></div><ol>' + R.steps.map(x => '<li>' + x + '</li>').join('') + '</ol></div>' : '')
+    + '<a class="btn dstkbtn" href="' + R.url + '" target="_blank" rel="noopener noreferrer">▶ Ver o reel no Instagram</a></div></section>';
+}
+
 // ───────── DIETA ─────────
 function viewDieta() {
   const now = nowD(), t0 = ymd(now); const vac = isVac(now); const dayT = vac ? DIET_TIME[wdi(now)] : null; const dDay = (ST.dieta.days || {})[t0] || {};
@@ -1790,7 +1829,7 @@ function viewDieta() {
       + (subs.length ? '<button class="hl" data-a="dsub" data-v="' + o.mm.id + '"><span>' + (o.open ? 'Esconder substituições' : 'Ver substituições (' + subs.length + ')') + '</span></button>' + (o.open ? '<ul>' + subs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') : '') + '</div></div>';
   }).join('');
   const notas = (DIET_CONTENT.notas || []).length ? '<div class="card"><div class="kick">Orientações da nutricionista</div><ul style="margin:10px 0 0 18px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#d7d3cc">' + DIET_CONTENT.notas.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '';
-  return '<main><div class="dhero"><img src="img/food-hero.jpg" alt="Mesa de café da manhã com ovos, frutas e pães" decoding="async"><div class="dgrad"></div><div class="dhc"><div class="kick">' + esc(dayT ? dayT.tipo : (vac ? '' : 'Rotina do semestre')) + '</div><div class="row" style="margin-top:8px"><div class="hd" style="font-size:40px">' + done + '<span class="mu" style="font-size:24px">/' + MEALS.length + '</span></div><div class="sp"><div class="sm" style="color:#e6e2db">refeições de hoje</div>' + bar(done, MEALS.length) + '</div></div></div></div>' + html + notas + viewEnergyBar() + '</main>';
+  return '<main><div class="dhero"><img src="img/food-hero.jpg" alt="Mesa de café da manhã com ovos, frutas e pães" decoding="async"><div class="dgrad"></div><div class="dhc"><div class="kick">' + esc(dayT ? dayT.tipo : (vac ? '' : 'Rotina do semestre')) + '</div><div class="row" style="margin-top:8px"><div class="hd" style="font-size:40px">' + done + '<span class="mu" style="font-size:24px">/' + MEALS.length + '</span></div><div class="sp"><div class="sm" style="color:#e6e2db">refeições de hoje</div>' + bar(done, MEALS.length) + '</div></div></div></div>' + destaqueOvos() + html + notas + viewEnergyBar() + '</main>';
 }
 const EB_IMG = { 'Shakes de whey leves': ['food-eb-shake.jpg', 'Vitamina de banana (shake)'], 'Shakes de whey mais encorpados': ['food-eb-shake.jpg', 'Vitamina de banana (shake)'], 'Lanches rápidos': ['food-eb-pao.jpg', 'Torrada com pasta de amendoim e banana'], 'Com carne (patinho)': ['food-eb-patinho.jpg', 'Carne desfiada'], 'Com ovo': ['food-eb-ovos.jpg', 'Ovos mexidos cremosos'] };
 // ───────── v5.5 · Lanchonete da academia (Energy Bar) — sugestões de pré e pós-treino (só leitura, não mexe no plano da nutricionista) ─────────
@@ -2013,6 +2052,7 @@ const ACT = {
   finish() { finish(); },
   discard(v, el) { const W = el.dataset.w; if (!window.confirm('Descartar o que foi registrado nesse treino?')) return; mut(d => { delete d.drafts[W]; }); },
   meal(v) { const d = JSON.parse(JSON.stringify(ST.dieta)); if (!d.days) d.days = {}; const t0 = ymd(nowD()); const x = d.days[t0] = d.days[t0] || {}; x[v] = !x[v]; saveJ(KEY_DIETA, d); ST.dieta = d; render(); },
+  dstkToggle() { ST.dstkOpen = ST.dstkOpen === false; render(); },
   dsub(v) { ST.dOpen = Object.assign({}, ST.dOpen, { [v]: !ST.dOpen[v] }); render(); },
   ebToggle() { ST.ebOpen = !ST.ebOpen; render(); },
   ebSeg(v) { ST.ebSeg = v === 'pos' ? 'pos' : 'pre'; render(); },
