@@ -460,6 +460,17 @@ body.actbg .wtabs .wtab{background:rgba(19,19,21,.88)}
 .dstksteps b{color:#fff}
 .dstkbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-color:#f2b632;color:#f2b632;text-decoration:none;font-weight:800}
 
+
+/* v5.20 quadros que começam fechados: Antes do treino (Hoje e Treino), Jiu-jitsu (Hoje) e Mentalidade (Evolução › Fotos) */
+.foldc summary,.jfold summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:44px}
+.foldc summary::-webkit-details-marker,.jfold summary::-webkit-details-marker{display:none}
+.jfold{margin-top:4px}
+.fchip{gap:6px;flex:0 0 auto}
+.fchip .cv{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);transition:transform .2s}
+details[open] > summary .fchip .cv{transform:rotate(-135deg) translate(-1px,-1px)}
+.fchip .fopen{display:none}
+details[open] > summary .fchip .fopen{display:inline}
+details[open] > summary .fchip .fclosed{display:none}
 </style>
 </head><body>
 <div id="app"></div>
@@ -1635,8 +1646,13 @@ function buildCard(k) {
   const eye = k === 'J' ? 'Rumo à faixa roxa' : 'Construindo hoje';
   const tap = k === 'J' ? ' data-a="jiuBig" role="button" tabindex="0" aria-label="Ver em tela cheia: você de costas com a faixa azul"' : '';
   const hint = k === 'J' ? '<span class="bhint">Toque para ampliar</span>' : '';
-  return '<div class="bcard' + (k === 'J' ? ' jiu' : '') + '" data-build="' + k + '"' + tap + '><img src="img/build-' + (k === 'J' ? 'J-tall' : b.img) + '.jpg"' + ' alt="' + esc(eye + ': ' + b.sub) + '" loading="lazy" decoding="async">' + hint + '<div class="btxt"><div class="bey">' + esc(eye) + '</div><div class="bsub">' + esc(b.sub) + '</div></div></div>';
+  const card = '<div class="bcard' + (k === 'J' ? ' jiu' : '') + '" data-build="' + k + '"' + tap + '><img src="img/build-' + (k === 'J' ? 'J-tall' : b.img) + '.jpg"' + ' alt="' + esc(eye + ': ' + b.sub) + '" loading="lazy" decoding="async">' + hint + '<div class="btxt"><div class="bey">' + esc(eye) + '</div><div class="bsub">' + esc(b.sub) + '</div></div></div>';
+  // v5.20: o quadro do jiu-jitsu começa fechado; o cabeçalho abre e fecha, e o toque na foto continua abrindo em tela cheia.
+  if (k === 'J') return '<details class="card jfold" id="jiufold" data-fold="jiu"' + foldAttr('jiu') + '><summary><div><div class="kick">Jiu-jitsu · Rumo à faixa roxa</div><div class="xs mu" style="margin-top:3px">Faixa azul 1º grau · seus próximos graus no tatame</div></div><span class="chip fchip"><span class="fl fclosed">ver</span><span class="fl fopen">fechar</span><i class="cv"></i></span></summary>' + card + '</details>';
+  return card;
 }
+// ── v5.20 · quadros que começam fechados. O estado aberto fica só na memória (ST.fold): some ao trocar de aba e a cada abertura do app. ──
+function foldAttr(id) { return ST.fold && ST.fold[id] ? ' open' : ''; }
 // ── v5.12 · "Progresso do treino": barra do treino inteiro (séries de trabalho + barra fixa da jornada no C). Aquecimento, finisher e cárdio são marcações opcionais e não entram. ──
 // ── v5.16 · complemento: anel por exercício e aviso de 100%. Usa a contagem da v5.12 (workoutProgress), não muda nada salvo. ──
 function ringHtml(done, tot, label, pop) {
@@ -1740,7 +1756,7 @@ function viewTreino() {
 
 // ── v5.15 · "Antes do treino: visualize" (Referências de shape + Mural de Mentalidade, antes de treinar) ──
 function vizCard() {
-  return '<details class="card viz" id="visualize" open><summary><div><div class="kick">Antes do treino: visualize</div><div class="xs mu" style="margin-top:3px">Suas referências de shape e o mural de mentalidade</div></div><span class="chip">ver</span></summary>'
+  return '<details class="card viz" id="visualize" data-fold="viz"' + foldAttr('viz') + '><summary><div><div class="kick">Antes do treino: visualize</div><div class="xs mu" style="margin-top:3px">Suas referências de shape e o mural de mentalidade</div></div><span class="chip fchip"><span class="fl fclosed">ver</span><span class="fl fopen">fechar</span><i class="cv"></i></span></summary>'
     + '<div class="vsub">Referências de shape</div><div class="insp vrow">' + INSPO.map((im, i) => '<button data-a="inspo" data-v="' + i + '"><img src="' + im.src + '" alt="Referência ' + (i + 1) + '" style="object-position:' + im.pos + '" loading="lazy" decoding="async"></button>').join('') + '</div>'
     + '<div class="vsub">Mentalidade · foco e disciplina</div><div class="idols vgrid">' + IDOLS.map((p, i) => '<button data-a="idol" data-v="' + i + '" aria-label="' + esc(p.full) + '"><span class="ph"><img src="' + p.src + '" alt="' + esc(p.full) + '" width="360" height="480" loading="lazy" decoding="async"></span></button>').join('') + '</div>'
     + '<div class="xs mu" style="margin-top:10px">Toque numa foto para ver em tela cheia.</div></details>';
@@ -1965,7 +1981,7 @@ function segFotos() {
   const pair = ph.length >= 2 ? '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="kick">Antes e agora · ' + Math.round((pd(pl.day) - pd(pf.day)) / 86400000) + ' dias</div><div class="pair"><div><img src="' + pf.src + '" alt="Primeira foto"><em>' + dm(pd(pf.day)) + '</em></div><div><img src="' + pl.src + '" alt="Foto mais recente"><em>' + dm(pd(pl.day)) + '</em></div></div></div>' : '';
   const grid = ph.length ? '<div class="photos">' + ph.slice().reverse().map(p => '<button data-a="photo" data-v="' + esc(p.id) + '"><img src="' + p.src + '" alt="Foto"><em>' + dm(pd(p.day)) + '</em></button>').join('') + '</div>' : '<div class="card mu sm">Nenhuma foto ainda. As fotos ficam só neste aparelho.</div>';
   const insp = '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="kick">Referências de shape</div><div class="insp">' + INSPO.map((im, i) => '<button data-a="inspo" data-v="' + i + '"><img src="' + im.src + '" alt="Referência ' + (i + 1) + '" style="object-position:' + im.pos + '" loading="lazy"></button>').join('') + '</div></div>';
-  const mural = '<div class="card" id="mural" style="display:flex;flex-direction:column;gap:12px"><div><div class="kick">Mentalidade</div><div class="sm mu" style="margin-top:4px">Referências · foco e disciplina</div></div><div class="idols">' + IDOLS.map((p, i) => '<button data-a="idol" data-v="' + i + '" aria-label="' + esc(p.full) + '"><span class="ph"><img src="' + p.src + '" alt="' + esc(p.full) + '" width="360" height="480" loading="lazy" decoding="async"></span></button>').join('') + '</div></div>';
+  const mural = '<details class="card foldc" id="mural" data-fold="mural"' + foldAttr('mural') + '><summary><div><div class="kick">Mentalidade</div><div class="sm mu" style="margin-top:4px">Mural · foco e disciplina</div></div><span class="chip fchip"><span class="fl fclosed">ver</span><span class="fl fopen">fechar</span><i class="cv"></i></span></summary><div class="idols" style="margin-top:12px">' + IDOLS.map((p, i) => '<button data-a="idol" data-v="' + i + '" aria-label="' + esc(p.full) + '"><span class="ph"><img src="' + p.src + '" alt="' + esc(p.full) + '" width="360" height="480" loading="lazy" decoding="async"></span></button>').join('') + '</div></details>';
   const bk = '<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="kick">Backup</div><div class="sm mu">Tudo fica salvo só neste aparelho. Exporte um backup de vez em quando.</div><div class="quick"><button class="btn" data-a="export">Exportar</button><label class="btn" style="cursor:pointer">Importar<input type="file" accept="application/json,.json" hidden data-in="import"></label></div></div>';
   return add + pair + grid + insp + mural + bk;
 }
@@ -2119,6 +2135,13 @@ const _tab = (() => { try { return new URLSearchParams(location.search).get('tab
 if (_tab) { ST.tab = _tab.split('.')[0]; const sub = _tab.split('.')[1]; if (sub) { if (ST.tab === 'semana') ST.semSeg = sub; else ST.seg = sub; } }
 render();
 idb.all().then(p => { ST.photos = p; if (ST.tab === 'evolucao' && ST.seg === 'fotos') render(); });
+
+// ── v5.20 · lembra (só na memória) se os quadros recolhíveis estão abertos; trocar de aba ou de seção fecha todos. ──
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d || !d.matches || !d.matches('details[data-fold]')) return;
+  ST.fold = ST.fold || {}; ST.fold[d.dataset.fold] = d.open;
+}, true);
+['tab', 'seg', 'semSeg', 'startW', 'resumeGo'].forEach(k => { const f = ACT[k]; if (typeof f === 'function') ACT[k] = function (v, el, ev) { if (k !== 'seg' || v !== ST.seg) ST.fold = {}; return f.call(this, v, el, ev); }; });
 
 </script>
 </body></html>

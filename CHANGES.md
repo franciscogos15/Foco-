@@ -166,3 +166,12 @@
 - Frases motivacionais: entra uma frase nova sem autor, no mesmo estilo das frases sem autor que já existiam: "Pressione o jogo inteiro. Cada jogada é a sua chance de chegar primeiro."
 - Fotos: Wikimedia Commons, categoria "Micah Parsons", CC BY-SA 4.0, All-Pro Reels. Retrato: File:2025 Commanders at Packers Micah Parsons (cropped).jpg. Fundo: File:2025 Commanders at Packers 12.jpg.
 - Anéis por exercício, aviso de 100%, Dieta com fotos, destaque Ovos cremosos e o resto do app iguais. Não publicado.
+
+## FOCO v5.20 (quadros começam fechados)
+- Pedido do Francisco: "quando abre queria que estivesse fechado ao invés de aberto esse quadro e o do jiu jitsu tbm em todas as abas que estiver".
+- "Antes do treino: visualize" (Hoje e Treino): já era recolhível, mas vinha aberto. Agora começa fechado. O cabeçalho continua o mesmo, com o botão "ver" + seta para baixo; aberto, mostra "fechar" + seta para cima.
+- Quadro do jiu-jitsu "Rumo à faixa roxa" (Hoje; é a única aba onde esse quadro aparece): ganhou um cabeçalho recolhível no mesmo estilo, "Jiu-jitsu · Rumo à faixa roxa", com o botão "ver" + seta, e começa fechado. Aberto, tocar na foto continua abrindo em tela cheia ("Toque para ampliar").
+- Mural de Mentalidade (Evolução › Fotos): ganhou cabeçalho recolhível no mesmo estilo ("Mentalidade · Mural · foco e disciplina", botão "ver" + seta) e começa fechado. As "Referências de shape" dessa aba não mudaram.
+- O estado aberto fica só na memória: recarregar ou reabrir o app começa tudo fechado, e trocar de aba ou de seção também fecha. Nada é salvo no aparelho.
+- Na aba Treino, o cartão "Construindo hoje" não é o quadro do jiu-jitsu e ficou igual.
+- Anéis por exercício, aviso de 100%, destaque Ovos cremosos, fundo do treino a cada 20 s, Micah Parsons e o resto do app iguais. Não publicado.
