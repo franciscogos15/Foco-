@@ -159,3 +159,10 @@
 - Botão "▶ Ver o reel no Instagram" abre o reel em nova aba.
 - Fotos: quadros do próprio reel enviado pelo Francisco.
 - Refeições, quantidades, substituições, orientações e Energy Bar iguais. Não publicado.
+
+## FOCO v5.19 (Micah Parsons nas lendas)
+- Mural de Mentalidade: entra o retrato do Micah Parsons (Packers, nº 1), no mesmo padrão dos outros (360×480, P&B, sem nome embaixo; o nome "Micah Parsons" aparece só na tela cheia). Agora são 21 retratos, nas 3 colunas de Evolução › Fotos e nas 4 colunas do "Antes do treino: visualize" (Hoje e Treino). Arquivo `img/idol-parsons.jpg`.
+- Fundo de ação na tela Treino: entra `img/act-parsons.jpg` (Parsons em campo com o uniforme branco dos Packers e capacete), no fim da rotação, que continua trocando a cada 20 s. Agora são 21 imagens no fundo.
+- Frases motivacionais: entra uma frase nova sem autor, no mesmo estilo das frases sem autor que já existiam: "Pressione o jogo inteiro. Cada jogada é a sua chance de chegar primeiro."
+- Fotos: Wikimedia Commons, categoria "Micah Parsons", CC BY-SA 4.0, All-Pro Reels. Retrato: File:2025 Commanders at Packers Micah Parsons (cropped).jpg. Fundo: File:2025 Commanders at Packers 12.jpg.
+- Anéis por exercício, aviso de 100%, Dieta com fotos, destaque Ovos cremosos e o resto do app iguais. Não publicado.
