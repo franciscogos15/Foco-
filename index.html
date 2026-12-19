@@ -471,6 +471,161 @@ details[open] > summary .fchip .cv{transform:rotate(-135deg) translate(-1px,-1px
 .fchip .fopen{display:none}
 details[open] > summary .fchip .fopen{display:inline}
 details[open] > summary .fchip .fclosed{display:none}
+
+
+/* ───────── v6.0 · Repaginada geral premium + Meta 2027 + Foguinho 🔥 ───────── */
+:root{--bg:#08080a;--s1:#121216;--s2:#19191f;--s3:#23232b;--line:rgba(255,255,255,.085);--r:18px;--amber:#f59e0b;--blue:#60a5fa;--purple:#a855f7}
+body{background:radial-gradient(120% 55% at 50% -10%,rgba(236,48,19,.09),transparent 62%),var(--bg)}
+.top{background:rgba(8,8,10,.86);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+.brand{gap:8px}
+.logo{box-shadow:0 6px 18px rgba(236,48,19,.35)}
+.ver{font:700 10px/1 var(--sf);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:6px;background:rgba(255,255,255,.07);color:var(--mu);border:1px solid var(--line)}
+.top-r{display:flex;align-items:center;gap:10px}
+.top .ctx{font-size:13px;letter-spacing:.09em}
+main{padding:14px 14px 0;gap:14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0)),var(--s1);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+h2.sec{margin-top:4px;font-size:18px;letter-spacing:.08em;color:#e7e4de}
+.hero{border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 36px rgba(236,48,19,.24)}
+.hero.done{box-shadow:0 16px 36px rgba(62,207,142,.14)}
+
+/* bottom tabs — 6 abas limpas e confortáveis no iPhone (390px) */
+.tabs{background:rgba(10,10,13,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.tabs>div{display:grid;grid-template-columns:repeat(6,1fr);max-width:520px;margin:0 auto;padding:4px 4px env(safe-area-inset-bottom)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 2px;font:700 10.5px/1 var(--sf);letter-spacing:.01em;color:var(--mu);border-radius:12px;transition:color .15s,background .15s}
+.tabs button svg{width:20px;height:20px}
+.tabs button.on{color:var(--red2);background:rgba(236,48,19,.11)}
+.tabs button[data-v="meta"].on{color:#ff8a3d;background:linear-gradient(180deg,rgba(255,123,0,.18),rgba(236,48,19,.08))}
+
+/* header flame pill (sincronizado) */
+.hdr-flame{position:relative;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 8px;border-radius:99px;background:var(--s2);border:1px solid var(--line);font:800 16px/1 var(--hd);letter-spacing:.02em;color:var(--tx)}
+.hdr-flame.t-off{color:var(--mu)}
+.hdr-flame.t-fire{background:rgba(236,48,19,.16);border-color:rgba(255,86,56,.42);color:#ff7849}
+.hdr-flame.t-gold{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.48);color:#fbbf24}
+.hdr-flame.t-plasma{background:rgba(168,85,247,.18);border-color:rgba(192,132,252,.5);color:#c084fc}
+.hdr-flame.t-legend{background:linear-gradient(135deg,rgba(255,215,102,.25),rgba(236,48,19,.2));border-color:rgba(255,215,102,.65);color:#fde68a}
+.hdr-flame.is-alert{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.6);color:#fbbf24;animation:alertGlow 1.8s ease-in-out infinite}
+.hdr-flame .al-dot{width:6px;height:6px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px #f59e0b}
+
+/* animação sutil da chama */
+@keyframes flmPulse{0%,100%{transform:scale(1) rotate(0deg);filter:drop-shadow(0 0 6px currentColor)}50%{transform:scale(1.07) rotate(-2deg);filter:drop-shadow(0 0 12px currentColor)}}
+@keyframes alertGlow{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.35)}50%{box-shadow:0 0 0 5px rgba(245,158,11,0)}}
+.flm-orb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--s2);border:1px solid var(--line);color:var(--mu)}
+.flm-orb.lg{width:58px;height:58px;border-radius:18px}
+.t-fire .flm-orb{background:radial-gradient(circle at 50% 70%,rgba(255,159,28,.35),rgba(236,48,19,.18));border-color:rgba(255,86,56,.45);color:#ff6b35}
+.t-gold .flm-orb{background:radial-gradient(circle at 50% 70%,rgba(253,224,71,.35),rgba(245,158,11,.18));border-color:rgba(251,191,36,.5);color:#fbbf24}
+.t-plasma .flm-orb{background:radial-gradient(circle at 50% 70%,rgba(56,189,248,.32),rgba(168,85,247,.22));border-color:rgba(192,132,252,.5);color:#c084fc}
+.t-legend .flm-orb{background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.35),rgba(251,191,36,.28));border-color:rgba(254,240,138,.65);color:#fef08a}
+.is-alert .flm-orb{background:radial-gradient(circle at 50% 70%,rgba(245,158,11,.32),rgba(236,48,19,.14));border-color:rgba(245,158,11,.6);color:#fbbf24}
+.t-fire .flm-svg,.t-gold .flm-svg,.t-plasma .flm-svg,.t-legend .flm-svg,.is-alert .flm-svg{animation:flmPulse 2.4s ease-in-out infinite}
+
+/* faixa sincronizada do foguinho (Treino e Hoje) */
+.streak-strip{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;transition:transform .12s,border-color .15s}
+.streak-strip:active{transform:scale(.99)}
+.streak-strip.is-alert{border-color:rgba(245,158,11,.55);background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(18,18,22,.96))}
+.ss-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ss-num{font:800 18px/1 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:var(--tx)}
+.ss-rec{font:700 11px/1 var(--sf);color:var(--mu);background:var(--s2);padding:4px 8px;border-radius:99px;border:1px solid var(--line)}
+.ss-sub{font-size:12.5px;color:var(--mu);margin-top:4px;line-height:1.3}
+.streak-strip.is-alert .ss-sub{color:#fcd34d;font-weight:600}
+.ss-go{font:800 15px/1 var(--hd);letter-spacing:.06em;color:var(--red2);white-space:nowrap}
+
+/* ── Meta 2027 Hero ── */
+.m27-hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;background:linear-gradient(145deg,#dc2612 0%,#8f1608 55%,#1a1112 100%);border:1px solid rgba(255,110,80,.35);box-shadow:0 18px 42px rgba(220,38,18,.26);display:flex;flex-direction:column;gap:14px}
+.m27-htop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.m27-big{font:800 58px/.9 var(--hd);color:#fff;letter-spacing:-.01em;margin-top:6px;display:flex;align-items:baseline;gap:4px}
+.m27-big small{font:700 26px/1 var(--hd);color:rgba(255,255,255,.65)}
+.m27-sub{font-size:13px;color:rgba(255,255,255,.88);margin-top:6px}
+.m27-ring{position:relative;width:92px;height:92px;flex:none;display:grid;place-items:center}
+.m27-ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.m27-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.m27-ring .tr{stroke:rgba(255,255,255,.18)}
+.m27-ring .fg{stroke:#fff;transition:stroke-dashoffset .4s ease}
+.m27-ring>div{position:absolute;text-align:center}
+.m27-ring>div b{display:block;font:800 24px/.95 var(--hd);color:#fff}
+.m27-ring>div span{font:700 10px/1 var(--sf);text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.78)}
+.m27-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m27-pills>div{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 10px}
+.m27-pills b{display:block;font:800 20px/1 var(--hd);color:#fff}
+.m27-pills span{display:block;font-size:11px;color:rgba(255,255,255,.76);margin-top:3px}
+.m27-pace{font:700 12.5px/1.3 var(--sf);padding:8px 12px;border-radius:11px;background:rgba(0,0,0,.32);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.m27-pace.p-ok{background:rgba(62,207,142,.2);border-color:rgba(62,207,142,.45);color:#a7f3d0}
+.m27-pace.p-warn{background:rgba(245,158,11,.22);border-color:rgba(245,158,11,.5);color:#fde68a}
+
+/* ── Meta 2027 Flame Card ── */
+.m27-flame{display:flex;flex-direction:column;gap:12px}
+.m27-flame.is-alert{border-color:rgba(245,158,11,.6);background:linear-gradient(135deg,rgba(245,158,11,.13),rgba(18,18,22,.96))}
+.m27-fnum{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.m27-fnum b{font:800 44px/.9 var(--hd);color:var(--tx)}
+.m27-fnum span{font:700 14px/1 var(--sf);color:var(--mu)}
+.m27-rec{text-align:center;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-width:68px}
+.m27-rec span{display:block;font:700 10px/1 var(--sf);text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
+.m27-rec b{display:block;font:800 26px/1.05 var(--hd);color:var(--tx);margin-top:2px}
+.m27-frule{font-size:12px;color:var(--mu);padding-top:10px;border-top:1px solid var(--line)}
+
+/* ── Quick Check-in 2x2 ── */
+.m27-qgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.m27-qbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 13px;border-radius:14px;background:var(--s2);border:1.5px solid var(--line);text-align:left;transition:transform .1s,border-color .15s,background .15s}
+.m27-qbtn:active{transform:scale(.97)}
+.m27-qbtn em{font-style:normal;font-size:20px;line-height:1;margin-bottom:4px}
+.m27-qbtn b{font:800 16px/1.05 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:var(--tx)}
+.m27-qbtn span{font-size:12px;color:var(--mu)}
+.m27-qbtn.on.g{background:rgba(236,48,19,.18);border-color:var(--red2)}
+.m27-qbtn.on.j{background:rgba(96,165,250,.18);border-color:var(--blue)}
+.m27-qbtn.on.b{background:rgba(62,207,142,.18);border-color:var(--ok)}
+.m27-qbtn.on.l{background:rgba(245,158,11,.18);border-color:var(--amber)}
+.m27-qbtn.on span{color:var(--tx);font-weight:600}
+.m27-ltags{padding-top:4px}
+
+/* ── Semana Atual + Compensação 7/7 ── */
+.m27-comp{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:13px;margin-bottom:12px;background:linear-gradient(135deg,rgba(236,48,19,.22),rgba(245,158,11,.16));border:1.5px solid rgba(255,107,53,.55);color:#fff}
+.m27-comp b{font:800 16px/1 var(--hd);letter-spacing:.06em;color:#ffd166}
+.m27-comp span{font-size:13px;line-height:1.35;color:#f5f3f0}
+.m27-wkdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.m27-wd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px;border-radius:12px;background:var(--s2);border:1.5px solid var(--line);min-height:66px;transition:transform .1s}
+.m27-wd:active{transform:scale(.95)}
+.m27-wd .wd-l{font:700 10px/1 var(--sf);color:var(--mu);text-transform:uppercase}
+.m27-wd .wd-n{font:800 18px/1 var(--hd);color:var(--tx)}
+.m27-wd .wd-i{font-style:normal;font-size:13px;line-height:1;height:14px;display:grid;place-items:center;color:var(--mu2)}
+.m27-wd.today{border-color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.m27-wd.on.k-gym{background:rgba(236,48,19,.22);border-color:rgba(255,86,56,.65)}
+.m27-wd.on.k-jiu{background:rgba(96,165,250,.22);border-color:rgba(96,165,250,.65)}
+.m27-wd.on.k-both{background:rgba(62,207,142,.22);border-color:rgba(62,207,142,.65)}
+.m27-wd.on.k-livre{background:rgba(245,158,11,.22);border-color:rgba(245,158,11,.65)}
+.m27-wd.fut{opacity:.65}
+.m27-wbars{display:flex;flex-direction:column;gap:10px}
+.wb-row .wb-h{display:flex;align-items:baseline;justify-content:space-between;font-size:13px;font-weight:700}
+.wb-row .wb-h small{font-weight:500;color:var(--mu)}
+.wb-row .wb-h b{font:800 18px/1 var(--hd);letter-spacing:.03em}
+.wb-row .bar{margin-top:6px;height:7px}
+.wb-row.hit .wb-h b{color:var(--ok)}
+.wb-row.hit .bar i,.bar.okb i{background:var(--ok)}
+
+/* ── Heatmap Anual 2027 (365 dias) ── */
+.hm-leg{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;font-size:11.5px;color:var(--mu);font-weight:600}
+.hm-leg span{display:inline-flex;align-items:center;gap:5px}
+.hm-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hm-leg i.k-gym{background:var(--red2)}
+.hm-leg i.k-jiu{background:var(--blue)}
+.hm-leg i.k-both{background:var(--ok)}
+.hm-leg i.k-livre{background:var(--amber)}
+.m27-pre{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hm-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hm-wrap.pre{grid-template-columns:minmax(0,160px)}
+@media (min-width:480px){.hm-wrap{grid-template-columns:repeat(4,1fr)}}
+.hm-mo{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.hm-mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.hm-mh b{font:800 13px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase;color:var(--tx)}
+.hm-mh span{font:700 11px/1 var(--sf);color:var(--mu)}
+.hm-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2.5px}
+.hm-pad{display:block;aspect-ratio:1}
+.hm-c{display:block;width:100%;aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.06);border:0;padding:0;cursor:pointer;transition:transform .1s}
+.hm-c:active{transform:scale(1.25)}
+.hm-c.fut{background:rgba(255,255,255,.035)}
+.hm-c.k-gym{background:var(--red2)}
+.hm-c.k-jiu{background:var(--blue)}
+.hm-c.k-both{background:var(--ok)}
+.hm-c.k-livre{background:var(--amber)}
+.hm-c.today{outline:1.5px solid #fff;outline-offset:1px}
 </style>
 </head><body>
 <div id="app"></div>
@@ -938,6 +1093,7 @@ const QD = (() => { try { const q = new URLSearchParams(location.search).get('d'
 const nowD = () => { const t = new Date(); if (!QD) return t; const d = pd(QD); d.setHours(t.getHours(), t.getMinutes(), 0, 0); return d; };
 
 const IC = {
+  flame: '<path d="M12 22c-3.9 0-7-3-7-7 0-2.8 1.5-5.1 3.4-7.1 1.6-1.7 3.1-3.3 3.2-5.7 3.6 2.5 6.7 6.8 6.7 12.1 0 4.4-3.1 8-7 8z"/><path d="M12 22c-1.8 0-3.2-1.4-3.2-3.2 0-1.6.9-2.8 2.1-3.9.6-.6 1.1-1.2 1.2-2 1.5 1.1 3.1 2.9 3.1 5.4 0 2.1-1.4 3.7-3.2 3.7z"/>',
   home: '<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   gym: '<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
   cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -966,8 +1122,8 @@ const compress = file => new Promise((res, rej) => {
 });
 
 // ── estado ──
-const ST = { tab: 'hoje', seg: 'cargas', semSeg: 'agenda', selW: null, evoW: 'A', evoEx: null, photos: [], viewer: null, summary: null, hOpen: {}, dOpen: {}, restEnd: null, restDur: 0, weekOff: 0, demo: null, toast: '', sumText: null, dayOpen: null, fillDay: null,
-  data: loadData(), dieta: loadJ(KEY_DIETA, { days: {} }), corpo: loadJ(KEY_CORPO, { log: {} }), extra: loadJ(KEY_EXTRA, { pump: [] }) };
+const ST = { tab: 'meta', seg: 'cargas', semSeg: 'agenda', selW: null, evoW: 'A', evoEx: null, photos: [], viewer: null, summary: null, hOpen: {}, dOpen: {}, restEnd: null, restDur: 0, weekOff: 0, demo: null, toast: '', sumText: null, dayOpen: null, metaDay: null, fillDay: null,
+  data: loadData(), dieta: loadJ(KEY_DIETA, { days: {} }), corpo: loadJ(KEY_CORPO, { log: {} }), extra: loadJ(KEY_EXTRA, { pump: [] }), meta2027: loadJ('foco.meta2027.v1', { days: {} }) };
 const D = () => ST.data;
 function mut(fn) { const next = JSON.parse(JSON.stringify(ST.data)); fn(next); saveData(next); ST.data = next; render(); }
 function mutKeep(fn) { const next = JSON.parse(JSON.stringify(ST.data)); fn(next); saveData(next); ST.data = next; } // sem re-render (digitação)
@@ -1357,6 +1513,519 @@ function downloadIcs() {
   toast('Arquivo baixado. Abre ele e toca em Adicionar.');
 }
 
+// ───────── v6.0 · Meta 2027 + Foguinho 🔥 sincronizado ─────────
+const KEY_META2027 = 'foco.meta2027.v1';
+const META2027_YEAR = 2027;
+const META2027_GOAL = 312; // 6 dias/sem × 52 semanas (só pode faltar 1 dia/sem)
+const META2027_DAYS = 365;
+const MONTHS_PT = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+const MONTHS_FULL = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const WD_MINI = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
+
+function loadMeta2027() {
+  const raw = loadJ(KEY_META2027, { days: {} });
+  if (!raw || typeof raw !== 'object') return { days: {} };
+  if (!raw.days || typeof raw.days !== 'object') raw.days = {};
+  return raw;
+}
+
+function mutMeta2027(fn) {
+  const next = JSON.parse(JSON.stringify(ST.meta2027 || { days: {} }));
+  if (!next.days) next.days = {};
+  fn(next);
+  saveJ(KEY_META2027, next);
+  ST.meta2027 = next;
+  render();
+}
+
+// Resolve atividade unificada de qualquer dia (YYYY-MM-DD):
+// Combina treinos salvos (foco.v1), jiu (foco.v1), pump (foco.extra.v1) e check-ins manuais (foco.meta2027.v1)
+function dayActivity(key) {
+  const Dd = D();
+  const m = (ST.meta2027 && ST.meta2027.days && ST.meta2027.days[key]) || null;
+  const sess = (Dd.sessions || []).filter(s => s.day === key);
+  const hasSess = sess.length > 0;
+  const hasPump = !!((ST.extra && ST.extra.pump) || []).includes(key);
+  const hasJiuData = !!((Dd.jiu || []).includes(key));
+  const gym = hasSess || hasPump || !!(m && m.gym);
+  const jiu = hasJiuData || !!(m && m.jiu);
+  const livre = !!(m && m.livre);
+  const livreLabel = (m && m.livreLabel) || 'Treino Livre';
+  const active = gym || jiu || livre;
+  let kind = 'none';
+  if (gym && jiu) kind = 'both';
+  else if (gym) kind = 'gym';
+  else if (jiu) kind = 'jiu';
+  else if (livre) kind = 'livre';
+  return {
+    key, active, gym, jiu, livre, livreLabel, kind,
+    hasSess, sessNames: sess.map(s => s.w),
+    hasPump, hasJiuData,
+    manualGym: !!(m && m.gym), manualJiu: !!(m && m.jiu),
+  };
+}
+
+// Coleta todas as datas ativas ordenadas (YYYY-MM-DD) até maxKey (inclusive)
+function allActiveDates(maxKey) {
+  const set = new Set();
+  const Dd = D();
+  (Dd.sessions || []).forEach(s => { if (s && s.day) set.add(s.day); });
+  (Dd.jiu || []).forEach(d => { if (d) set.add(d); });
+  ((ST.extra && ST.extra.pump) || []).forEach(d => { if (d) set.add(d); });
+  const md = (ST.meta2027 && ST.meta2027.days) || {};
+  Object.keys(md).forEach(k => {
+    const x = md[k];
+    if (x && (x.gym || x.jiu || x.livre)) set.add(k);
+  });
+  return Array.from(set).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && (!maxKey || k <= maxKey)).sort();
+}
+
+// ── Engine do Foguinho 🔥 (sincronizado em todo o app) ──
+// Regra exata:
+// - Quebra APENAS quando fica 2 dias seguidos sem treinar.
+// - Treinou hoje -> chama acesa ('hot'), conta os dias treinados na sequência ininterrupta.
+// - Não treinou hoje, mas treinou ontem -> chama acesa ('waiting'), 0 dias completos perdidos ainda.
+// - Não treinou hoje NEM ontem, mas treinou anteontem -> estado de ALERTA ('alert'): "1 dia off — treine hoje pra manter o foguinho aceso!"
+// - Não treinou hoje, ontem nem anteontem -> sequência QUEBRADA ('dead', current = 0).
+function streakStats() {
+  const now = nowD();
+  const t0 = ymd(now);
+  const t1 = ymd(addD(now, -1));
+  const t2 = ymd(addD(now, -2));
+
+  const dates = allActiveDates(t0);
+  const dateSet = new Set(dates);
+
+  // Recorde histórico (maior sequência sem nunca ter 2 dias seguidos off, i.e., gap <= 2 dias)
+  let best = 0;
+  let run = 0;
+  for (let i = 0; i < dates.length; i++) {
+    if (i === 0) {
+      run = 1;
+    } else {
+      const diff = Math.round((pd(dates[i]) - pd(dates[i - 1])) / 86400000);
+      run = diff <= 2 ? run + 1 : 1;
+    }
+    if (run > best) best = run;
+  }
+
+  // Sequência atual
+  const trainedToday = dateSet.has(t0);
+  const trainedYesterday = dateSet.has(t1);
+  const trainedTwoAgo = dateSet.has(t2);
+
+  let status = 'dead';
+  let anchor = null;
+  if (trainedToday) {
+    status = 'hot';
+    anchor = t0;
+  } else if (trainedYesterday) {
+    status = 'waiting';
+    anchor = t1;
+  } else if (trainedTwoAgo) {
+    status = 'alert';
+    anchor = t2;
+  } else {
+    status = 'dead';
+    anchor = null;
+  }
+
+  let current = 0;
+  if (anchor) {
+    let cur = pd(anchor);
+    let off = 0;
+    const minDate = dates.length ? dates[0] : anchor;
+    for (let guard = 0; guard < 1200; guard++) {
+      const k = ymd(cur);
+      if (dateSet.has(k)) {
+        current++;
+        off = 0;
+      } else {
+        off++;
+        if (off >= 2) break;
+      }
+      if (k < minDate && off >= 1) break;
+      cur = addD(cur, -1);
+    }
+  }
+
+  if (current > best) best = current;
+
+  // Tier visual da chama
+  let tier = 'off';
+  if (status === 'alert') tier = 'alert';
+  else if (current >= 100) tier = 'legend';
+  else if (current >= 30) tier = 'plasma';
+  else if (current >= 7) tier = 'gold';
+  else if (current >= 1) tier = 'fire';
+
+  let msg = 'Treine hoje pra acender o foguinho!';
+  let shortMsg = 'Zerada · bora acender';
+  if (status === 'hot') {
+    msg = current === 1 ? 'Foguinho aceso! Dia 1 garantido hoje.' : 'Chama acesa! ' + current + ' dias de treino na sequência.';
+    shortMsg = 'Treino de hoje garantido';
+  } else if (status === 'waiting') {
+    msg = 'Sequência viva! Marque o treino de hoje pra somar +1.';
+    shortMsg = 'Treinou ontem · bora hoje';
+  } else if (status === 'alert') {
+    msg = '1 dia off — treine hoje pra manter o foguinho aceso!';
+    shortMsg = '1 dia off · treine hoje!';
+  }
+
+  return { current, best, status, tier, msg, shortMsg, trainedToday, t0 };
+}
+
+// Estatísticas da semana (Seg a Dom) para Meta 2027 + Regra de Compensação 7/7
+function metaWeekStats(m0) {
+  const days = [];
+  let active = 0, gym = 0, jiu = 0, livre = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = addD(m0, i);
+    const k = ymd(d);
+    const a = dayActivity(k);
+    if (a.active) active++;
+    if (a.gym) gym++;
+    if (a.jiu) jiu++;
+    if (a.livre) livre++;
+    days.push({ d, k, a, idx: i });
+  }
+
+  // Avalia a semana anterior para a regra de compensação 7/7
+  const prevM0 = addD(m0, -7);
+  const prevEnd = ymd(addD(m0, -1));
+  let prevActive = 0;
+  for (let i = 0; i < 7; i++) {
+    if (dayActivity(ymd(addD(prevM0, i))).active) prevActive++;
+  }
+  const allDatesBefore = allActiveDates(prevEnd);
+  const prevWeekIn2027 = prevEnd >= '2027-01-01';
+  const shouldEvaluatePrev = prevWeekIn2027 || allDatesBefore.length > 0;
+  const compensation = shouldEvaluatePrev && prevActive < 6;
+  const target = compensation ? 7 : 6;
+  const missedPrev = Math.max(0, 6 - prevActive);
+
+  return {
+    m0, days, active, gym, jiu, livre,
+    target, compensation, prevActive, missedPrev,
+    hit: active >= target,
+  };
+}
+
+// Estatísticas anuais de 2027 (365 dias, meta 312 dias)
+function metaYearStats() {
+  const now = nowD();
+  const t0 = ymd(now);
+  let active = 0, gym = 0, jiu = 0, livre = 0, both = 0;
+  const byMonth = Array.from({ length: 12 }, () => ({ active: 0, total: 0 }));
+
+  for (let m = 0; m < 12; m++) {
+    const dim = new Date(META2027_YEAR, m + 1, 0).getDate();
+    byMonth[m].total = dim;
+    for (let day = 1; day <= dim; day++) {
+      const k = META2027_YEAR + '-' + pad2(m + 1) + '-' + pad2(day);
+      const a = dayActivity(k);
+      if (a.active) {
+        active++;
+        byMonth[m].active++;
+        if (a.gym) gym++;
+        if (a.jiu) jiu++;
+        if (a.livre) livre++;
+        if (a.gym && a.jiu) both++;
+      }
+    }
+  }
+
+  const pctGoal = Math.min(100, Math.round((active / META2027_GOAL) * 100));
+  const pctYear = Math.min(100, Math.round((active / META2027_DAYS) * 100));
+  const left = Math.max(0, META2027_GOAL - active);
+
+  // Ritmo / projeção
+  let paceText = '';
+  let paceKind = 'pre';
+  if (t0 < '2027-01-01') {
+    const daysTo2027 = Math.max(0, Math.round((pd('2027-01-01') - pd(t0)) / 86400000));
+    paceText = daysTo2027 === 0 ? 'Começa hoje!' : 'Pré-temporada · 2027 começa em ' + daysTo2027 + (daysTo2027 === 1 ? ' dia' : ' dias');
+  } else if (t0 <= '2027-12-31') {
+    const elapsed = Math.floor((pd(t0) - pd('2027-01-01')) / 86400000) + 1;
+    const expected = Math.round((elapsed / META2027_DAYS) * META2027_GOAL);
+    const diff = active - expected;
+    const proj = elapsed >= 3 ? Math.min(365, Math.round((active / elapsed) * META2027_DAYS)) : null;
+    if (diff >= 0) {
+      paceKind = 'ok';
+      paceText = 'No ritmo' + (diff > 0 ? ' (+' + diff + ' dias)' : '') + (proj != null ? ' · projeção ' + proj + '/365' : '');
+    } else {
+      paceKind = 'warn';
+      paceText = Math.abs(diff) + (Math.abs(diff) === 1 ? ' dia' : ' dias') + ' atrás do ritmo' + (proj != null ? ' · projeção ' + proj + '/365' : '');
+    }
+  } else {
+    paceKind = active >= META2027_GOAL ? 'ok' : 'warn';
+    paceText = active >= META2027_GOAL ? 'Meta 2027 batida!' : '2027 encerrado · ' + active + '/' + META2027_GOAL;
+  }
+
+  return { active, gym, jiu, livre, both, pctGoal, pctYear, left, paceText, paceKind, byMonth };
+}
+
+// ── Componentes compartilhados do Foguinho 🔥 ──
+function flameSvg(size) {
+  return '<svg class="flm-svg" viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" aria-hidden="true"><path d="M12.6 2.2c.4 2.7-.8 4.6-2.2 6.1-1.3 1.4-2.4 2.6-2.4 4.6 0 1.4.7 2.6 1.8 3.3-.4-.9-.2-2 .5-2.8.6-.7 1.3-1.3 1.5-2.3 1.2 1.1 2.2 2.5 2.2 4.2 0 1.1-.4 2.1-1.2 2.8 2.4-.5 4.2-2.7 4.2-5.4 0-3.5-2.1-6.5-4.4-10.5zM12 22c-3.9 0-7-3-7-7 0-2.8 1.5-5.1 3.4-7.1 1.6-1.7 3.1-3.3 3.2-5.7 0-.3.4-.5.7-.3 3.6 2.5 6.7 6.8 6.7 12.1 0 4.4-3.1 8-7 8z" fill="currentColor"/></svg>';
+}
+
+// Pill compacto no header (sempre sincronizado, leva direto à aba Meta 2027)
+function headerFlamePill() {
+  const sk = streakStats();
+  const cls = 'hdr-flame t-' + sk.tier + (sk.status === 'alert' ? ' is-alert' : '');
+  return '<button class="' + cls + '" data-a="tab" data-v="meta" aria-label="Sequência: ' + sk.current + ' dias">'
+    + flameSvg(16) + '<b>' + sk.current + '</b>'
+    + (sk.status === 'alert' ? '<i class="al-dot" aria-hidden="true"></i>' : '')
+    + '</button>';
+}
+
+// Faixa compacta sincronizada do Foguinho para a aba Treino e Hoje
+function streakStrip(context) {
+  const sk = streakStats();
+  const ys = metaYearStats();
+  const cls = 'card streak-strip t-' + sk.tier + (sk.status === 'alert' ? ' is-alert' : '');
+  const sub = context === 'treino'
+    ? (sk.trainedToday ? 'Treino de hoje já contabilizado na sequência!' : sk.msg)
+    : ('Meta 2027: ' + ys.active + '/' + META2027_GOAL + ' dias · ' + sk.shortMsg);
+  return '<button class="' + cls + '" data-a="tab" data-v="meta">'
+    + '<div class="flm-orb">' + flameSvg(24) + '</div>'
+    + '<div class="sp" style="text-align:left">'
+    + '<div class="ss-top"><span class="ss-num">' + sk.current + ' ' + (sk.current === 1 ? 'dia' : 'dias') + ' de sequência</span>'
+    + '<span class="ss-rec">Recorde ' + sk.best + '</span></div>'
+    + '<div class="ss-sub">' + esc(sub) + '</div>'
+    + '</div>'
+    + '<span class="ss-go">2027 ›</span>'
+    + '</button>';
+}
+
+// ── Ações rápidas de check-in ──
+function toggleMetaDay(key, mode, livreLabel) {
+  if (mode === 'gym') {
+    const a = dayActivity(key);
+    if (a.hasSess) {
+      toast('Treino já registrado na ficha deste dia ✓');
+      return;
+    }
+    mutMeta2027(m => {
+      const x = m.days[key] = m.days[key] || {};
+      x.gym = !x.gym;
+      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
+    });
+  } else if (mode === 'jiu') {
+    // Sincroniza diretamente com D().jiu (foco.v1)
+    const Dd = D();
+    const has = (Dd.jiu || []).includes(key);
+    mutKeep(d => {
+      const i = d.jiu.indexOf(key);
+      if (i >= 0) d.jiu.splice(i, 1); else d.jiu.push(key);
+    });
+    mutMeta2027(m => {
+      const x = m.days[key] = m.days[key] || {};
+      if (has) delete x.jiu; else x.jiu = true;
+      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
+    });
+  } else if (mode === 'both') {
+    const a = dayActivity(key);
+    const turnOn = !(a.gym && a.jiu);
+    mutKeep(d => {
+      const i = d.jiu.indexOf(key);
+      if (turnOn && i < 0) d.jiu.push(key);
+      else if (!turnOn && i >= 0) d.jiu.splice(i, 1);
+    });
+    mutMeta2027(m => {
+      const x = m.days[key] = m.days[key] || {};
+      if (turnOn) {
+        if (!a.hasSess) x.gym = true;
+        x.jiu = true;
+      } else {
+        delete x.gym;
+        delete x.jiu;
+      }
+      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
+    });
+  } else if (mode === 'livre') {
+    mutMeta2027(m => {
+      const x = m.days[key] = m.days[key] || {};
+      if (x.livre && (!livreLabel || x.livreLabel === livreLabel)) {
+        delete x.livre;
+        delete x.livreLabel;
+      } else {
+        x.livre = true;
+        x.livreLabel = livreLabel || 'Corrida / Calistenia';
+      }
+      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
+    });
+  } else if (mode === 'clear') {
+    mutKeep(d => {
+      const i = d.jiu.indexOf(key);
+      if (i >= 0) d.jiu.splice(i, 1);
+    });
+    mutMeta2027(m => { delete m.days[key]; });
+  }
+}
+
+// ── Heatmap Anual 2027 (e pré-temporada Dez/2026) ──
+function renderMonthGrid(year, monthIdx, t0) {
+  const dim = new Date(year, monthIdx + 1, 0).getDate();
+  const firstWd = wdi(new Date(year, monthIdx, 1)); // 0=Seg .. 6=Dom
+  let cells = '';
+  for (let p = 0; p < firstWd; p++) cells += '<i class="hm-pad"></i>';
+  let mAct = 0;
+  for (let day = 1; day <= dim; day++) {
+    const k = year + '-' + pad2(monthIdx + 1) + '-' + pad2(day);
+    const a = dayActivity(k);
+    if (a.active) mAct++;
+    const isT = k === t0;
+    const isFut = k > t0;
+    const cls = 'hm-c ' + (a.active ? 'k-' + a.kind : (isFut ? 'fut' : 'off')) + (isT ? ' today' : '');
+    cells += '<button class="' + cls + '" data-a="metaDay" data-v="' + k + '" title="' + day + '/' + pad2(monthIdx + 1) + '/' + year + '" aria-label="' + day + ' de ' + MONTHS_FULL[monthIdx] + '"></button>';
+  }
+  return '<div class="hm-mo"><div class="hm-mh"><b>' + MONTHS_PT[monthIdx] + '</b><span>' + mAct + '</span></div><div class="hm-g">' + cells + '</div></div>';
+}
+
+// ── Sheet para editar/registrar qualquer dia da Meta 2027 ──
+function metaDaySheet() {
+  const key = ST.metaDay;
+  if (!key) return '';
+  const d = pd(key);
+  const a = dayActivity(key);
+  const title = WDL[wdi(d)] + ', ' + dm(d) + '/' + d.getFullYear();
+  const sessNote = a.hasSess ? '<div class="dica">✓ Treino ' + esc(a.sessNames.join(', ')) + ' salvo na ficha deste dia.</div>' : '';
+  return '<div class="ov" data-a="metaDayClose"><div class="sheet" role="dialog" aria-label="Registrar treino do dia">'
+    + '<div class="sh"><div><div class="kick">Meta 2027 · Check-in do dia</div><div class="hd">' + esc(title) + '</div></div>'
+    + '<button class="x-btn" data-a="metaDayClose" aria-label="Fechar">' + svg('x') + '</button></div>'
+    + '<div class="bd">'
+    + sessNote
+    + '<div class="m27-qgrid">'
+    + '<button class="m27-qbtn ' + (a.gym && !a.jiu ? 'on g' : (a.gym ? 'on g' : '')) + '" data-a="m27Act" data-v="gym" data-d="' + key + '"><em>🏋️</em><b>Musculação</b><span>' + (a.gym ? 'Marcado ✓' : 'Academia') + '</span></button>'
+    + '<button class="m27-qbtn ' + (a.jiu ? 'on j' : '') + '" data-a="m27Act" data-v="jiu" data-d="' + key + '"><em>🥋</em><b>Jiu-Jitsu</b><span>' + (a.jiu ? 'Marcado ✓' : 'Tatame') + '</span></button>'
+    + '<button class="m27-qbtn ' + (a.gym && a.jiu ? 'on b' : '') + '" data-a="m27Act" data-v="both" data-d="' + key + '"><em>⚡</em><b>Musc + Jiu</b><span>' + (a.gym && a.jiu ? 'Dia duplo ✓' : 'Os dois no dia') + '</span></button>'
+    + '<button class="m27-qbtn ' + (a.livre ? 'on l' : '') + '" data-a="m27Act" data-v="livre" data-d="' + key + '" data-lbl="Corrida / Calistenia"><em>🏃</em><b>Treino Livre</b><span>' + (a.livre ? esc(a.livreLabel) + ' ✓' : 'Corrida · Calistenia') + '</span></button>'
+    + '</div>'
+    + '<div class="m27-ltags">'
+    + '<div class="xs mu" style="margin-bottom:6px">Ou escolha o tipo de treino livre:</div>'
+    + '<div class="row" style="flex-wrap:wrap;gap:8px">'
+    + ['Corrida', 'Calistenia', 'Cardio / Outro'].map(lbl => '<button class="btn sm ' + (a.livre && a.livreLabel === lbl ? 'on' : '') + '" data-a="m27Act" data-v="livre" data-d="' + key + '" data-lbl="' + esc(lbl) + '">' + esc(lbl) + '</button>').join('')
+    + '</div></div>'
+    + (a.active && !a.hasSess ? '<button class="cta ghost" data-a="m27Act" data-v="clear" data-d="' + key + '">Limpar marcação deste dia</button>' : '')
+    + '<button class="cta red" data-a="metaDayClose">Pronto</button>'
+    + '</div></div></div>';
+}
+
+// ── VIEW PRINCIPAL: META 2027 ──
+function viewMeta2027() {
+  const now = nowD();
+  const t0 = ymd(now);
+  const m0 = mon(now);
+  const sk = streakStats();
+  const ys = metaYearStats();
+  const mw = metaWeekStats(m0);
+  const todayA = dayActivity(t0);
+
+  // 1. Hero Meta 2027 (Anel anual + números)
+  const R = 44, C = 2 * Math.PI * R;
+  const dash = (C * (1 - Math.min(1, ys.active / META2027_GOAL))).toFixed(1);
+  const hero = '<div class="m27-hero">'
+    + '<div class="m27-htop">'
+    + '<div class="sp">'
+    + '<div class="kick" style="color:rgba(255,255,255,.85)">Missão 2027 · 365 dias</div>'
+    + '<div class="m27-big">' + ys.active + '<small>/' + META2027_GOAL + '</small></div>'
+    + '<div class="m27-sub">Meta: 6 dias/sem (só 1 descanso) · <b>' + ys.pctGoal + '%</b> da meta</div>'
+    + '</div>'
+    + '<div class="m27-ring">'
+    + '<svg viewBox="0 0 104 104"><circle class="tr" cx="52" cy="52" r="' + R + '"/><circle class="fg" cx="52" cy="52" r="' + R + '" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + dash + '"/></svg>'
+    + '<div><b>' + ys.pctGoal + '%</b><span>meta</span></div>'
+    + '</div>'
+    + '</div>'
+    + '<div class="m27-pills">'
+    + '<div><b>' + ys.active + '/' + META2027_DAYS + '</b><span>do ano (' + ys.pctYear + '%)</span></div>'
+    + '<div><b>' + ys.left + '</b><span>dias restantes</span></div>'
+    + '<div><b>' + ys.gym + ' · ' + ys.jiu + '</b><span>Musc · Jiu</span></div>'
+    + '</div>'
+    + '<div class="m27-pace p-' + ys.paceKind + '">' + esc(ys.paceText) + '</div>'
+    + '</div>';
+
+  // 2. Card do Foguinho 🔥 (Sequência sincronizada)
+  const flameCard = '<div class="card m27-flame t-' + sk.tier + (sk.status === 'alert' ? ' is-alert' : '') + '">'
+    + '<div class="row">'
+    + '<div class="flm-orb lg">' + flameSvg(34) + '</div>'
+    + '<div class="sp">'
+    + '<div class="kick">' + (sk.status === 'alert' ? '⚠️ Alerta de sequência' : 'Sequência ativa · Foguinho') + '</div>'
+    + '<div class="m27-fnum"><b>' + sk.current + '</b><span>' + (sk.current === 1 ? 'dia seguido' : 'dias na sequência') + '</span></div>'
+    + '<div class="sm" style="margin-top:4px;color:var(--tx)">' + esc(sk.msg) + '</div>'
+    + '</div>'
+    + '<div class="m27-rec"><span>Recorde</span><b>' + sk.best + '</b></div>'
+    + '</div>'
+    + '<div class="m27-frule">Regra do foguinho: quebra apenas com <b>2 dias seguidos sem treinar</b>. Sincronizado com o Treino.</div>'
+    + '</div>';
+
+  // 3. Check-in rápido de hoje ("Cumprir treino")
+  const todayStatus = todayA.active
+    ? '<span class="chip ok">✓ Cumprido hoje</span>'
+    : '<span class="chip red">Pendente hoje</span>';
+  const checkin = '<div class="card m27-checkin">'
+    + '<div class="row" style="margin-bottom:12px">'
+    + '<div class="sp"><div class="kick">Cumprir treino · Hoje (' + esc(dm(now)) + ')</div><div class="xs mu" style="margin-top:3px">Concluir treino na ficha também marca aqui automaticamente.</div></div>'
+    + todayStatus
+    + '</div>'
+    + '<div class="m27-qgrid">'
+    + '<button class="m27-qbtn ' + (todayA.gym ? 'on g' : '') + '" data-a="m27Act" data-v="gym" data-d="' + t0 + '"><em>🏋️</em><b>Musculação</b><span>' + (todayA.hasSess ? 'Ficha ' + esc(todayA.sessNames[0]) + ' ✓' : (todayA.gym ? 'Feito ✓' : 'Marcar')) + '</span></button>'
+    + '<button class="m27-qbtn ' + (todayA.jiu ? 'on j' : '') + '" data-a="m27Act" data-v="jiu" data-d="' + t0 + '"><em>🥋</em><b>Jiu-Jitsu</b><span>' + (todayA.jiu ? 'Feito ✓' : 'Marcar') + '</span></button>'
+    + '<button class="m27-qbtn ' + (todayA.gym && todayA.jiu ? 'on b' : '') + '" data-a="m27Act" data-v="both" data-d="' + t0 + '"><em>⚡</em><b>Musc + Jiu</b><span>' + (todayA.gym && todayA.jiu ? 'Duplo ✓' : 'Os dois') + '</span></button>'
+    + '<button class="m27-qbtn ' + (todayA.livre ? 'on l' : '') + '" data-a="m27Act" data-v="livre" data-d="' + t0 + '" data-lbl="Corrida / Calistenia"><em>🏃</em><b>Treino Livre</b><span>' + (todayA.livre ? esc(todayA.livreLabel) + ' ✓' : 'Corrida · Calistenia') + '</span></button>'
+    + '</div>'
+    + '</div>';
+
+  // 4. Semana Atual + Regra de Compensação 7/7
+  const compBanner = mw.compensation
+    ? '<div class="m27-comp"><b>🔥 MODO COMPENSAÇÃO 7/7</b><span>Semana passada foram ' + mw.prevActive + '/6 dias — esta semana é <b>7 de 7</b> pra compensar!</span></div>'
+    : '';
+  const wkDays = '<div class="m27-wkdays">' + mw.days.map(x => {
+    const isT = x.k === t0;
+    const isFut = x.k > t0;
+    const cls = 'm27-wd ' + (x.a.active ? 'on k-' + x.a.kind : (isFut ? 'fut' : 'off')) + (isT ? ' today' : '');
+    const ic = x.a.kind === 'both' ? '⚡' : x.a.kind === 'gym' ? '🏋️' : x.a.kind === 'jiu' ? '🥋' : x.a.kind === 'livre' ? '🏃' : (isFut ? '·' : '–');
+    return '<button class="' + cls + '" data-a="metaDay" data-v="' + x.k + '" aria-label="' + esc(WDL[x.idx] + ' ' + dm(x.d)) + '">'
+      + '<span class="wd-l">' + WD_MINI[x.idx] + '</span>'
+      + '<b class="wd-n">' + x.d.getDate() + '</b>'
+      + '<em class="wd-i">' + ic + '</em>'
+      + '</button>';
+  }).join('') + '</div>';
+
+  const wkBars = '<div class="m27-wbars">'
+    + '<div class="wb-row ' + (mw.hit ? 'hit' : '') + '"><div class="wb-h"><span>Dias ativos na semana' + (mw.compensation ? ' (Compensação)' : '') + '</span><b>' + mw.active + '/' + mw.target + '</b></div>' + bar(mw.active, mw.target, mw.hit ? 'okb' : '') + '</div>'
+    + '<div class="wb-row ' + (mw.gym >= 3 ? 'hit' : '') + '"><div class="wb-h"><span>Musculação <small>(meta 3–4)</small></span><b>' + mw.gym + '/4</b></div>' + bar(mw.gym, 4) + '</div>'
+    + '<div class="wb-row ' + (mw.jiu >= 2 ? 'hit' : '') + '"><div class="wb-h"><span>Jiu-Jitsu <small>(meta 2–3)</small></span><b>' + mw.jiu + '/3</b></div>' + bar(mw.jiu, 3, 'jiu') + '</div>'
+    + '</div>';
+
+  const weekCard = '<div class="card m27-week">'
+    + '<div class="row" style="margin-bottom:10px">'
+    + '<div class="sp"><div class="kick">Semana atual</div><div class="xs mu" style="margin-top:2px">' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + ' · toque em qualquer dia pra editar</div></div>'
+    + '<span class="chip ' + (mw.compensation ? 'red' : (mw.hit ? 'ok' : '')) + '">' + (mw.compensation ? '7/7 obrigatório' : 'Meta 6/7') + '</span>'
+    + '</div>'
+    + compBanner + wkDays + wkBars
+    + '</div>';
+
+  // 5. Heatmap Anual 2027 (365 dias) + Pré-temporada Dez 2026
+  const showDec2026 = t0 < '2027-01-15' || allActiveDates('2026-12-31').some(d => d >= '2026-12-01');
+  const preBlock = showDec2026
+    ? '<div class="m27-pre"><div class="xs mu" style="margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Pré-temporada · Dezembro 2026 (já conta pro foguinho 🔥)</div><div class="hm-wrap pre">' + renderMonthGrid(2026, 11, t0) + '</div></div>'
+    : '';
+  const months2027 = Array.from({ length: 12 }, (_, m) => renderMonthGrid(META2027_YEAR, m, t0)).join('');
+  const heatmapCard = '<div class="card m27-hm">'
+    + '<div class="row" style="margin-bottom:10px">'
+    + '<div class="sp"><div class="kick">Mapa Anual 2027 · 365 dias</div><div class="xs mu" style="margin-top:2px">Toque em qualquer quadrado para registrar ou editar o dia</div></div>'
+    + '<span class="chip">' + ys.active + '/365</span>'
+    + '</div>'
+    + '<div class="hm-leg"><span><i class="k-gym"></i>Musc</span><span><i class="k-jiu"></i>Jiu</span><span><i class="k-both"></i>Os dois</span><span><i class="k-livre"></i>Livre</span></div>'
+    + preBlock
+    + '<div class="hm-wrap">' + months2027 + '</div>'
+    + '</div>';
+
+  return '<main class="m27-main">' + hero + flameCard + checkin + weekCard + heatmapCard + '</main>';
+}
+
 // ───────── modelos de dia / semana ─────────
 function addGymActs(it, isToday, past, ds) {
   const q = it.w && ds.find(s => s.w === it.w && isQuick(s));
@@ -1479,8 +2148,8 @@ async function copyText(t) {
 }
 
 // ───────── pedaços de UI ─────────
-const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1></div><div class="ctx">' + esc(ctx) + '</div></header>';
-const tabBar = () => '<nav class="tabs"><div>' + [['hoje', 'Hoje', 'home'], ['treino', 'Treino', 'gym'], ['semana', 'Semana', 'cal'], ['dieta', 'Dieta', 'food'], ['evolucao', 'Evolução', 'chart']]
+const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1><span class="ver">v6.0</span></div><div class="top-r">' + headerFlamePill() + '<div class="ctx">' + esc(ctx) + '</div></div></header>';
+const tabBar = () => '<nav class="tabs"><div>' + [['meta', 'Meta 27', 'flame'], ['hoje', 'Hoje', 'home'], ['treino', 'Treino', 'gym'], ['semana', 'Semana', 'cal'], ['dieta', 'Dieta', 'food'], ['evolucao', 'Evol.', 'chart']]
   .map(t => '<button data-a="tab" data-v="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '" aria-label="' + t[1] + '">' + svg(t[2]) + t[1] + '</button>').join('') + '</div></nav>';
 const bar = (n, tot, cls) => '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.min(100, tot ? Math.round(n / tot * 100) : 0) + '%"></i></div>';
 const goalsHtml = ws => {
@@ -1552,8 +2221,9 @@ function viewHoje() {
   const stats = '<div class="stats3"><div class="stat"><b>' + S.length + '</b><span>treinos no total</span></div><div class="stat"><b>' + streakOf(m0) + '</b><span>sem. na meta</span></div><div class="stat"><b>' + (leftV > 0 ? leftV : '—') + '</b><span>dias de férias</span></div></div>';
   const tip = S.length < 4 && !Dd.tipOff ? '<div class="card row"><div class="sp"><div class="kick">Volta aos treinos</div><div class="sm" style="margin-top:6px;color:#d7d3cc">Último registro com mais de 60 dias vira “carga a reavaliar”: o app sugere ~75%. Bateu o topo das reps em todas as séries? Aparece “Subir carga”.</div></div><button class="x-btn" data-a="hideTip" aria-label="Fechar dica">' + svg('x') + '</button></div>' : '';
   const pz = pausedBanner();
-  return '<main>' + pz + hero + vizCard() + '<h2 class="sec">Hoje <small>' + esc(M.items.length ? 'agenda do dia' : '') + '</small></h2>' + ag
-    + buildCard('J') + '<h2 class="sec">Meta da semana <small>' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + '</small></h2>' + goalsHtml(ws) + faseCard(false) + forca + stats + tip + '</main>';
+  return '<main>' + pz + streakStrip('hoje') + hero + '<h2 class="sec">Agenda de hoje <small>' + esc(M.items.length ? WDL[wdi(now)] + ', ' + dm(now) : 'descanso') + '</small></h2>' + ag
+    + '<h2 class="sec">Semana <small>' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + '</small></h2>' + goalsHtml(ws) + stats + forca + tip
+    + '<h2 class="sec">Mentalidade & extras <small>toque para abrir</small></h2>' + buildCard('J') + vizCard() + faseCard(false) + '</main>';
 }
 
 // ───────── SEMANA ─────────
@@ -1751,7 +2421,7 @@ function viewTreino() {
   const head = '<div class="card">' + fillNote + '<div class="kick">Treino ' + esc(WL(W)) + '</div><div class="hd" style="font-size:34px;margin:6px 0 8px">' + esc(P.title) + '</div><div class="sm mu">' + P.ex.length + ' exercícios · ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries · ~' + estMin(W) + ' min</div>' + workoutProgressHtml(W, dr, Dd) + fullBanHtml(W) + '<div class="xs mu" style="margin-top:8px">' + (mins != null ? (mins > 240 ? 'registro aberto desde ' + dm(new Date(dr.start)) : 'começou há ' + mins + ' min') : 'marque cada série feita') + '</div>' + pauseBox(W, dr, elMs, paused) + '</div>';
   const fin = '<div style="display:flex;flex-direction:column;gap:10px"><button class="cta red" data-a="finish" ' + (doneSets === 0 ? 'disabled' : '') + '>Finalizar treino ' + esc(WL(W)) + '</button>' + (dr ? '<button class="cta ghost" data-a="discard" data-w="' + W + '">Descartar registro</button>' : '') + '</div>';
   const quick = '<div class="quick"><button class="btn" data-a="rest" data-v="120">Descanso 2:00</button><button class="btn" data-a="rest" data-v="180">Descanso 3:00</button>' + ilhaLink('btn ilha', ilhaSecs()) + '</div>';
-  return '<main>' + wtabs + head + quoteCard(W, dr) + buildCard(W) + vizCard() + actToggle() + faseCard(false) + quick + items.join('') + fin + '</main>';
+  return '<main>' + wtabs + streakStrip('treino') + head + quoteCard(W, dr) + actToggle() + quick + items.join('') + fin + '<h2 class="sec" style="margin-top:6px">Mentalidade & extras <small>toque para abrir</small></h2>' + buildCard(W) + vizCard() + faseCard(false) + '</main>';
 }
 
 // ── v5.15 · "Antes do treino: visualize" (Referências de shape + Mural de Mentalidade, antes de treinar) ──
@@ -2021,11 +2691,11 @@ function restHtml() {
 // ───────── render ─────────
 function render() {
   const y = window.scrollY; const now = nowD(); const Dd = D();
-  const ctx = ST.tab === 'hoje' ? WDL[wdi(now)] + ', ' + dm(now) : ST.tab === 'treino' ? 'Treino' : ST.tab === 'semana' ? 'Semana' : ST.tab === 'dieta' ? 'Dieta' : Dd.sessions.length + (Dd.sessions.length === 1 ? ' treino' : ' treinos');
-  const body = ST.tab === 'hoje' ? viewHoje() : ST.tab === 'treino' ? viewTreino() : ST.tab === 'semana' ? viewSemana() : ST.tab === 'dieta' ? viewDieta() : viewEvolucao();
+  const ctx = ST.tab === 'meta' ? 'Meta 2027' : ST.tab === 'hoje' ? WDL[wdi(now)] + ', ' + dm(now) : ST.tab === 'treino' ? 'Treino' : ST.tab === 'semana' ? 'Semana' : ST.tab === 'dieta' ? 'Dieta' : Dd.sessions.length + (Dd.sessions.length === 1 ? ' treino' : ' treinos');
+  const body = ST.tab === 'meta' ? viewMeta2027() : ST.tab === 'hoje' ? viewHoje() : ST.tab === 'treino' ? viewTreino() : ST.tab === 'semana' ? viewSemana() : ST.tab === 'dieta' ? viewDieta() : viewEvolucao();
   const A = document.getElementById('app');
-  A.innerHTML = '<div class="app">' + header(ctx) + body + '</div>' + tabBar() + restHtml() + demoSheet() + daySheet() + summaryModal() + viewerHtml() + (ST.toast ? '<div class="toast">' + esc(ST.toast) + '</div>' : '');
-  document.body.classList.toggle('lock', !!(ST.demo || ST.summary || ST.viewer || ST.dayOpen));
+  A.innerHTML = '<div class="app">' + header(ctx) + body + '</div>' + tabBar() + restHtml() + demoSheet() + daySheet() + metaDaySheet() + summaryModal() + viewerHtml() + (ST.toast ? '<div class="toast">' + esc(ST.toast) + '</div>' : '');
+  document.body.classList.toggle('lock', !!(ST.demo || ST.summary || ST.viewer || ST.dayOpen || ST.metaDay));
   if (!ST._noScroll) window.scrollTo(0, y); ST._noScroll = false;
   actBgSync();
 }
@@ -2051,6 +2721,9 @@ const ACT = {
   fillGym(v, el) { fillGym(v, el && el.dataset.w); },
   openDay(v) { ST.dayOpen = v; render(); },
   closeDay() { ST.dayOpen = null; render(); },
+  metaDay(v) { ST.metaDay = v; render(); },
+  metaDayClose() { ST.metaDay = null; render(); },
+  m27Act(v, el) { const d = (el && el.dataset && el.dataset.d) || ymd(nowD()); const lbl = el && el.dataset && el.dataset.lbl; toggleMetaDay(d, v, lbl); },
   async copySum(v) { const t = weekSummaryText(pd(v)); ST.sumText = t; const ok = await copyText(t); render(); toast(ok ? 'Resumo copiado! Cole no chat 💪' : 'Segure o texto abaixo pra copiar'); },
   demo(v) { ST.demo = { keys: v.split(','), i: 0 }; render(); },
   demoI(v) { ST.demo.i = parseInt(v, 10); render(); const s = document.querySelector('.sheet'); if (s) s.scrollTop = 0; },
@@ -2087,7 +2760,7 @@ const ACT = {
   viewClose() { ST.viewer = null; render(); },
   async delPhoto() { const V = ST.viewer; if (!V || !V.id) return; if (!window.confirm('Apagar essa foto?')) return; try { await idb.tx(st => st.delete(V.id)); } catch (e) {} ST.viewer = null; ST.photos = await idb.all(); render(); },
   async export() {
-    const photos = await idb.all(); const payload = { app: 'foco', v: 1, exported: new Date().toISOString(), data: ST.data, photos };
+    const photos = await idb.all(); const payload = { app: 'foco', v: 1, exported: new Date().toISOString(), data: ST.data, meta2027: ST.meta2027, photos };
     const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' }); const name = 'foco-backup-' + ymd(nowD()) + '.json';
     try { const file = new File([blob], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Backup FOCO' }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -2112,7 +2785,7 @@ document.addEventListener('change', async e => {
     try { const src = await compress(f); el.value = ''; const p = { id: 'p' + Date.now(), day: ymd(nowD()), src }; await idb.tx(st => st.put(p)); ST.photos = await idb.all(); render(); } catch (err) { el.value = ''; window.alert('Não deu pra salvar a foto. Tenta de novo.'); }
   } else if (k === 'import') {
     const f = el.files && el.files[0]; if (!f) return; const r = new FileReader();
-    r.onload = async () => { el.value = ''; try { const p = JSON.parse(r.result); if (!p || p.app !== 'foco' || !p.data) throw new Error('bad'); if (!window.confirm('Substituir os dados atuais pelo backup?')) return; const data = normalize(p.data); saveData(data); if (Array.isArray(p.photos)) await idb.tx(st => { st.clear(); p.photos.forEach(ph => st.put(ph)); }); ST.data = data; ST.photos = await idb.all(); render(); window.alert('Backup restaurado.'); } catch (err) { window.alert('Arquivo de backup inválido.'); } };
+    r.onload = async () => { el.value = ''; try { const p = JSON.parse(r.result); if (!p || p.app !== 'foco' || !p.data) throw new Error('bad'); if (!window.confirm('Substituir os dados atuais pelo backup?')) return; const data = normalize(p.data); saveData(data); if (p.meta2027 && typeof p.meta2027 === 'object') { saveJ(KEY_META2027, p.meta2027); ST.meta2027 = p.meta2027; } if (Array.isArray(p.photos)) await idb.tx(st => { st.clear(); p.photos.forEach(ph => st.put(ph)); }); ST.data = data; ST.photos = await idb.all(); render(); window.alert('Backup restaurado.'); } catch (err) { window.alert('Arquivo de backup inválido.'); } };
     r.readAsText(f);
   } else if (k === 'kg' || k === 'reps' || k === 'barra' || k === 'peso' || k === 'cint') { /* já salvo no input */ }
 });
