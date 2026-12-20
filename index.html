@@ -626,6 +626,56 @@ h2.sec{margin-top:4px;font-size:18px;letter-spacing:.08em;color:#e7e4de}
 .hm-c.k-both{background:var(--ok)}
 .hm-c.k-livre{background:var(--amber)}
 .hm-c.today{outline:1.5px solid #fff;outline-offset:1px}
+
+
+/* ───────── v6.1 · Hand Grip diário (Antebraço & Pegada) ───────── */
+.hg-card{display:flex;flex-direction:column;gap:12px;transition:border-color .18s}
+.hg-card.is-done{border-color:rgba(62,207,142,.42);background:linear-gradient(180deg,rgba(62,207,142,.06),rgba(18,18,22,0)),var(--s1)}
+.hg-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hg-krow{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.hg-rx{font-size:15px;color:var(--tx);margin-top:6px;line-height:1.25}
+.hg-info{min-height:36px;padding:0 12px;font-size:12.5px;flex:none}
+.hg-lvwrap{display:flex;align-items:center;gap:10px}
+.hg-lbl{font:700 11px/1 var(--hd);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+.hg-lvs{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.hg-lv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:46px;padding:6px 4px;border-radius:11px;background:var(--s2);border:1.5px solid var(--line);transition:transform .1s,border-color .15s,background .15s}
+.hg-lv:active{transform:scale(.95)}
+.hg-lv b{font:800 15px/1 var(--hd);color:var(--mu)}
+.hg-lv.on{background:rgba(236,48,19,.18);border-color:var(--red2)}
+.hg-lv.on b{color:#fff}
+.hg-bars{display:inline-flex;align-items:flex-end;gap:2px;height:17px}
+.hg-bars i{width:3px;border-radius:2px;background:rgba(255,255,255,.14);display:block}
+.hg-bars i.on{background:var(--mu)}
+.hg-lv.on .hg-bars i.on{background:var(--red2)}
+.hg-ctrl{display:flex;align-items:flex-end;gap:9px}
+.hg-cnt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.hg-clbl{font:700 11px/1 var(--sf);color:var(--mu);letter-spacing:.02em}
+.hg-step{display:grid;grid-template-columns:44px 1fr 44px;gap:5px;align-items:center}
+.hg-sb{height:44px;border-radius:11px;background:var(--s2);border:1.5px solid var(--line);font:800 15px/1 var(--hd);color:var(--tx);display:grid;place-items:center}
+.hg-sb:active{transform:scale(.95);border-color:var(--red2)}
+.hg-inp{width:100%;height:44px;border-radius:11px;background:var(--s2);border:1.5px solid var(--line);text-align:center;font:800 22px/1 var(--hd);color:var(--tx);outline:0;-moz-appearance:textfield}
+.hg-inp::-webkit-outer-spin-button,.hg-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hg-inp:focus{border-color:var(--red2)}
+.hg-done{height:44px;padding:0 15px;border-radius:12px;background:var(--s2);border:1.5px solid var(--line);font:800 15px/1 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:var(--tx);display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;flex:none;transition:background .15s,border-color .15s}
+.hg-done:active{transform:scale(.97)}
+.hg-done.on{background:var(--ok);border-color:var(--ok);color:#091710}
+.hg-up{padding:9px 12px;border-radius:11px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);font-size:12.5px;color:#fde68a;line-height:1.35}
+.hg-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--mu)}
+.hg-ft b{color:var(--tx)}
+
+/* Hand Grip mini-bloco na Evolução + Modal */
+.hge-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.hge-c{background:var(--s2);border:1px solid var(--line);border-radius:11px;padding:8px 4px;text-align:center}
+.hge-c span{display:block;font:700 10.5px/1 var(--sf);color:var(--mu);text-transform:uppercase}
+.hge-c b{display:block;font:800 20px/1.1 var(--hd);color:var(--tx);margin-top:4px}
+.hge-c.cur{background:rgba(236,48,19,.15);border-color:rgba(255,86,56,.5)}
+.hge-c.cur span{color:var(--red2)}
+.hgm-row{display:flex;align-items:flex-start;gap:12px;padding:11px 14px}
+.hgm-row+.hgm-row{border-top:1px solid var(--line)}
+.hgm-row.today{background:rgba(236,48,19,.12)}
+.hgm-wd{width:36px;height:36px;border-radius:10px;background:var(--s3);display:grid;place-items:center;flex:none;font:800 15px/1 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:var(--tx)}
+.hgm-row.today .hgm-wd{background:var(--red);color:#fff}
+.hgm-t{font-size:14px;color:var(--tx);line-height:1.3}
 </style>
 </head><body>
 <div id="app"></div>
@@ -1122,8 +1172,8 @@ const compress = file => new Promise((res, rej) => {
 });
 
 // ── estado ──
-const ST = { tab: 'meta', seg: 'cargas', semSeg: 'agenda', selW: null, evoW: 'A', evoEx: null, photos: [], viewer: null, summary: null, hOpen: {}, dOpen: {}, restEnd: null, restDur: 0, weekOff: 0, demo: null, toast: '', sumText: null, dayOpen: null, metaDay: null, fillDay: null,
-  data: loadData(), dieta: loadJ(KEY_DIETA, { days: {} }), corpo: loadJ(KEY_CORPO, { log: {} }), extra: loadJ(KEY_EXTRA, { pump: [] }), meta2027: loadJ('foco.meta2027.v1', { days: {} }) };
+const ST = { tab: 'meta', seg: 'cargas', semSeg: 'agenda', selW: null, evoW: 'A', evoEx: null, photos: [], viewer: null, summary: null, hOpen: {}, dOpen: {}, restEnd: null, restDur: 0, weekOff: 0, demo: null, toast: '', sumText: null, dayOpen: null, metaDay: null, hgModal: false, fillDay: null,
+  data: loadData(), dieta: loadJ(KEY_DIETA, { days: {} }), corpo: loadJ(KEY_CORPO, { log: {} }), extra: loadJ(KEY_EXTRA, { pump: [] }), meta2027: loadJ('foco.meta2027.v1', { days: {} }), hg: loadJ('foco.handgrip.v1', { level: 1, days: {} }) };
 const D = () => ST.data;
 function mut(fn) { const next = JSON.parse(JSON.stringify(ST.data)); fn(next); saveData(next); ST.data = next; render(); }
 function mutKeep(fn) { const next = JSON.parse(JSON.stringify(ST.data)); fn(next); saveData(next); ST.data = next; } // sem re-render (digitação)
@@ -2026,6 +2076,223 @@ function viewMeta2027() {
   return '<main class="m27-main">' + hero + flameCard + checkin + weekCard + heatmapCard + '</main>';
 }
 
+// ───────── v6.1 · Hand Grip diário (Antebraço & Pegada) — separado da Meta 2027 ─────────
+const KEY_HG = 'foco.handgrip.v1';
+
+const HG_PLAN = [
+  { wd: 'Seg', mode: 'hipertrofia', tag: 'Hipertrofia', rx: '3×12–20 reps/mão', desc: 'Aquecimento 1×15 no Nível 1 + 3 séries no nível atual, abrindo devagar.' },
+  { wd: 'Ter', mode: 'soltura',     tag: 'Soltura leve', rx: '2×15 reps · Nível 1–2', desc: 'Só bombear sangue — faça longe ou depois do Jiu das 21h.' },
+  { wd: 'Qua', mode: 'isometria',   tag: 'Pegada Jiu (Isometria)', rx: '3×15–25s fechado/mão', desc: 'Segure fechado firme por mão — faça depois do No-Gi.' },
+  { wd: 'Qui', mode: 'opcional',    tag: 'Soltura / Opcional', rx: '1–2×15 leve · Nível 1', desc: 'Dia de Costas + Jiu: bem leve no Nível 1 ou descanso pro tendão.' },
+  { wd: 'Sex', mode: 'hipertrofia', tag: 'Hipertrofia', rx: '3×12–20 reps/mão', desc: 'Depois do Jiu ou bem antes com intervalo longo.' },
+  { wd: 'Sáb', mode: 'isometria',   tag: 'Pegada Jiu (Isometria)', rx: '3×15–25s fechado/mão', desc: 'Segure fechado firme por mão — depois do Jiu das 7h.' },
+  { wd: 'Dom', mode: 'hipertrofia', tag: 'Hipertrofia', rx: '3×12–20 reps/mão', desc: 'Dia livre de academia e jiu — perfeito pra caprichar.' },
+];
+
+function loadHg() {
+  const raw = loadJ(KEY_HG, { level: 1, days: {} });
+  if (!raw || typeof raw !== 'object') return { level: 1, days: {} };
+  const lv = parseInt(raw.level, 10);
+  const level = lv >= 1 && lv <= 5 ? lv : 1;
+  const days = raw.days && typeof raw.days === 'object' ? raw.days : {};
+  return { level, days };
+}
+
+function mutHg(fn, silent) {
+  const next = JSON.parse(JSON.stringify(ST.hg || { level: 1, days: {} }));
+  if (!next.days) next.days = {};
+  fn(next);
+  saveJ(KEY_HG, next);
+  ST.hg = next;
+  if (!silent) render();
+}
+
+function hgStats() {
+  const hg = ST.hg || { level: 1, days: {} };
+  const days = hg.days || {};
+  const now = nowD();
+  const t0 = ymd(now);
+  const m0 = mon(now);
+  const a = ymd(m0), b = ymd(addD(m0, 6));
+
+  let weekDone = 0, weekReps = 0, totalDone = 0;
+  const bestByLevel = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  let highHypAtCur = 0;
+
+  Object.keys(days).forEach(k => {
+    const x = days[k];
+    if (!x) return;
+    const lv = x.level >= 1 && x.level <= 5 ? x.level : hg.level;
+    const reps = Math.max(0, parseInt(x.reps, 10) || 0);
+    if (x.done) {
+      totalDone++;
+      if (k >= a && k <= b) {
+        weekDone++;
+        weekReps += reps;
+      }
+      if (reps > (bestByLevel[lv] || 0)) bestByLevel[lv] = reps;
+      if (lv === hg.level && x.mode === 'hipertrofia' && reps >= 60) highHypAtCur++;
+    } else if (reps > 0) {
+      if (reps > (bestByLevel[lv] || 0)) bestByLevel[lv] = reps;
+    }
+  });
+
+  const todayEntry = days[t0] || null;
+  const todayPlan = HG_PLAN[wdi(now)] || HG_PLAN[0];
+  const readyUp = hg.level < 5 && highHypAtCur >= 2;
+
+  return {
+    level: hg.level,
+    t0, todayEntry, todayPlan,
+    weekDone, weekReps, totalDone,
+    bestByLevel, readyUp,
+  };
+}
+
+function hgLevelBars(n) {
+  let b = '';
+  for (let i = 1; i <= 5; i++) {
+    const h = 4 + i * 2.5;
+    b += '<i class="' + (i <= n ? 'on' : '') + '" style="height:' + h + 'px"></i>';
+  }
+  return '<span class="hg-bars" aria-hidden="true">' + b + '</span>';
+}
+
+function hgSetLevel(lv) {
+  const n = Math.max(1, Math.min(5, parseInt(lv, 10) || 1));
+  const t0 = ymd(nowD());
+  mutHg(h => {
+    h.level = n;
+    if (h.days[t0]) h.days[t0].level = n;
+  });
+}
+
+function hgBumpReps(delta) {
+  const now = nowD(), t0 = ymd(now);
+  const plan = HG_PLAN[wdi(now)] || HG_PLAN[0];
+  mutHg(h => {
+    const cur = h.days[t0] || { done: false, level: h.level, reps: 0, mode: plan.mode };
+    const next = Math.max(0, (parseInt(cur.reps, 10) || 0) + delta);
+    cur.reps = next;
+    cur.level = h.level;
+    cur.mode = plan.mode;
+    cur.ts = now.toISOString();
+    h.days[t0] = cur;
+  });
+}
+
+function hgSetReps(val) {
+  const now = nowD(), t0 = ymd(now);
+  const plan = HG_PLAN[wdi(now)] || HG_PLAN[0];
+  const n = Math.max(0, parseInt(val, 10) || 0);
+  mutHg(h => {
+    const cur = h.days[t0] || { done: false, level: h.level, reps: 0, mode: plan.mode };
+    cur.reps = n;
+    cur.level = h.level;
+    cur.mode = plan.mode;
+    cur.ts = now.toISOString();
+    h.days[t0] = cur;
+  }, true);
+}
+
+function hgToggleDone() {
+  const now = nowD(), t0 = ymd(now);
+  const plan = HG_PLAN[wdi(now)] || HG_PLAN[0];
+  mutHg(h => {
+    const cur = h.days[t0] || { done: false, level: h.level, reps: 0, mode: plan.mode };
+    cur.done = !cur.done;
+    cur.level = h.level;
+    cur.mode = plan.mode;
+    cur.ts = now.toISOString();
+    h.days[t0] = cur;
+  });
+}
+
+// ── Card compacto na aba Hoje (abaixo da Agenda de Hoje) ──
+function handgripCard() {
+  const s = hgStats();
+  const done = !!(s.todayEntry && s.todayEntry.done);
+  const reps = s.todayEntry && s.todayEntry.reps ? s.todayEntry.reps : '';
+  const curRec = s.bestByLevel[s.level] || 0;
+
+  const levels = [1, 2, 3, 4, 5].map(n =>
+    '<button class="hg-lv ' + (s.level === n ? 'on' : '') + '" data-a="hgLevel" data-v="' + n + '" aria-label="Nível ' + n + '">'
+    + hgLevelBars(n) + '<b>' + n + '</b></button>'
+  ).join('');
+
+  const upHint = s.readyUp
+    ? '<div class="hg-up">🔥 Bateu a meta no Nível ' + s.level + '! Já pode girar a rosca pro <b>Nível ' + (s.level + 1) + '</b>.</div>'
+    : '';
+
+  return '<div class="card hg-card' + (done ? ' is-done' : '') + '">'
+    + '<div class="hg-hd">'
+    + '<div class="sp">'
+    + '<div class="hg-krow"><span class="kick">Hand Grip · Antebraço</span><span class="chip ' + (done ? 'ok' : (s.todayPlan.mode === 'hipertrofia' ? 'red' : '')) + '">' + esc(s.todayPlan.tag) + '</span></div>'
+    + '<div class="hg-rx"><b>' + esc(s.todayPlan.rx) + '</b></div>'
+    + '<div class="xs mu" style="margin-top:2px">' + esc(s.todayPlan.desc) + '</div>'
+    + '</div>'
+    + '<button class="btn hg-info" data-a="hgModal" aria-label="Ver protocolo semanal">Semana</button>'
+    + '</div>'
+    + '<div class="hg-lvwrap"><span class="hg-lbl">Nível</span><div class="hg-lvs">' + levels + '</div></div>'
+    + '<div class="hg-ctrl">'
+    + '<div class="hg-cnt">'
+    + '<span class="hg-clbl">Reps no contador</span>'
+    + '<div class="hg-step">'
+    + '<button class="hg-sb" data-a="hgStep" data-v="-5" aria-label="Diminuir 5 reps">−5</button>'
+    + '<input class="hg-inp" type="number" inputmode="numeric" min="0" max="9999" placeholder="0" value="' + esc(reps) + '" data-in="hgReps" aria-label="Repetições no contador">'
+    + '<button class="hg-sb" data-a="hgStep" data-v="5" aria-label="Somar 5 reps">+5</button>'
+    + '</div></div>'
+    + '<button class="hg-done' + (done ? ' on' : '') + '" data-a="hgDone">' + (done ? svg('check', 18) + ' Feito ✓' : 'Feito hoje') + '</button>'
+    + '</div>'
+    + upHint
+    + '<div class="hg-ft">'
+    + '<span>Semana: <b>' + s.weekDone + '/7</b>' + (s.weekReps ? ' · <b>' + s.weekReps + '</b> reps' : '') + '</span>'
+    + '<span>Recorde Nv ' + s.level + ': <b>' + (curRec ? curRec + ' reps' : '—') + '</b></span>'
+    + '</div>'
+    + '</div>';
+}
+
+// ── Mini-bloco discreto na aba Evolução ──
+function handgripEvoCard() {
+  const s = hgStats();
+  const cols = [1, 2, 3, 4, 5].map(n =>
+    '<div class="hge-c' + (s.level === n ? ' cur' : '') + '"><span>Nv ' + n + '</span><b>' + (s.bestByLevel[n] || '—') + '</b></div>'
+  ).join('');
+  return '<div class="card hg-evo">'
+    + '<div class="row" style="margin-bottom:10px">'
+    + '<div class="sp"><div class="kick">Hand Grip · Pegada</div><div class="xs mu" style="margin-top:2px">Nível atual: <b>' + s.level + '/5</b> · recorde de reps por nível</div></div>'
+    + '<button class="btn sm" data-a="hgModal">Protocolo</button>'
+    + '</div>'
+    + '<div class="hge-grid">' + cols + '</div>'
+    + '</div>';
+}
+
+// ── Modal rápido com protocolo da semana, regras de tendão e recordes ──
+function handgripSheet() {
+  if (!ST.hgModal) return '';
+  const s = hgStats();
+  const todayIdx = wdi(nowD());
+  const rows = HG_PLAN.map((p, i) =>
+    '<div class="hgm-row' + (i === todayIdx ? ' today' : '') + '">'
+    + '<div class="hgm-wd">' + esc(p.wd) + '</div>'
+    + '<div class="sp"><div class="hgm-t"><b>' + esc(p.tag) + '</b> · ' + esc(p.rx) + '</div><div class="xs mu" style="margin-top:2px">' + esc(p.desc) + '</div></div>'
+    + '</div>'
+  ).join('');
+  const recs = [1, 2, 3, 4, 5].map(n =>
+    '<div class="hge-c' + (s.level === n ? ' cur' : '') + '"><span>Nível ' + n + '</span><b>' + (s.bestByLevel[n] ? s.bestByLevel[n] : '—') + '</b></div>'
+  ).join('');
+  return '<div class="ov" data-a="hgModalClose"><div class="sheet" role="dialog" aria-label="Protocolo Hand Grip">'
+    + '<div class="sh"><div><div class="kick">Hand Grip · 5 níveis</div><div class="hd">Treino da semana</div></div>'
+    + '<button class="x-btn" data-a="hgModalClose" aria-label="Fechar">' + svg('x') + '</button></div>'
+    + '<div class="bd">'
+    + '<div class="dica">🥋 <b>Regra de ouro:</b> nunca faça série pesada de hand grip <b>antes do Jiu-Jitsu</b> ou do treino de <b>Costas (quinta)</b>. Protege o tendão e preserva a pegada pro tatame.</div>'
+    + '<div class="card flat">' + rows + '</div>'
+    + '<div><div class="kick" style="margin-bottom:8px">Recordes no contador (reps)</div><div class="hge-grid">' + recs + '</div></div>'
+    + '<div class="dica">📈 <b>Progressão:</b> quando bater <b>60+ reps</b> no contador em 2 dias de Hipertrofia no mesmo nível (ex: 3×20 limpas por mão), gire a rosca pro próximo nível.</div>'
+    + '<button class="cta red" data-a="hgModalClose">Fechar</button>'
+    + '</div></div></div>';
+}
+
 // ───────── modelos de dia / semana ─────────
 function addGymActs(it, isToday, past, ds) {
   const q = it.w && ds.find(s => s.w === it.w && isQuick(s));
@@ -2148,7 +2415,7 @@ async function copyText(t) {
 }
 
 // ───────── pedaços de UI ─────────
-const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1><span class="ver">v6.0</span></div><div class="top-r">' + headerFlamePill() + '<div class="ctx">' + esc(ctx) + '</div></div></header>';
+const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1><span class="ver">v6.1</span></div><div class="top-r">' + headerFlamePill() + '<div class="ctx">' + esc(ctx) + '</div></div></header>';
 const tabBar = () => '<nav class="tabs"><div>' + [['meta', 'Meta 27', 'flame'], ['hoje', 'Hoje', 'home'], ['treino', 'Treino', 'gym'], ['semana', 'Semana', 'cal'], ['dieta', 'Dieta', 'food'], ['evolucao', 'Evol.', 'chart']]
   .map(t => '<button data-a="tab" data-v="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '" aria-label="' + t[1] + '">' + svg(t[2]) + t[1] + '</button>').join('') + '</div></nav>';
 const bar = (n, tot, cls) => '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.min(100, tot ? Math.round(n / tot * 100) : 0) + '%"></i></div>';
@@ -2221,7 +2488,7 @@ function viewHoje() {
   const stats = '<div class="stats3"><div class="stat"><b>' + S.length + '</b><span>treinos no total</span></div><div class="stat"><b>' + streakOf(m0) + '</b><span>sem. na meta</span></div><div class="stat"><b>' + (leftV > 0 ? leftV : '—') + '</b><span>dias de férias</span></div></div>';
   const tip = S.length < 4 && !Dd.tipOff ? '<div class="card row"><div class="sp"><div class="kick">Volta aos treinos</div><div class="sm" style="margin-top:6px;color:#d7d3cc">Último registro com mais de 60 dias vira “carga a reavaliar”: o app sugere ~75%. Bateu o topo das reps em todas as séries? Aparece “Subir carga”.</div></div><button class="x-btn" data-a="hideTip" aria-label="Fechar dica">' + svg('x') + '</button></div>' : '';
   const pz = pausedBanner();
-  return '<main>' + pz + streakStrip('hoje') + hero + '<h2 class="sec">Agenda de hoje <small>' + esc(M.items.length ? WDL[wdi(now)] + ', ' + dm(now) : 'descanso') + '</small></h2>' + ag
+  return '<main>' + pz + streakStrip('hoje') + hero + '<h2 class="sec">Agenda de hoje <small>' + esc(M.items.length ? WDL[wdi(now)] + ', ' + dm(now) : 'descanso') + '</small></h2>' + ag + handgripCard()
     + '<h2 class="sec">Semana <small>' + esc(dm(m0) + ' – ' + dm(addD(m0, 6))) + '</small></h2>' + goalsHtml(ws) + stats + forca + tip
     + '<h2 class="sec">Mentalidade & extras <small>toque para abrir</small></h2>' + buildCard('J') + vizCard() + faseCard(false) + '</main>';
 }
@@ -2622,7 +2889,7 @@ function segCargas() {
   const heat = '<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 class="sec">Constância <small>12 semanas · ' + hg + ' treinos · ' + hj + ' jiu</small></h2><div class="heat">' + cells + '</div><div class="leg"><span><i style="background:var(--red)"></i>treino</span><span><i style="background:#e8e2d8"></i>jiu</span><span><i style="background:linear-gradient(135deg,var(--red) 50%,#e8e2d8 50%)"></i>os dois</span></div></div>';
   const hist = '<div class="card flat"><div style="padding:14px 14px 4px"><h2 class="sec">Histórico <small>' + (S.length ? S.length + (S.length === 1 ? ' treino' : ' treinos') : '') + '</small></h2></div>' + (S.length ? S.slice().reverse().slice(0, 20).map(s => { const d = pd(s.day); return '<div class="ag"><div class="ic g">' + esc(s.w) + '</div><div class="sp"><div class="t">' + WDL[wdi(d)] + ', ' + dm(d) + '</div><div class="s">' + (s.dur ? s.dur + ' min · ' : '') + setsOf(s) + ' séries · ' + fint(volOf(s)) + ' kg</div></div><button class="btn" data-a="delS" data-v="' + esc(s.id) + '" aria-label="Apagar treino">Apagar</button></div>'; }).join('') : '<div class="ag"><div class="s">Nenhum treino registrado ainda.</div></div>') + '</div>';
   const extra = '<div class="card flat"><div style="padding:14px 14px 4px"><h2 class="sec">Outros registros <small>fora da ficha</small></h2></div>' + EXTRA.slice().sort((a, b) => a.d < b.d ? 1 : -1).map(x => '<div class="ag"><div class="sp"><div class="t">' + esc(x.n) + '</div><div class="s">' + dmY(pd(x.d)) + ' · ' + esc(x.txt) + '</div></div><b>' + fk(x.kg) + ' kg</b></div>').join('') + '</div>';
-  return tabs + table + detail + heat + hist + extra;
+  return tabs + table + detail + handgripEvoCard() + heat + hist + extra;
 }
 function segCorpo() {
   const now = nowD(), m0 = mon(now), wk = ymd(m0), CL = ST.corpo.log || {}, cw = CL[wk] || {};
@@ -2694,8 +2961,8 @@ function render() {
   const ctx = ST.tab === 'meta' ? 'Meta 2027' : ST.tab === 'hoje' ? WDL[wdi(now)] + ', ' + dm(now) : ST.tab === 'treino' ? 'Treino' : ST.tab === 'semana' ? 'Semana' : ST.tab === 'dieta' ? 'Dieta' : Dd.sessions.length + (Dd.sessions.length === 1 ? ' treino' : ' treinos');
   const body = ST.tab === 'meta' ? viewMeta2027() : ST.tab === 'hoje' ? viewHoje() : ST.tab === 'treino' ? viewTreino() : ST.tab === 'semana' ? viewSemana() : ST.tab === 'dieta' ? viewDieta() : viewEvolucao();
   const A = document.getElementById('app');
-  A.innerHTML = '<div class="app">' + header(ctx) + body + '</div>' + tabBar() + restHtml() + demoSheet() + daySheet() + metaDaySheet() + summaryModal() + viewerHtml() + (ST.toast ? '<div class="toast">' + esc(ST.toast) + '</div>' : '');
-  document.body.classList.toggle('lock', !!(ST.demo || ST.summary || ST.viewer || ST.dayOpen || ST.metaDay));
+  A.innerHTML = '<div class="app">' + header(ctx) + body + '</div>' + tabBar() + restHtml() + demoSheet() + daySheet() + metaDaySheet() + handgripSheet() + summaryModal() + viewerHtml() + (ST.toast ? '<div class="toast">' + esc(ST.toast) + '</div>' : '');
+  document.body.classList.toggle('lock', !!(ST.demo || ST.summary || ST.viewer || ST.dayOpen || ST.metaDay || ST.hgModal));
   if (!ST._noScroll) window.scrollTo(0, y); ST._noScroll = false;
   actBgSync();
 }
@@ -2724,6 +2991,11 @@ const ACT = {
   metaDay(v) { ST.metaDay = v; render(); },
   metaDayClose() { ST.metaDay = null; render(); },
   m27Act(v, el) { const d = (el && el.dataset && el.dataset.d) || ymd(nowD()); const lbl = el && el.dataset && el.dataset.lbl; toggleMetaDay(d, v, lbl); },
+  hgLevel(v) { hgSetLevel(v); },
+  hgStep(v) { hgBumpReps(parseInt(v, 10)); },
+  hgDone() { hgToggleDone(); },
+  hgModal() { ST.hgModal = true; render(); },
+  hgModalClose() { ST.hgModal = false; render(); },
   async copySum(v) { const t = weekSummaryText(pd(v)); ST.sumText = t; const ok = await copyText(t); render(); toast(ok ? 'Resumo copiado! Cole no chat 💪' : 'Segure o texto abaixo pra copiar'); },
   demo(v) { ST.demo = { keys: v.split(','), i: 0 }; render(); },
   demoI(v) { ST.demo.i = parseInt(v, 10); render(); const s = document.querySelector('.sheet'); if (s) s.scrollTop = 0; },
@@ -2760,7 +3032,7 @@ const ACT = {
   viewClose() { ST.viewer = null; render(); },
   async delPhoto() { const V = ST.viewer; if (!V || !V.id) return; if (!window.confirm('Apagar essa foto?')) return; try { await idb.tx(st => st.delete(V.id)); } catch (e) {} ST.viewer = null; ST.photos = await idb.all(); render(); },
   async export() {
-    const photos = await idb.all(); const payload = { app: 'foco', v: 1, exported: new Date().toISOString(), data: ST.data, meta2027: ST.meta2027, photos };
+    const photos = await idb.all(); const payload = { app: 'foco', v: 1, exported: new Date().toISOString(), data: ST.data, meta2027: ST.meta2027, handgrip: ST.hg, photos };
     const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' }); const name = 'foco-backup-' + ymd(nowD()) + '.json';
     try { const file = new File([blob], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Backup FOCO' }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -2776,6 +3048,7 @@ document.addEventListener('input', e => {
   const el = e.target; const k = el.dataset && el.dataset.in; if (!k) return;
   if (k === 'kg' || k === 'reps') { const f = k; editDraft(el.dataset.w, dr => { rowOf(dr, el.dataset.id, parseInt(el.dataset.i, 10))[f] = el.value; }, true); }
   else if (k === 'barra') editDraft(el.dataset.w, dr => { browOf(dr, parseInt(el.dataset.i, 10)).v = el.value; }, true);
+  else if (k === 'hgReps') hgSetReps(el.value);
   else if (k === 'peso' || k === 'cint') { const wk = ymd(mon(nowD())); const c = JSON.parse(JSON.stringify(ST.corpo)); if (!c.log) c.log = {}; const x = c.log[wk] = c.log[wk] || {}; const n = num(el.value); if (n == null) delete x[k]; else x[k] = n; if (!Object.keys(x).length) delete c.log[wk]; saveJ(KEY_CORPO, c); ST.corpo = c; }
 });
 document.addEventListener('change', async e => {
@@ -2785,7 +3058,7 @@ document.addEventListener('change', async e => {
     try { const src = await compress(f); el.value = ''; const p = { id: 'p' + Date.now(), day: ymd(nowD()), src }; await idb.tx(st => st.put(p)); ST.photos = await idb.all(); render(); } catch (err) { el.value = ''; window.alert('Não deu pra salvar a foto. Tenta de novo.'); }
   } else if (k === 'import') {
     const f = el.files && el.files[0]; if (!f) return; const r = new FileReader();
-    r.onload = async () => { el.value = ''; try { const p = JSON.parse(r.result); if (!p || p.app !== 'foco' || !p.data) throw new Error('bad'); if (!window.confirm('Substituir os dados atuais pelo backup?')) return; const data = normalize(p.data); saveData(data); if (p.meta2027 && typeof p.meta2027 === 'object') { saveJ(KEY_META2027, p.meta2027); ST.meta2027 = p.meta2027; } if (Array.isArray(p.photos)) await idb.tx(st => { st.clear(); p.photos.forEach(ph => st.put(ph)); }); ST.data = data; ST.photos = await idb.all(); render(); window.alert('Backup restaurado.'); } catch (err) { window.alert('Arquivo de backup inválido.'); } };
+    r.onload = async () => { el.value = ''; try { const p = JSON.parse(r.result); if (!p || p.app !== 'foco' || !p.data) throw new Error('bad'); if (!window.confirm('Substituir os dados atuais pelo backup?')) return; const data = normalize(p.data); saveData(data); if (p.meta2027 && typeof p.meta2027 === 'object') { saveJ(KEY_META2027, p.meta2027); ST.meta2027 = p.meta2027; } if (p.handgrip && typeof p.handgrip === 'object') { saveJ(KEY_HG, p.handgrip); ST.hg = p.handgrip; } if (Array.isArray(p.photos)) await idb.tx(st => { st.clear(); p.photos.forEach(ph => st.put(ph)); }); ST.data = data; ST.photos = await idb.all(); render(); window.alert('Backup restaurado.'); } catch (err) { window.alert('Arquivo de backup inválido.'); } };
     r.readAsText(f);
   } else if (k === 'kg' || k === 'reps' || k === 'barra' || k === 'peso' || k === 'cint') { /* já salvo no input */ }
 });
