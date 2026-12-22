@@ -676,6 +676,17 @@ h2.sec{margin-top:4px;font-size:18px;letter-spacing:.08em;color:#e7e4de}
 .hgm-wd{width:36px;height:36px;border-radius:10px;background:var(--s3);display:grid;place-items:center;flex:none;font:800 15px/1 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:var(--tx)}
 .hgm-row.today .hgm-wd{background:var(--red);color:#fff}
 .hgm-t{font-size:14px;color:var(--tx);line-height:1.3}
+
+
+/* ───────── v6.2 · Vídeos de execução (Treino A · Ombro) ───────── */
+.vid-pill{min-height:40px;padding:0 12px;border-radius:12px;background:rgba(236,48,19,.18);border:1.5px solid rgba(255,86,56,.6);color:#fff;font:800 13px/1 var(--hd);letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;flex:none;box-shadow:0 4px 14px rgba(236,48,19,.22);transition:transform .1s,background .15s}
+.vid-pill:active{transform:scale(.95);background:var(--red)}
+.vwrap{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:3/2}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vtag{position:absolute;left:10px;top:10px;font:700 11px/1 var(--sf);background:rgba(0,0,0,.72);backdrop-filter:blur(6px);padding:5px 9px;border-radius:99px;color:#fff;pointer-events:none;border:1px solid rgba(255,255,255,.15)}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px}
+.vtab{flex:1;min-width:96px;min-height:38px;padding:6px 10px;border-radius:10px;background:var(--s2);border:1.5px solid var(--line);font:700 12.5px/1.1 var(--sf);color:var(--mu);text-align:center;transition:border-color .15s,background .15s,color .15s}
+.vtab.on{background:rgba(236,48,19,.2);border-color:var(--red2);color:#fff}
 </style>
 </head><body>
 <div id="app"></div>
@@ -687,15 +698,16 @@ h2.sec{margin-top:4px;font-size:18px;letter-spacing:.08em;color:#e7e4de}
 const PLAN = {
   A: { title: 'Peito, ombro e tríceps', short: 'Peito · ombro · tríceps', barra: null, warm: 'push', finisher: false, ex: [
     {"id": "supino", "n": "Supino reto", "g": "Peito", "s": 4, "r": "8–12", "lo": 8, "hi": 12, "kg": 15, "rest": 120, "eq": "barra", "ref": [[null, 15]]},
-    {"id": "desenv", "n": "Desenvolvimento na máquina", "g": "Ombro", "s": 4, "r": "8–12", "lo": 8, "hi": 12, "kg": 17.5, "rest": 60, "eq": "maq", "ref": [[null, 17.5]], "cue": "Mantenha o ombro fechado: escápulas encaixadas, cotovelos levemente à frente — não abra os cotovelos 100% para o lado."},
+    {"id": "desenv_inc_barra", "n": "Desenvolvimento inclinado com barra", "g": "Ombro", "s": 3, "r": "10", "lo": 10, "hi": 10, "kg": null, "rest": 90, "eq": "barra", "ref": [], "note": "carga leve/moderada — definir no 1º treino", "cue": "Banco bem inclinado (75–85°), desça a barra controlada até o alto do peito e empurre firme."},
     {"id": "frances", "n": "Francês", "g": "Tríceps", "s": 3, "r": "10–12", "lo": 10, "hi": 12, "kg": 16, "rest": 90, "eq": "db", "ref": [[null, 16]]},
-    {"id": "polia", "n": "Tríceps polia", "g": "Tríceps", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 21.5, "rest": 60, "eq": "polia", "ref": [[null, 21.5]]},
-    {"id": "paralela", "n": "Mergulho assistido", "g": "Tríceps", "s": 3, "r": "falha", "lo": null, "hi": null, "kg": 40, "rest": 90, "eq": "maq", "ph": 10, "tot": 36, "ref": [[null, 40]], "note": "o kg é o peso de ajuda"},
-    {"id": "elevlat", "n": "Elevação lateral sentado", "g": "Ombro", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 10, "rest": 30, "eq": "db", "ref": [[null, 10]]},
-    {"id": "elevlatpolia", "n": "Elevação lateral na polia (unilateral)", "g": "Ombro", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": null, "rest": 45, "eq": "polia", "ref": [], "note": "definir no 1º treino"},
-    {"id": "crucinv", "n": "Crucifixo inverso máquina", "g": "Ombro", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 9, "rest": 60, "eq": "maq", "ref": [[null, 9]]},
     {"id": "inclinado", "n": "Incline dumbbell press", "g": "Peito", "s": 3, "r": "8–12", "lo": 8, "hi": 12, "kg": 22, "rest": 90, "eq": "db", "ref": [[null, 22]]},
-    {"id": "voador", "n": "Voador sentado", "g": "Peito", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 80, "rest": 60, "eq": "maq", "ref": [[null, 80]]}
+    {"id": "elevlat_flex", "n": "Elevação lateral (cotovelos flexionados)", "g": "Ombro", "s": 3, "r": "20 ou falha", "lo": 20, "hi": null, "kg": null, "rest": 0, "eq": "db", "ph": 20, "ref": [], "note": "Tri-set 1/3 · carga leve, sem roubar com trapézio", "cue": "Carga leve, cotovelos dobrados, controle a descida e vá direto pro próximo exercício."},
+    {"id": "elevlat_neutra", "n": "Elevação lateral (pegada neutra)", "g": "Ombro", "s": 3, "r": "10 ou falha", "lo": 10, "hi": null, "kg": null, "rest": 0, "eq": "db", "ph": 10, "ref": [], "note": "Tri-set 2/3 · bi-set direto após cotovelos flexionados", "cue": "Palmas voltadas pra dentro (neutra), movimento limpo sem balançar o tronco."},
+    {"id": "elevlat", "n": "Elevação lateral sentada estrita (pronada)", "g": "Ombro", "s": 3, "r": "10 ou falha", "lo": 10, "hi": null, "kg": 10, "rest": 60, "eq": "db", "ph": 10, "ref": [[null, 10]], "note": "Tri-set 3/3 · carga mantida (use mais leve se precisar após o bi-set)", "cue": "Sentado firme na ponta do banco, pegada pronada, controle total na descida até a falha técnica."},
+    {"id": "polia", "n": "Tríceps polia", "g": "Tríceps", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 21.5, "rest": 60, "eq": "polia", "ref": [[null, 21.5]]},
+    {"id": "voador", "n": "Voador sentado", "g": "Peito", "s": 3, "r": "12–15", "lo": 12, "hi": 15, "kg": 80, "rest": 60, "eq": "maq", "ref": [[null, 80]]},
+    {"id": "desenv_nuca_barra", "n": "Desenvolvimento por trás da nuca (barra)", "g": "Ombro", "s": 3, "r": "falha", "lo": null, "hi": null, "kg": null, "rest": 90, "eq": "barra", "ph": 12, "ref": [], "note": "Carga leve · se incomodar o ombro, faça pela frente (militar)", "cue": "Carga leve, controle a descida até a falha técnica. Se sentir desconforto atrás da nuca, faça pela frente como no vídeo."},
+    {"id": "paralela", "n": "Mergulho assistido", "g": "Tríceps", "s": 3, "r": "falha", "lo": null, "hi": null, "kg": 40, "rest": 90, "eq": "maq", "ph": 10, "tot": 36, "ref": [[null, 40]], "note": "o kg é o peso de ajuda"}
   ] },
   B: { title: 'Pernas e abdômen', short: 'Pernas · abdômen', barra: null, warm: 'legs', finisher: false, ex: [
     {"id": "agach", "n": "Agachamento livre", "g": "Pernas", "s": 4, "r": "6–8", "lo": 6, "hi": 8, "kg": 50, "rest": 90, "eq": "barra", "ref": [["2025-12-30", 50]]},
@@ -982,9 +994,35 @@ const EXI = {
   pushpress: { n: 'Push press (com halteres)', g: 'Ombro · pernas · corpo todo', eq: 'Halteres (a foto mostra a versão com barra)',
     steps: ['Em pé, halteres nos ombros, pés na largura do quadril, abdômen firme.', 'Dobre os joelhos de leve (um quarto de agachamento), mantendo o tronco reto.', 'Estenda as pernas com força e use esse impulso para empurrar os halteres para cima.', 'Termine com os braços esticados ao lado das orelhas e desça os halteres de volta aos ombros.'],
     erros: ['Empurrar só com os braços, sem usar as pernas: o impulso vem do joelho e do quadril.', 'Jogar a costela para a frente: mantenha o abdômen travado.'], dica: 'A foto é com barra; com halteres o movimento é o mesmo.' },
-  elevlat: { n: 'Elevação lateral sentado', g: 'Ombro (lateral)', eq: 'Halteres',
-    steps: ['Sentado, com um halter em cada mão ao lado do corpo e cotovelos levemente dobrados.', 'Suba os braços para os lados até a altura dos ombros, como se despejasse uma jarra.', 'Segure 1 segundo em cima e desça devagar (2–3 s).'],
-    erros: ['Usar peso demais e balançar o tronco: baixe a carga.', 'Subir os ombros junto: mantenha-os longe das orelhas.'] },
+  elevlat: { n: 'Elevação lateral sentada estrita (pronada)', g: 'Ombro (lateral) · Tri-set 3/3', eq: 'Halteres e banco',
+    videos: [{ label: 'Execução', src: 'vid/ombro-elevlat-sentada.mp4' }],
+    steps: ['Sente firme na ponta do banco, tronco reto e halteres ao lado do corpo com pegada pronada (palmas para baixo).', 'Suba os braços para os lados até a linha dos ombros sem impulso e sem encolher o trapézio.', 'Controle totalmente a fase excêntrica (descida) e vá até a falha técnica limpa (10 reps ou falha).'],
+    erros: ['Balançar o tronco ou usar impulso: o trapézio rouba o trabalho do ombro.', 'Descer rápido soltando o peso: controle cada descida.', 'Usar carga pesada demais depois do bi-set: reduza se perder a técnica.'],
+    dica: 'Dicas do treino: use carga leve, controle a descida sem roubar e chegue até a falha técnica limpa (sem estragar o movimento).' },
+  desenv_inc_barra: { n: 'Desenvolvimento inclinado com barra', g: 'Ombro (anterior e lateral) · tríceps', eq: 'Barra e banco inclinado (75–85°)',
+    videos: [
+      { label: 'Banco inclinado', src: 'vid/ombro-desenv-inc-banco.mp4' },
+      { label: 'Ângulo frontal', src: 'vid/ombro-desenv-inc-frente.mp4' },
+      { label: 'Ângulo lateral', src: 'vid/ombro-desenv-inc-lado.mp4' }
+    ],
+    steps: ['Ajuste o banco bem inclinado (75–85°), pés firmes no chão e costas bem apoiadas.', 'Segure a barra um pouco além da largura dos ombros e desça controlada até o alto do peito/clavícula.', 'Empurre firme para cima sem arquear a lombar e controle a descida nas 10 repetições.'],
+    erros: ['Deitar demais o banco (vira supino inclinado): mantenha bem alto.', 'Soltar a barra rápido na descida ou usar carga pesada demais roubando com o corpo.'],
+    dica: 'Use carga leve a moderada e controle a fase excêntrica — o ombro responde melhor à execução limpa.' },
+  elevlat_flex: { n: 'Elevação lateral (cotovelos flexionados)', g: 'Ombro (lateral) · Tri-set 1/3', eq: 'Halteres leves',
+    videos: [{ label: 'Execução', src: 'vid/ombro-elevlat-flex.mp4' }],
+    steps: ['Com halteres leves, mantenha os cotovelos flexionados (~90°) ao lado do corpo.', 'Eleve os cotovelos para os lados até a altura dos ombros conduzindo o movimento pelo deltoide.', 'Controle a descida, faça 20 reps ou até a falha técnica e passe direto para a pegada neutra (sem descanso).'],
+    erros: ['Usar carga pesada e encolher o trapézio.', 'Balançar o tronco para subir os halteres.'],
+    dica: 'Ombro tem 7 músculos pequenos: carga leve + descida controlada trabalha muito mais os detalhes.' },
+  elevlat_neutra: { n: 'Elevação lateral (pegada neutra)', g: 'Ombro (lateral e anterior) · Tri-set 2/3', eq: 'Halteres leves',
+    videos: [{ label: 'Execução', src: 'vid/ombro-elevlat-neutra.mp4' }],
+    steps: ['Logo após a elevação com cotovelos flexionados, gire os punhos para pegada neutra (palmas voltadas para dentro).', 'Eleve os braços de forma limpa até a linha dos ombros, sem balançar o corpo.', 'Controle a descida até 10 reps ou falha técnica e vá direto para a sentada estrita.'],
+    erros: ['Balançar o tronco ou subir acima da linha dos ombros com o trapézio.', 'Fazer pausa longa entre os exercícios do tri-set.'],
+    dica: 'Ignore a queimação mantendo o movimento limpo — falha é quando você não consegue mais completar uma rep com técnica.' },
+  desenv_nuca_barra: { n: 'Desenvolvimento por trás da nuca (barra)', g: 'Ombro (completo) · tríceps', eq: 'Barra (carga leve)',
+    videos: [{ label: 'Execução (frente e costas)', src: 'vid/ombro-desenv-nuca.mp4' }],
+    steps: ['Em pé ou sentado, use carga leve na barra e abdômen bem firme.', 'Desça a barra de forma controlada atrás da cabeça até a altura das orelhas/nuca, mantendo os ombros encaixados.', 'Empurre para cima com controle e leve até a falha técnica. Se sentir qualquer desconforto no ombro, faça pela frente (desenvolvimento militar), como também aparece no vídeo.'],
+    erros: ['Colocar carga alta atrás da nuca: risco desnecessário para a articulação.', 'Projetar a cabeça demais para a frente ou perder o controle na descida.'],
+    dica: 'Carga leve e excêntrica controlada sempre. Se o ombro reclamar atrás da nuca, troque pela frente sem pensar duas vezes.' },
   crucinv: { n: 'Crucifixo inverso na máquina', g: 'Ombro (parte de trás) · costas', eq: 'Máquina (peck deck ao contrário)',
     steps: ['Sente de frente para o apoio do peito e segure as alças com os braços à frente.', 'Abra os braços para trás, na altura dos ombros, puxando com os cotovelos.', 'Aperte as escápulas por 1 segundo no final.', 'Volte devagar sem deixar o peso descansar.'],
     erros: ['Puxar com as mãos e o trapézio: pense em levar os cotovelos para trás.', 'Carga alta que obriga a balançar o corpo.'] },
@@ -1119,7 +1157,7 @@ const EXI = {
     erros: ['Girar o tronco para ajudar.', 'Carga alta demais para um aquecimento.'] },
 };
 // id do exercício no PLAN → chave do "como fazer"
-const DEMO_OF = { supino: 'supino', inclinado: 'inclinado', voador: 'voador', desenv: 'desenv', pushpress: 'pushpress', elevlat: 'elevlat', elevlatpolia: 'elevlatpolia', crucinv: 'crucinv', frances: 'frances', polia: 'polia', paralela: 'paralela',
+const DEMO_OF = { supino: 'supino', inclinado: 'inclinado', voador: 'voador', desenv: 'desenv', pushpress: 'pushpress', elevlat: 'elevlat', desenv_inc_barra: 'desenv_inc_barra', elevlat_flex: 'elevlat_flex', elevlat_neutra: 'elevlat_neutra', desenv_nuca_barra: 'desenv_nuca_barra', elevlatpolia: 'elevlatpolia', crucinv: 'crucinv', frances: 'frances', polia: 'polia', paralela: 'paralela',
   agach: 'agach', squat: 'squat', legpress: 'legpress', avanco3: 'avanco3', flexora: 'flexora', virilha: 'virilha', extensora: 'extensora', panturrilha: 'panturrilha', abs: 'abs',
   puxfrontal: 'puxfrontal', puxbaixa: 'puxbaixa', highrow: 'highrow', remadamaq: 'remadamaq', remadacurv: 'remadacurv', lombar: 'lombar', bicepsw: 'bicepsw', bicepspolia: 'bicepspolia', bicepsmaq: 'bicepsmaq', finger: 'finger',
   agach_f: 'agach', trapbar_f: 'trapbar', supino_f: 'supino', barrafixa_f: 'barrafixa', bulgaro_f: 'bulgaro' };
@@ -2415,7 +2453,7 @@ async function copyText(t) {
 }
 
 // ───────── pedaços de UI ─────────
-const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1><span class="ver">v6.1</span></div><div class="top-r">' + headerFlamePill() + '<div class="ctx">' + esc(ctx) + '</div></div></header>';
+const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1><span class="ver">v6.2</span></div><div class="top-r">' + headerFlamePill() + '<div class="ctx">' + esc(ctx) + '</div></div></header>';
 const tabBar = () => '<nav class="tabs"><div>' + [['meta', 'Meta 27', 'flame'], ['hoje', 'Hoje', 'home'], ['treino', 'Treino', 'gym'], ['semana', 'Semana', 'cal'], ['dieta', 'Dieta', 'food'], ['evolucao', 'Evol.', 'chart']]
   .map(t => '<button data-a="tab" data-v="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '" aria-label="' + t[1] + '">' + svg(t[2]) + t[1] + '</button>').join('') + '</div></nav>';
 const bar = (n, tot, cls) => '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.min(100, tot ? Math.round(n / tot * 100) : 0) + '%"></i></div>';
@@ -2552,8 +2590,13 @@ function viewSemana() {
 // ───────── TREINO ─────────
 const demoBtn = (keys, label) => keys.length ? '<button class="how" data-a="demo" data-v="' + keys.join(',') + '">' + svg('play') + (label || 'Como fazer') + '</button>' : '';
 function thumb(k, keys) {
+  const x = EXI[k];
+  if (x && x.videos && x.videos.length) {
+    const lbl = x.videos.length > 1 ? '▶ ' + x.videos.length + ' vídeos' : '▶ Vídeo';
+    return '<button class="vid-pill" data-a="demo" data-v="' + keys.join(',') + '" aria-label="Ver vídeo de execução: ' + esc(x.n) + '">' + lbl + '</button>';
+  }
   const im = imgOf(k);
-  return '<button class="thumb" data-a="demo" data-v="' + keys.join(',') + '" aria-label="Como fazer ' + esc(EXI[k] ? EXI[k].n : '') + '">' + (im ? '<img src="ex/' + im + '-1.jpg" alt="" loading="lazy">' : svg('play')) + '<em>como fazer</em></button>';
+  return '<button class="thumb" data-a="demo" data-v="' + keys.join(',') + '" aria-label="Como fazer ' + esc(x ? x.n : '') + '">' + (im ? '<img src="ex/' + im + '-1.jpg" alt="" loading="lazy">' : svg('play')) + '<em>como fazer</em></button>';
 }
 
 // ── v5.8 · pausar / retomar ──
@@ -2664,7 +2707,7 @@ function viewTreino() {
     const open = !!ST.hOpen[e.id];
     const hist = open ? '<div>' + sg.H.slice().reverse().map(h => '<div class="hrow"><span>' + (h.d ? dmY(pd(h.d)) : 'sem data') + ' <span class="s ' + (h.src === 'app' ? 'a' : '') + '">· ' + SRC_L[h.src] + (h.src === 'nota' ? ' · ' + esc(h.txt) : h.src === 'app' ? ' · ' + esc(h.txt) : '') + '</span></span><b>' + (h.kg != null ? fk(h.kg) + ' kg' : '—') + '</b></div>').join('') + '</div>' : '';
     const eDone = Array.from({ length: e.s }, (_, i) => !!(dr && dr.sets && dr.sets[e.id] && dr.sets[e.id][i] && dr.sets[e.id][i].done)).filter(Boolean).length;
-    return '<div class="ex ' + (allDone ? 'done' : '') + '"><div class="h">' + ringHtml(eDone, e.s, nn(), ST.ringPop === e.id) + '<div class="sp"><div class="nm">' + esc(e.n) + '</div><div class="mt"><span class="chip ' + (PRIOR.includes(e.g) ? 'red' : '') + '">' + esc(e.g) + '</span> ' + e.s + ' × ' + esc(e.r) + ' · descanso ' + restTxt(e.rest) + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + (dkey ? thumb(dkey, [dkey]) : '') + '</div>'
+    return '<div class="ex ' + (allDone ? 'done' : '') + '"><div class="h">' + ringHtml(eDone, e.s, nn(), ST.ringPop === e.id) + '<div class="sp"><div class="nm">' + esc(e.n) + '</div><div class="mt"><span class="chip ' + (PRIOR.includes(e.g) ? 'red' : '') + '">' + esc(e.g) + '</span> ' + e.s + ' × ' + esc(e.r) + (e.rest ? ' · descanso ' + restTxt(e.rest) : ' · sem descanso') + (e.note ? ' · ' + esc(e.note) : '') + '</div></div>' + (dkey ? thumb(dkey, [dkey]) : '') + '</div>'
       + (e.cue ? '<div class="cue"><b>Fique de olho</b>' + esc(e.cue) + '</div>' : '')
       + (badgeHtml(sg) ? '<div>' + badgeHtml(sg) + '</div>' : '') + '<div class="sug">' + esc(sg.txt) + '</div><div class="sets">' + rows + '</div><div class="info">' + esc(info) + '</div>'
       + '<button class="hl" data-a="hist" data-v="' + e.id + '"><span>Histórico de cargas · ' + sg.H.length + '</span><span>' + (open ? '−' : '+') + '</span></button>' + hist + '</div>';
@@ -2931,12 +2974,17 @@ function viewEvolucao() {
 function demoSheet() {
   const dm_ = ST.demo; if (!dm_) return ''; const keys = dm_.keys; const k = keys[dm_.i] || keys[0]; const x = EXI[k]; if (!x) return ''; const im = imgOf(k);
   const chips = keys.length > 1 ? '<div class="demos">' + keys.map((kk, i) => '<button class="btn ' + (i === dm_.i ? 'on' : '') + '" data-a="demoI" data-v="' + i + '">' + esc(EXI[kk].n.replace(/ \(.*\)/, '')) + '</button>').join('') + '</div>' : '';
-  const media = im ? '<div class="anim"><img src="ex/' + im + '-0.jpg" alt="' + esc(x.n) + ' · posição inicial"><img src="ex/' + im + '-1.jpg" alt="' + esc(x.n) + ' · posição final"><span class="tag">início ⇄ fim</span></div>' : '<div class="noimg">Sem foto para este exercício.<br>Siga os passos abaixo.</div>';
+  const vids = x.videos && x.videos.length ? x.videos : null;
+  const vi = vids ? Math.min(dm_.vi || 0, vids.length - 1) : 0;
+  const vtabs = vids && vids.length > 1 ? '<div class="vtabs">' + vids.map((v, i) => '<button class="vtab ' + (i === vi ? 'on' : '') + '" data-a="demoVid" data-v="' + i + '">' + esc(v.label) + '</button>').join('') + '</div>' : '';
+  const media = vids
+    ? '<div class="vwrap"><video src="' + esc(vids[vi].src) + '" controls playsinline autoplay muted loop preload="metadata"></video><span class="vtag">▶ ' + esc(vids[vi].label) + '</span></div>' + vtabs
+    : (im ? '<div class="anim"><img src="ex/' + im + '-0.jpg" alt="' + esc(x.n) + ' · posição inicial"><img src="ex/' + im + '-1.jpg" alt="' + esc(x.n) + ' · posição final"><span class="tag">início ⇄ fim</span></div>' : '<div class="noimg">Sem foto para este exercício.<br>Siga os passos abaixo.</div>');
   return '<div class="ov" data-a="demoClose"><div class="sheet" role="dialog" aria-label="Como fazer"><div class="sh"><div><div class="kick">Como fazer</div><div class="hd">' + esc(x.n) + '</div></div><button class="x-btn" data-a="demoClose" aria-label="Fechar">' + svg('x') + '</button></div><div class="bd">' + chips + media
     + '<div class="row" style="flex-wrap:wrap;gap:8px"><span class="chip red">' + esc(x.g) + '</span><span class="chip">' + esc(x.eq) + '</span></div>'
     + '<div><div class="kick" style="margin-bottom:12px">Passo a passo</div><ol class="steps">' + x.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol></div>'
     + '<div><div class="kick" style="margin-bottom:10px">Erros comuns</div><ul class="errs">' + x.erros.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>' + (x.dica ? '<div class="dica">💡 ' + esc(x.dica) + '</div>' : '')
-    + (im ? '<div class="cred">Fotos: free-exercise-db (domínio público). Textos em português escritos para o FOCO.</div>' : '') + '</div></div></div>';
+    + (vids ? '<div class="cred">Vídeo de execução: @joshuatoddadams · textos adaptados para o FOCO.</div>' : im ? '<div class="cred">Fotos: free-exercise-db (domínio público). Textos em português escritos para o FOCO.</div>' : '') + '</div></div></div>';
 }
 function summaryModal() {
   const SM = ST.summary; if (!SM) return '';
@@ -2997,8 +3045,9 @@ const ACT = {
   hgModal() { ST.hgModal = true; render(); },
   hgModalClose() { ST.hgModal = false; render(); },
   async copySum(v) { const t = weekSummaryText(pd(v)); ST.sumText = t; const ok = await copyText(t); render(); toast(ok ? 'Resumo copiado! Cole no chat 💪' : 'Segure o texto abaixo pra copiar'); },
-  demo(v) { ST.demo = { keys: v.split(','), i: 0 }; render(); },
-  demoI(v) { ST.demo.i = parseInt(v, 10); render(); const s = document.querySelector('.sheet'); if (s) s.scrollTop = 0; },
+  demo(v) { ST.demo = { keys: v.split(','), i: 0, vi: 0 }; render(); },
+  demoI(v) { ST.demo.i = parseInt(v, 10); ST.demo.vi = 0; render(); const s = document.querySelector('.sheet'); if (s) s.scrollTop = 0; },
+  demoVid(v) { if (ST.demo) { ST.demo.vi = parseInt(v, 10) || 0; render(); } },
   demoClose() { ST.demo = null; render(); },
   check(v, el) { const W = el.dataset.w; editDraft(W, dr => { dr.checks = dr.checks || {}; dr.checks[v] = !dr.checks[v]; }); },
   tset(v, el) { watchProg(el.dataset.w, el.dataset.id, () => { toggleSet(el.dataset.w, el.dataset.id, parseInt(el.dataset.i, 10), el.dataset.kg || '', el.dataset.reps || ''); }); },
