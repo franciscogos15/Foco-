@@ -687,6 +687,22 @@ h2.sec{margin-top:4px;font-size:18px;letter-spacing:.08em;color:#e7e4de}
 .vtabs{display:flex;flex-wrap:wrap;gap:6px}
 .vtab{flex:1;min-width:96px;min-height:38px;padding:6px 10px;border-radius:10px;background:var(--s2);border:1.5px solid var(--line);font:700 12.5px/1.1 var(--sf);color:var(--mu);text-align:center;transition:border-color .15s,background .15s,color .15s}
 .vtab.on{background:rgba(236,48,19,.2);border-color:var(--red2);color:#fff}
+
+/* ───────── v6.3 · Presença "Fui / Não fui" ───────── */
+.btn.skip.sel-fui{background:var(--ok);border-color:var(--ok);color:#062b1c;font-weight:800}
+.btn.skip.sel-nao{background:var(--red);border-color:var(--red2);color:#fff;font-weight:800;box-shadow:0 0 0 2px rgba(255,86,56,.35)}
+.st.ok{color:var(--ok);font-weight:700}
+.m27-nao{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--s2);border:1.5px dashed var(--line);text-align:left;transition:transform .1s,border-color .15s,background .15s}
+.m27-nao:active{transform:scale(.98)}
+.m27-nao em{font-style:normal;font-size:18px;line-height:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--mu);color:var(--mu)}
+.m27-nao b{font:800 16px/1.05 var(--hd);letter-spacing:.04em;text-transform:uppercase;color:var(--tx)}
+.m27-nao span{margin-left:auto;font-size:12px;color:var(--mu);text-align:right}
+.m27-nao.on{background:rgba(236,48,19,.2);border:2px solid var(--red2);box-shadow:0 0 0 3px rgba(236,48,19,.18)}
+.m27-nao.on em{background:var(--red);border-color:var(--red2);color:#fff}
+.m27-nao.on span{color:var(--tx);font-weight:600}
+.hm-c.nao{background:rgba(236,48,19,.28);box-shadow:inset 0 0 0 1px rgba(255,86,56,.55)}
+.hm-leg i.k-nao{background:rgba(236,48,19,.28);box-shadow:inset 0 0 0 1px rgba(255,86,56,.55)}
+.m27-wd.off.nao .wd-i{color:var(--red2);font-weight:800}
 </style>
 </head><body>
 <div id="app"></div>
@@ -1342,6 +1358,8 @@ function finish() {
   const S2 = Dd.sessions.concat([sess]);
   const ups = PLAN[W].ex.filter(e => ex[e.id]).map(e => ({ e, g: sugOf(e, S2, day) })).filter(o => o.g.k === 'up' || o.g.k === 'upq' || o.g.k === 'nivel').map(o => ({ t: o.e.n + (o.g.k === 'nivel' ? ' → próximo nível (menos ajuda)' : ' → ' + fk(o.g.kg) + ' kg' + (o.g.k === 'upq' ? ' (se sobrou 1–2 reps)' : '')) }));
   const fillDay = ST.fillDay; ST.selW = null; ST.fillDay = null; ST.summary = { n: Dd.sessions.length + 1, w: W, dur: sess.dur, sets, vol, prs, beat, barraMsg, ups };
+  // v6.3: finalizar um treino é um "fui" explícito — tira "Não fui" desse dia
+  if (typeof setMetaFlag === 'function' && sess.ex && Object.keys(sess.ex).length) setMetaFlag(day, (x) => { delete x.nao; delete x.keptReal; delete x.noGym; });
   mut(d => { if (fillDay) d.sessions = d.sessions.filter(s => !(s.day === day && s.w === W && isQuick(s))); d.sessions.push(sess); delete d.drafts[W]; if (advance) { d.barra.done[stage] = day; d.barra.stage = stage + 1; } });
   window.scrollTo(0, 0);
 }
@@ -1505,6 +1523,80 @@ function doUndoJiu(key) {
   toast('Beleza, jiu voltou pra agenda');
 }
 function isQuick(s) { return !!(s && s.quick && (!s.ex || !Object.keys(s.ex).length)); }
+// v6.3 · ações "Fui" / "Não fui" por treino da agenda (Semana, Hoje e modal do dia)
+function setMetaFlag(key, fn) {
+  const next = JSON.parse(JSON.stringify(ST.meta2027 || { days: {} }));
+  if (!next.days) next.days = {};
+  const x = next.days[key] = next.days[key] || {};
+  fn(x, next);
+  pruneMetaDay(next, key);
+  saveJ(KEY_META2027, next); ST.meta2027 = next;
+}
+function isFScope(key, w) { return w === 'F'; }
+function markGymFui(key, w) {
+  w = w || letterFor(pd(key)) || 'A';
+  const wasNao = dayNaoFui(key);
+  // "Fui" é ação explícita: tira o "Não fui" do dia e da musculação
+  setMetaFlag(key, (x) => { delete x.nao; delete x.keptReal; delete x.noGym; });
+  mutExtra(e => {
+    if (w === 'F') delete e.grade.skipF[key]; else delete e.grade.skipGym[key];
+    if (e.grade.assign[key] === '') delete e.grade.assign[key];
+  }, true);
+  if (gymPresence(key, w) === 'fui') { render(); toast('Marcado: fui ✓'); return; }
+  const before = (D().sessions || []).length;
+  doMarkGym(key, w);
+  if ((D().sessions || []).length === before && gymPresence(key, w) !== 'fui') {
+    // sem letra prevista nesse dia: registra "Fui" manual
+    setMetaFlag(key, (x) => { x.gym = true; });
+  }
+  render();
+  toast('Marcado: fui ✓');
+}
+function gymNaoFui(key, w) {
+  w = w || letterFor(pd(key));
+  // tira "Fui" rápido (sem cargas) e marcas manuais de musculação; treino com cargas fica salvo, só deixa de contar
+  mutKeep(d => { d.sessions = (d.sessions || []).filter(s => !(s.day === key && isQuick(s) && (w === 'F' ? s.w === 'F' : (ORDER.includes(s.w) || !w)))); });
+  if ((ST.extra.pump || []).includes(key)) mutExtra(e => { const i = e.pump.indexOf(key); if (i >= 0) e.pump.splice(i, 1); }, true);
+  if (w && PLAN[w]) mutExtra(e => { if (w === 'F') e.grade.skipF[key] = true; else e.grade.skipGym[key] = w; }, true);
+  const realLeft = (D().sessions || []).some(s => s.day === key && sessIsReal(s));
+  setMetaFlag(key, (x, next) => {
+    delete x.gym;
+    const jiuStill = !x.nao && !x.noJiu && (((D().jiu || []).includes(key)) || x.jiu);
+    const livreStill = !x.nao && x.livre;
+    if (jiuStill || livreStill) { if (realLeft) x.noGym = true; }
+    else {
+      delete x.jiu; delete x.livre; delete x.livreLabel; delete x.noGym; delete x.noJiu;
+      x.nao = true;
+      if (realLeft) x.keptReal = true; else delete x.keptReal;
+    }
+  });
+  render();
+  toast('Marcado: não fui ✗');
+}
+function jiuFui(key) {
+  setJiuData(key, true);
+  setMetaFlag(key, (x) => { delete x.nao; delete x.keptReal; delete x.noJiu; x.jiu = true; });
+  mutExtra(e => { delete e.grade.missJiu[key]; });
+  toast('Jiu marcado: fui ✓');
+}
+function jiuNaoFui(key) {
+  setJiuData(key, false);
+  mutExtra(e => { e.grade.missJiu[key] = true; }, true);
+  const realLeft = (D().sessions || []).some(s => s.day === key && sessIsReal(s));
+  setMetaFlag(key, (x) => {
+    delete x.jiu;
+    const a = dayActivity(key);
+    if (!x.nao && (a.gym || a.livre)) { x.noJiu = true; }
+    else {
+      delete x.livre; delete x.livreLabel; delete x.noGym; delete x.noJiu;
+      x.nao = true;
+      if (realLeft) x.keptReal = true; else delete x.keptReal;
+    }
+  });
+  render();
+  toast('Jiu marcado: não fui ✗');
+}
+
 function doMarkGym(key, w) {
   w = w || letterFor(pd(key));
   if (!w || !PLAN[w]) return;
@@ -1602,6 +1694,8 @@ function downloadIcs() {
 }
 
 // ───────── v6.0 · Meta 2027 + Foguinho 🔥 sincronizado ─────────
+// v6.3 · Presença "fui / não fui": dia sem marcação = não foi; "Não fui" explícito fica salvo (days[k].nao)
+//       e vence qualquer registro do dia até ele marcar "fui" de novo.
 const KEY_META2027 = 'foco.meta2027.v1';
 const META2027_YEAR = 2027;
 const META2027_GOAL = 312; // 6 dias/sem × 52 semanas (só pode faltar 1 dia/sem)
@@ -1626,18 +1720,35 @@ function mutMeta2027(fn) {
   render();
 }
 
+// v6.3 · registro manual do dia (foco.meta2027.v1.days[k]) — pode ter gym/jiu/livre e/ou nao:true ("Não fui" explícito)
+function metaRec(key) {
+  const md = (ST.meta2027 && ST.meta2027.days) || {};
+  const m = md[key];
+  return m && typeof m === 'object' ? m : null;
+}
+function dayNaoFui(key) { const m = metaRec(key); return !!(m && m.nao); }
+function sessIsReal(s) { return !!(s && !isQuick(s) && s.ex && Object.keys(s.ex).length > 0); }
+
 // Resolve atividade unificada de qualquer dia (YYYY-MM-DD):
 // Combina treinos salvos (foco.v1), jiu (foco.v1), pump (foco.extra.v1) e check-ins manuais (foco.meta2027.v1)
+// v6.3: se o dia está marcado "Não fui" (nao:true), NADA conta como treino nesse dia até ele marcar "fui" de novo.
 function dayActivity(key) {
   const Dd = D();
-  const m = (ST.meta2027 && ST.meta2027.days && ST.meta2027.days[key]) || null;
-  const sess = (Dd.sessions || []).filter(s => s.day === key);
+  const m = metaRec(key);
+  const nao = !!(m && m.nao);
+  const sess = (Dd.sessions || []).filter(s => s && s.day === key);
   const hasSess = sess.length > 0;
+  const hasRealSess = sess.some(sessIsReal);
   const hasPump = !!((ST.extra && ST.extra.pump) || []).includes(key);
   const hasJiuData = !!((Dd.jiu || []).includes(key));
-  const gym = hasSess || hasPump || !!(m && m.gym);
-  const jiu = hasJiuData || !!(m && m.jiu);
-  const livre = !!(m && m.livre);
+  const noGym = !!(m && m.noGym); // v6.3: "Não fui" só na musculação (o jiu do dia continua valendo)
+  const noJiu = !!(m && m.noJiu); // v6.3: "Não fui" só no jiu
+  const rawGym = !noGym && (hasSess || hasPump || !!(m && m.gym));
+  const rawJiu = !noJiu && (hasJiuData || !!(m && m.jiu));
+  const rawLivre = !!(m && m.livre);
+  const gym = !nao && rawGym;
+  const jiu = !nao && rawJiu;
+  const livre = !nao && rawLivre;
   const livreLabel = (m && m.livreLabel) || 'Treino Livre';
   const active = gym || jiu || livre;
   let kind = 'none';
@@ -1646,14 +1757,16 @@ function dayActivity(key) {
   else if (jiu) kind = 'jiu';
   else if (livre) kind = 'livre';
   return {
-    key, active, gym, jiu, livre, livreLabel, kind,
+    key, active, gym, jiu, livre, livreLabel, kind, nao, noGym, noJiu,
     hasSess, sessNames: sess.map(s => s.w),
-    hasPump, hasJiuData,
+    hasPump, hasJiuData, hasRealSess,
+    rawActive: rawGym || rawJiu || rawLivre,
     manualGym: !!(m && m.gym), manualJiu: !!(m && m.jiu),
   };
 }
 
-// Coleta todas as datas ativas ordenadas (YYYY-MM-DD) até maxKey (inclusive)
+// Coleta todas as datas ativas ordenadas (YYYY-MM-DD) até maxKey (inclusive).
+// v6.3: passa por dayActivity, então dia marcado "Não fui" nunca entra (foguinho, compensação, recordes).
 function allActiveDates(maxKey) {
   const set = new Set();
   const Dd = D();
@@ -1665,7 +1778,7 @@ function allActiveDates(maxKey) {
     const x = md[k];
     if (x && (x.gym || x.jiu || x.livre)) set.add(k);
   });
-  return Array.from(set).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && (!maxKey || k <= maxKey)).sort();
+  return Array.from(set).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && (!maxKey || k <= maxKey) && dayActivity(k).active).sort();
 }
 
 // ── Engine do Foguinho 🔥 (sincronizado em todo o app) ──
@@ -1887,70 +2000,191 @@ function streakStrip(context) {
     + '</button>';
 }
 
-// ── Ações rápidas de check-in ──
+// ── Ações de presença v6.3 (Meta 2027 + Hoje + Semana + modal do dia) ──
+// Estado de um dia: 'fui' (alguma atividade), 'nao' ("Não fui" explícito) ou nada marcado (= não foi).
+// "Não fui" é salvo como days[k] = { nao: true } (nunca apaga treino com cargas de foco.v1).
+function metaDaysOf(m) { if (!m.days || typeof m.days !== 'object') m.days = {}; return m.days; }
+function clearNaoFlag(key) {
+  const m = ST.meta2027;
+  if (m && m.days && m.days[key] && m.days[key].nao) {
+    const next = JSON.parse(JSON.stringify(m));
+    delete next.days[key].nao; delete next.days[key].keptReal;
+    if (!next.days[key].gym && !next.days[key].jiu && !next.days[key].livre) delete next.days[key];
+    saveJ(KEY_META2027, next); ST.meta2027 = next;
+  }
+}
+function pruneMetaDay(m, key) {
+  const x = m.days[key];
+  if (x && !x.gym && !x.jiu && !x.livre && !x.nao && !x.noGym && !x.noJiu) delete m.days[key];
+}
+// limpa em foco.extra.v1 as marcas de "faltou/adiado" do dia (sem re-render)
+function clearGradeMiss(key, what) {
+  mutExtra(e => {
+    if (what !== 'jiu') {
+      delete e.grade.skipGym[key]; delete e.grade.skipF[key];
+      if (e.grade.assign[key] === '') delete e.grade.assign[key];
+    }
+    if (what !== 'gym') delete e.grade.missJiu[key];
+  }, true);
+}
+function setJiuData(key, on) {
+  mutKeep(d => {
+    if (!Array.isArray(d.jiu)) d.jiu = [];
+    const i = d.jiu.indexOf(key);
+    if (on && i < 0) d.jiu.push(key);
+    if (!on && i >= 0) d.jiu.splice(i, 1);
+  });
+}
+
+// "Não fui" no dia inteiro (Meta 2027)
+function markDayNaoFui(key) {
+  // tira marcações rápidas "Fui" (sem cargas) e o jiu marcado; treino salvo com cargas fica guardado, só deixa de contar
+  mutKeep(d => {
+    d.sessions = (d.sessions || []).filter(s => !(s.day === key && isQuick(s)));
+    if (Array.isArray(d.jiu)) { const i = d.jiu.indexOf(key); if (i >= 0) d.jiu.splice(i, 1); }
+  });
+  mutExtra(e => { const i = (e.pump || []).indexOf(key); if (i >= 0) e.pump.splice(i, 1); }, true);
+  mutMeta2027(m => {
+    const days = metaDaysOf(m);
+    const hadReal = (D().sessions || []).some(s => s.day === key && sessIsReal(s));
+    days[key] = hadReal ? { nao: true, keptReal: true } : { nao: true };
+  });
+  toast('Marcado: não fui ✗');
+}
+
+// "Fui" explícito depois de um "Não fui": se o "Não fui" tinha escondido um treino com cargas, ele volta a contar
+function restoreKeptReal(x) {
+  if (x && x.keptReal) { delete x.keptReal; return true; }
+  return false;
+}
+
+function markDayGymFui(key) {
+  const a = dayActivity(key);
+  clearGradeMiss(key, 'gym');
+  if (a.gym) return;
+  const Dd = D();
+  const real = (Dd.sessions || []).some(s => s.day === key && sessIsReal(s));
+  const rec = metaRec(key);
+  if (!(a.nao && rec && rec.keptReal && real) && !real) {
+    const w = letterFor(pd(key)) || 'A';
+    mutKeep(d => { d.sessions.push({ id: 'q' + Date.now(), ts: key + 'T15:00:00.000Z', day: key, w: w, dur: null, ex: {}, cardio: false, barra: null, quick: true }); });
+  }
+  mutMeta2027(m => {
+    const days = metaDaysOf(m);
+    const x = days[key] = days[key] || {};
+    delete x.nao; delete x.noGym; restoreKeptReal(x);
+    pruneMetaDay(m, key);
+  });
+}
+
 function toggleMetaDay(key, mode, livreLabel) {
+  if (mode === 'nao') {
+    markDayNaoFui(key);
+    return;
+  }
   if (mode === 'gym') {
     const a = dayActivity(key);
-    if (a.hasSess) {
-      toast('Treino já registrado na ficha deste dia ✓');
+    if (a.nao) { markDayGymFui(key); toast('Musculação marcada ✓'); return; }
+    if (a.gym) {
+      // desmarcar musculação = volta pra "não marcado" (= não foi). Tira "Fui" rápido e a marca manual; treino com cargas fica.
+      const hadReal = a.hasRealSess;
+      mutKeep(d => { d.sessions = (d.sessions || []).filter(s => !(s.day === key && isQuick(s))); });
+      if (a.hasPump) mutExtra(e => { const i = (e.pump || []).indexOf(key); if (i >= 0) e.pump.splice(i, 1); }, true);
+      clearGradeMiss(key, 'gym');
+      mutExtra(e => { if (letterFor(pd(key)) === 'F' || (D().sessions || []).some(s => s.day === key && s.w === 'F')) e.grade.skipF[key] = true; }, true);
+      mutMeta2027(m => { const days = metaDaysOf(m); const x = days[key] = days[key] || {}; delete x.gym; if (hadReal) x.noGym = true; pruneMetaDay(m, key); });
+      if (hadReal) toast('Musculação desmarcada (o treino com cargas continua salvo no histórico)');
       return;
     }
+    markDayGymFui(key);
+    return;
+  }
+  if (mode === 'jiu') {
+    const a = dayActivity(key);
+    if (a.jiu) { setJiuData(key, false); mutMeta2027(m => { const days = metaDaysOf(m); if (days[key]) { delete days[key].jiu; pruneMetaDay(m, key); } }); return; }
+    setJiuData(key, true);
+    clearGradeMiss(key, 'jiu');
     mutMeta2027(m => {
-      const x = m.days[key] = m.days[key] || {};
-      x.gym = !x.gym;
-      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
+      const days = metaDaysOf(m);
+      const x = days[key] = days[key] || {};
+      const wasNao = !!x.nao;
+      delete x.nao; delete x.noJiu;
+      if (wasNao) restoreKeptReal(x);
+      x.jiu = true;
+      pruneMetaDay(m, key);
     });
-  } else if (mode === 'jiu') {
-    // Sincroniza diretamente com D().jiu (foco.v1)
-    const Dd = D();
-    const has = (Dd.jiu || []).includes(key);
-    mutKeep(d => {
-      const i = d.jiu.indexOf(key);
-      if (i >= 0) d.jiu.splice(i, 1); else d.jiu.push(key);
-    });
-    mutMeta2027(m => {
-      const x = m.days[key] = m.days[key] || {};
-      if (has) delete x.jiu; else x.jiu = true;
-      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
-    });
-  } else if (mode === 'both') {
+    return;
+  }
+  if (mode === 'both') {
     const a = dayActivity(key);
     const turnOn = !(a.gym && a.jiu);
-    mutKeep(d => {
-      const i = d.jiu.indexOf(key);
-      if (turnOn && i < 0) d.jiu.push(key);
-      else if (!turnOn && i >= 0) d.jiu.splice(i, 1);
-    });
-    mutMeta2027(m => {
-      const x = m.days[key] = m.days[key] || {};
-      if (turnOn) {
-        if (!a.hasSess) x.gym = true;
-        x.jiu = true;
-      } else {
-        delete x.gym;
-        delete x.jiu;
+    if (turnOn) {
+      const needGym = !a.gym;
+      setJiuData(key, true);
+      clearGradeMiss(key, 'all');
+      if (needGym) {
+        const rec = metaRec(key);
+        const real = (D().sessions || []).some(s => s.day === key && sessIsReal(s));
+        if (!real) {
+          const w = letterFor(pd(key)) || 'A';
+          mutKeep(d => { d.sessions.push({ id: 'q' + Date.now(), ts: key + 'T15:00:00.000Z', day: key, w: w, dur: null, ex: {}, cardio: false, barra: null, quick: true }); });
+        }
       }
-      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
-    });
-  } else if (mode === 'livre') {
+      mutMeta2027(m => {
+        const days = metaDaysOf(m);
+        const x = days[key] = days[key] || {};
+        delete x.nao; delete x.noGym; delete x.noJiu; restoreKeptReal(x);
+        x.jiu = true;
+        pruneMetaDay(m, key);
+      });
+    } else {
+      setJiuData(key, false);
+      mutKeep(d => { d.sessions = (d.sessions || []).filter(s => !(s.day === key && isQuick(s))); });
+      mutMeta2027(m => { const days = metaDaysOf(m); if (days[key]) { delete days[key].gym; delete days[key].jiu; pruneMetaDay(m, key); } });
+    }
+    return;
+  }
+  if (mode === 'livre') {
     mutMeta2027(m => {
-      const x = m.days[key] = m.days[key] || {};
-      if (x.livre && (!livreLabel || x.livreLabel === livreLabel)) {
+      const days = metaDaysOf(m);
+      const x = days[key] = days[key] || {};
+      const wasNao = !!x.nao;
+      if (!wasNao && x.livre && (!livreLabel || x.livreLabel === livreLabel)) {
         delete x.livre;
         delete x.livreLabel;
       } else {
+        delete x.nao;
+        if (wasNao) restoreKeptReal(x);
         x.livre = true;
         x.livreLabel = livreLabel || 'Corrida / Calistenia';
       }
-      if (!x.gym && !x.jiu && !x.livre) delete m.days[key];
+      pruneMetaDay(m, key);
     });
-  } else if (mode === 'clear') {
-    mutKeep(d => {
-      const i = d.jiu.indexOf(key);
-      if (i >= 0) d.jiu.splice(i, 1);
-    });
-    mutMeta2027(m => { delete m.days[key]; });
+    if ((metaRec(key) || {}).livre) clearGradeMiss(key, 'all');
+    return;
   }
+  if (mode === 'clear') {
+    setJiuData(key, false);
+    mutKeep(d => { d.sessions = (d.sessions || []).filter(s => !(s.day === key && isQuick(s))); });
+    mutMeta2027(m => { delete metaDaysOf(m)[key]; });
+  }
+}
+
+// Presença de UM treino da agenda (Semana / Hoje / modal do dia): 'fui' | 'nao'
+// Nada marcado = 'nao' (pedido do Francisco: sem marcação conta como não foi).
+function gymPresence(key, w) {
+  const a = dayActivity(key);
+  if (a.nao || a.noGym) return 'nao';
+  const ds = (D().sessions || []).filter(s => s.day === key);
+  if (w === 'F') { if (ds.some(s => s.w === 'F')) return 'fui'; }
+  else if (ds.some(s => ORDER.includes(s.w))) return 'fui';
+  if (a.manualGym) return 'fui';
+  return 'nao';
+}
+function jiuPresence(key) {
+  const a = dayActivity(key);
+  if (a.nao || a.noJiu) return 'nao';
+  return a.jiu ? 'fui' : 'nao';
 }
 
 // ── Heatmap Anual 2027 (e pré-temporada Dez/2026) ──
@@ -1966,10 +2200,24 @@ function renderMonthGrid(year, monthIdx, t0) {
     if (a.active) mAct++;
     const isT = k === t0;
     const isFut = k > t0;
-    const cls = 'hm-c ' + (a.active ? 'k-' + a.kind : (isFut ? 'fut' : 'off')) + (isT ? ' today' : '');
+    const cls = 'hm-c ' + (a.active ? 'k-' + a.kind : (a.nao && !isFut ? 'nao' : (isFut ? 'fut' : 'off'))) + (isT ? ' today' : '');
     cells += '<button class="' + cls + '" data-a="metaDay" data-v="' + k + '" title="' + day + '/' + pad2(monthIdx + 1) + '/' + year + '" aria-label="' + day + ' de ' + MONTHS_FULL[monthIdx] + '"></button>';
   }
   return '<div class="hm-mo"><div class="hm-mh"><b>' + MONTHS_PT[monthIdx] + '</b><span>' + mAct + '</span></div><div class="hm-g">' + cells + '</div></div>';
+}
+
+// ── Botões de presença (Fui: Musculação / Jiu / Os dois / Livre · Não fui) usados na Meta 2027 ──
+// v6.3: dia até hoje sem nada marcado aparece com "Não fui" selecionado (nada marcado = não foi).
+function naoFuiSelected(a, key, t0) { return !a.active && key <= t0; }
+function presenceGrid(key, a, t0, compact) {
+  const naoSel = naoFuiSelected(a, key, t0);
+  return '<div class="m27-qgrid">'
+    + '<button class="m27-qbtn ' + (a.gym ? 'on g' : '') + '" data-a="m27Act" data-v="gym" data-d="' + key + '" aria-pressed="' + (a.gym ? 'true' : 'false') + '"><em>🏋️</em><b>Musculação</b><span>' + (a.gym ? (a.hasSess ? 'Ficha ' + esc(a.sessNames[0] || '') + ' ✓' : 'Feito ✓') : 'Academia') + '</span></button>'
+    + '<button class="m27-qbtn ' + (a.jiu ? 'on j' : '') + '" data-a="m27Act" data-v="jiu" data-d="' + key + '" aria-pressed="' + (a.jiu ? 'true' : 'false') + '"><em>🥋</em><b>Jiu-Jitsu</b><span>' + (a.jiu ? 'Feito ✓' : 'Tatame') + '</span></button>'
+    + '<button class="m27-qbtn ' + (a.gym && a.jiu ? 'on b' : '') + '" data-a="m27Act" data-v="both" data-d="' + key + '" aria-pressed="' + (a.gym && a.jiu ? 'true' : 'false') + '"><em>⚡</em><b>Musc + Jiu</b><span>' + (a.gym && a.jiu ? 'Dia duplo ✓' : 'Os dois no dia') + '</span></button>'
+    + '<button class="m27-qbtn ' + (a.livre ? 'on l' : '') + '" data-a="m27Act" data-v="livre" data-d="' + key + '" data-lbl="Corrida / Calistenia" aria-pressed="' + (a.livre ? 'true' : 'false') + '"><em>🏃</em><b>Treino Livre</b><span>' + (a.livre ? esc(a.livreLabel) + ' ✓' : 'Corrida · Calistenia') + '</span></button>'
+    + '</div>'
+    + '<button class="m27-nao ' + (naoSel ? 'on' : '') + '" data-a="m27Act" data-v="nao" data-d="' + key + '" aria-pressed="' + (naoSel ? 'true' : 'false') + '"><em>✗</em><b>Não fui</b><span>' + (naoSel ? (a.nao ? 'Marcado: não fui neste dia' : 'Nada marcado = não foi') : (key > t0 ? 'Dia futuro' : 'Marcar que não treinei')) + '</span></button>';
 }
 
 // ── Sheet para editar/registrar qualquer dia da Meta 2027 ──
@@ -1978,25 +2226,21 @@ function metaDaySheet() {
   if (!key) return '';
   const d = pd(key);
   const a = dayActivity(key);
+  const t0 = ymd(nowD());
   const title = WDL[wdi(d)] + ', ' + dm(d) + '/' + d.getFullYear();
-  const sessNote = a.hasSess ? '<div class="dica">✓ Treino ' + esc(a.sessNames.join(', ')) + ' salvo na ficha deste dia.</div>' : '';
+  const sessNote = a.hasSess && !a.nao ? '<div class="dica">✓ Treino ' + esc(a.sessNames.join(', ')) + ' salvo na ficha deste dia.</div>'
+    : (a.nao && a.hasRealSess ? '<div class="dica">Treino com cargas salvo neste dia, mas você marcou "Não fui": ele não conta na Meta 2027 nem no foguinho.</div>' : '');
   return '<div class="ov" data-a="metaDayClose"><div class="sheet" role="dialog" aria-label="Registrar treino do dia">'
     + '<div class="sh"><div><div class="kick">Meta 2027 · Check-in do dia</div><div class="hd">' + esc(title) + '</div></div>'
     + '<button class="x-btn" data-a="metaDayClose" aria-label="Fechar">' + svg('x') + '</button></div>'
     + '<div class="bd">'
     + sessNote
-    + '<div class="m27-qgrid">'
-    + '<button class="m27-qbtn ' + (a.gym && !a.jiu ? 'on g' : (a.gym ? 'on g' : '')) + '" data-a="m27Act" data-v="gym" data-d="' + key + '"><em>🏋️</em><b>Musculação</b><span>' + (a.gym ? 'Marcado ✓' : 'Academia') + '</span></button>'
-    + '<button class="m27-qbtn ' + (a.jiu ? 'on j' : '') + '" data-a="m27Act" data-v="jiu" data-d="' + key + '"><em>🥋</em><b>Jiu-Jitsu</b><span>' + (a.jiu ? 'Marcado ✓' : 'Tatame') + '</span></button>'
-    + '<button class="m27-qbtn ' + (a.gym && a.jiu ? 'on b' : '') + '" data-a="m27Act" data-v="both" data-d="' + key + '"><em>⚡</em><b>Musc + Jiu</b><span>' + (a.gym && a.jiu ? 'Dia duplo ✓' : 'Os dois no dia') + '</span></button>'
-    + '<button class="m27-qbtn ' + (a.livre ? 'on l' : '') + '" data-a="m27Act" data-v="livre" data-d="' + key + '" data-lbl="Corrida / Calistenia"><em>🏃</em><b>Treino Livre</b><span>' + (a.livre ? esc(a.livreLabel) + ' ✓' : 'Corrida · Calistenia') + '</span></button>'
-    + '</div>'
+    + presenceGrid(key, a, t0)
     + '<div class="m27-ltags">'
     + '<div class="xs mu" style="margin-bottom:6px">Ou escolha o tipo de treino livre:</div>'
     + '<div class="row" style="flex-wrap:wrap;gap:8px">'
     + ['Corrida', 'Calistenia', 'Cardio / Outro'].map(lbl => '<button class="btn sm ' + (a.livre && a.livreLabel === lbl ? 'on' : '') + '" data-a="m27Act" data-v="livre" data-d="' + key + '" data-lbl="' + esc(lbl) + '">' + esc(lbl) + '</button>').join('')
     + '</div></div>'
-    + (a.active && !a.hasSess ? '<button class="cta ghost" data-a="m27Act" data-v="clear" data-d="' + key + '">Limpar marcação deste dia</button>' : '')
     + '<button class="cta red" data-a="metaDayClose">Pronto</button>'
     + '</div></div></div>';
 }
@@ -2051,18 +2295,13 @@ function viewMeta2027() {
   // 3. Check-in rápido de hoje ("Cumprir treino")
   const todayStatus = todayA.active
     ? '<span class="chip ok">✓ Cumprido hoje</span>'
-    : '<span class="chip red">Pendente hoje</span>';
+    : (todayA.nao ? '<span class="chip red">✗ Não fui hoje</span>' : '<span class="chip red">Pendente hoje · nada marcado = não foi</span>');
   const checkin = '<div class="card m27-checkin">'
     + '<div class="row" style="margin-bottom:12px">'
-    + '<div class="sp"><div class="kick">Cumprir treino · Hoje (' + esc(dm(now)) + ')</div><div class="xs mu" style="margin-top:3px">Concluir treino na ficha também marca aqui automaticamente.</div></div>'
+    + '<div class="sp"><div class="kick">Cumprir treino · Hoje (' + esc(dm(now)) + ')</div><div class="xs mu" style="margin-top:3px">Concluir treino na ficha também marca aqui. Sem marcação conta como não foi.</div></div>'
     + todayStatus
     + '</div>'
-    + '<div class="m27-qgrid">'
-    + '<button class="m27-qbtn ' + (todayA.gym ? 'on g' : '') + '" data-a="m27Act" data-v="gym" data-d="' + t0 + '"><em>🏋️</em><b>Musculação</b><span>' + (todayA.hasSess ? 'Ficha ' + esc(todayA.sessNames[0]) + ' ✓' : (todayA.gym ? 'Feito ✓' : 'Marcar')) + '</span></button>'
-    + '<button class="m27-qbtn ' + (todayA.jiu ? 'on j' : '') + '" data-a="m27Act" data-v="jiu" data-d="' + t0 + '"><em>🥋</em><b>Jiu-Jitsu</b><span>' + (todayA.jiu ? 'Feito ✓' : 'Marcar') + '</span></button>'
-    + '<button class="m27-qbtn ' + (todayA.gym && todayA.jiu ? 'on b' : '') + '" data-a="m27Act" data-v="both" data-d="' + t0 + '"><em>⚡</em><b>Musc + Jiu</b><span>' + (todayA.gym && todayA.jiu ? 'Duplo ✓' : 'Os dois') + '</span></button>'
-    + '<button class="m27-qbtn ' + (todayA.livre ? 'on l' : '') + '" data-a="m27Act" data-v="livre" data-d="' + t0 + '" data-lbl="Corrida / Calistenia"><em>🏃</em><b>Treino Livre</b><span>' + (todayA.livre ? esc(todayA.livreLabel) + ' ✓' : 'Corrida · Calistenia') + '</span></button>'
-    + '</div>'
+    + presenceGrid(t0, todayA, t0)
     + '</div>';
 
   // 4. Semana Atual + Regra de Compensação 7/7
@@ -2072,8 +2311,8 @@ function viewMeta2027() {
   const wkDays = '<div class="m27-wkdays">' + mw.days.map(x => {
     const isT = x.k === t0;
     const isFut = x.k > t0;
-    const cls = 'm27-wd ' + (x.a.active ? 'on k-' + x.a.kind : (isFut ? 'fut' : 'off')) + (isT ? ' today' : '');
-    const ic = x.a.kind === 'both' ? '⚡' : x.a.kind === 'gym' ? '🏋️' : x.a.kind === 'jiu' ? '🥋' : x.a.kind === 'livre' ? '🏃' : (isFut ? '·' : '–');
+    const cls = 'm27-wd ' + (x.a.active ? 'on k-' + x.a.kind : (isFut ? 'fut' : (x.a.nao ? 'off nao' : 'off'))) + (isT ? ' today' : '');
+    const ic = x.a.kind === 'both' ? '⚡' : x.a.kind === 'gym' ? '🏋️' : x.a.kind === 'jiu' ? '🥋' : x.a.kind === 'livre' ? '🏃' : (isFut ? '·' : (x.a.nao ? '✗' : '–'));
     return '<button class="' + cls + '" data-a="metaDay" data-v="' + x.k + '" aria-label="' + esc(WDL[x.idx] + ' ' + dm(x.d)) + '">'
       + '<span class="wd-l">' + WD_MINI[x.idx] + '</span>'
       + '<b class="wd-n">' + x.d.getDate() + '</b>'
@@ -2106,13 +2345,17 @@ function viewMeta2027() {
     + '<div class="sp"><div class="kick">Mapa Anual 2027 · 365 dias</div><div class="xs mu" style="margin-top:2px">Toque em qualquer quadrado para registrar ou editar o dia</div></div>'
     + '<span class="chip">' + ys.active + '/365</span>'
     + '</div>'
-    + '<div class="hm-leg"><span><i class="k-gym"></i>Musc</span><span><i class="k-jiu"></i>Jiu</span><span><i class="k-both"></i>Os dois</span><span><i class="k-livre"></i>Livre</span></div>'
+    + '<div class="hm-leg"><span><i class="k-gym"></i>Musc</span><span><i class="k-jiu"></i>Jiu</span><span><i class="k-both"></i>Os dois</span><span><i class="k-livre"></i>Livre</span><span><i class="k-nao"></i>Não fui</span></div>'
     + preBlock
     + '<div class="hm-wrap">' + months2027 + '</div>'
     + '</div>';
 
   return '<main class="m27-main">' + hero + flameCard + checkin + weekCard + heatmapCard + '</main>';
 }
+
+// v6.3 · esconder da contagem da Semana quando o dia/treino está "Não fui"
+function gymHidden(key) { const a = dayActivity(key); return a.nao || a.noGym; }
+function jiuHidden(key) { const a = dayActivity(key); return a.nao || a.noJiu; }
 
 // ───────── v6.1 · Hand Grip diário (Antebraço & Pegada) — separado da Meta 2027 ─────────
 const KEY_HG = 'foco.handgrip.v1';
@@ -2333,24 +2576,14 @@ function handgripSheet() {
 
 // ───────── modelos de dia / semana ─────────
 function addGymActs(it, isToday, past, ds) {
+  // v6.3: hoje e dias passados sempre mostram o par "Fui" / "Não fui", com o estado atual selecionado.
+  // Nada marcado = "Não fui" selecionado. "Lançar cargas" continua disponível quando o "Fui" foi rápido.
   const q = it.w && ds.find(s => s.w === it.w && isQuick(s));
-  if (it.done) {
-    if (q) {
-      it.undoAct = 'undoMarkGym'; it.undoLabel = 'Desfazer';
-      it.fillAct = 'fillGym'; it.fillLabel = 'Lançar cargas';
-    }
-    return;
-  }
-  if (it.skipped || it.missed) { it.undoAct = 'undoGym'; it.undoLabel = 'Desfazer'; return; }
-  if (isToday && it.w && ORDER.includes(it.w) && !ds.some(s => ORDER.includes(s.w))) {
-    it.skipAct = 'skipGym';
-    it.skipLabel = 'Não fiz o Treino ' + WL(it.w) + ' hoje';
-    return;
-  }
-  if (past && it.w && (ORDER.includes(it.w) || it.w === 'F')) {
-    it.fuiAct = 'markGym'; it.fuiLabel = 'Fui';
-    it.missAct = 'missGym'; it.missLabel = 'Não fui';
-  }
+  it.fuiAct = null; it.missAct = null; it.skipAct = null; it.undoAct = null;
+  if (it.fut || !it.w || !(ORDER.includes(it.w) || it.w === 'F')) { if (it.done && q) { it.fillAct = 'fillGym'; it.fillLabel = 'Lançar cargas'; } return; }
+  it.fuiAct = 'markGym'; it.fuiLabel = 'Fui';
+  it.missAct = 'missGym'; it.missLabel = 'Não fui';
+  if (it.done && q) { it.fillAct = 'fillGym'; it.fillLabel = 'Lançar cargas'; }
 }
 function dayModel(d) {
   const Dd = D(), key = ymd(d), t0 = ymd(nowD()), fut = key > t0, past = key < t0, isToday = key === t0;
@@ -2381,10 +2614,9 @@ function dayModel(d) {
     if (p.k === 'jiu') {
       it.done = jiuSet.has(key);
       it.missed = !!gr.missJiu[key];
-      it.toggle = (fut || it.missed) ? null : 'jiu';
-      if (it.missed) { it.undoAct = 'undoJiu'; it.undoLabel = 'Desfazer'; }
-      else if (!it.done && isToday) { it.skipAct = 'skipJiu'; it.skipLabel = 'Não fiz o jiu hoje'; }
-      else if (!it.done && past) { it.skipAct = 'skipJiu'; it.skipLabel = 'Não fui'; }
+      // v6.3: par "Fui" / "Não fui" (nada marcado = Não fui selecionado)
+      it.toggle = null;
+      if (!fut) { it.fuiAct = 'fuiJiu'; it.fuiLabel = 'Fui'; it.missAct = 'naoFuiJiu'; it.missLabel = 'Não fui'; }
     } else if (p.k === 'gym') {
       if (p.w === 'F') {
         const m = ds.filter(s => s.w === 'F');
@@ -2407,13 +2639,37 @@ function dayModel(d) {
     if (ix >= 0) items.splice(ix, 0, it); else items.push(it);
   }
   if (used < ds.length && !items.some(i => i.kind === 'gym' && i.done && !i.opt)) items.push({ kind: 'gym', t: 'Academia · extra', s: 'Fora da janela planejada', done: true, label: 'Treino ' + ds.filter((s, i) => i >= used).map(s => WL(s.w)).join('+'), fut: false, past, key, toggle: null, extra: true });
+  // v6.3 · presença unificada com a Meta 2027
+  const mrec = typeof metaRec === 'function' ? metaRec(key) : null;
+  const dayNao = !!(mrec && mrec.nao);
+  items.forEach(it => {
+    if (it.kind === 'gym' && it.w && (ORDER.includes(it.w) || it.w === 'F')) {
+      const st = gymPresence(key, it.w);
+      it.pres = st;
+      if (st === 'fui' && !it.done) { it.done = true; it.label = it.label || 'Feito ✓'; it.quick = false; }
+      if (st === 'nao' && it.done) { it.done = false; it.label = ''; }
+      if (st === 'nao' && !fut && (dayNao || it.skipped || it.missed || past)) it.s = 'Não foi';
+      if (st === 'fui') { it.skipped = false; it.missed = false; }
+      if (st === 'nao' && (dayNao || (mrec && mrec.noGym))) { it.missed = true; }
+      if (!fut && it.fuiAct) { it.fuiAct = 'markGym'; it.missAct = 'missGym'; }
+    } else if (it.kind === 'jiu') {
+      const st = jiuPresence(key);
+      it.pres = st;
+      it.done = st === 'fui';
+      if (st === 'fui') it.missed = false;
+      else if (!fut && (dayNao || it.missed || (mrec && mrec.noJiu))) { it.missed = true; it.s = 'Não foi'; }
+      else it.missed = false;
+    } else if (it.kind === 'gym' && it.opt && !it.w && dayNao) {
+      it.done = false;
+    }
+  });
   return { d, key, items, ds, isToday, fut, past };
 }
 function weekStats(m0) {
   const Dd = D(); const a = ymd(m0), b = ymd(addD(m0, 6)); const vac = isVac(m0);
-  const gym = Dd.sessions.filter(s => s.day >= a && s.day <= b && (!vac || s.w !== 'F'));
+  const gym = Dd.sessions.filter(s => s.day >= a && s.day <= b && (!vac || s.w !== 'F') && !gymHidden(s.day));
   const forca = Dd.sessions.filter(s => s.day >= a && s.day <= b && s.w === 'F').length;
-  const jiu = Dd.jiu.filter(k => k >= a && k <= b).length; const pump = (ST.extra.pump || []).filter(k => k >= a && k <= b).length;
+  const jiu = Dd.jiu.filter(k => k >= a && k <= b && !jiuHidden(k)).length; const pump = (ST.extra.pump || []).filter(k => k >= a && k <= b).length;
   return { gym: gym.length, forca, jiu, pump, meta: metaOf(m0), jiuMeta: vac ? JIU_FERIAS : 0, vac };
 }
 function streakOf(m0) {
@@ -2453,7 +2709,7 @@ async function copyText(t) {
 }
 
 // ───────── pedaços de UI ─────────
-const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1><span class="ver">v6.2</span></div><div class="top-r">' + headerFlamePill() + '<div class="ctx">' + esc(ctx) + '</div></div></header>';
+const header = (ctx) => '<header class="top"><div class="brand"><div class="logo">F</div><h1>FOCO</h1><span class="ver">v6.3</span></div><div class="top-r">' + headerFlamePill() + '<div class="ctx">' + esc(ctx) + '</div></div></header>';
 const tabBar = () => '<nav class="tabs"><div>' + [['meta', 'Meta 27', 'flame'], ['hoje', 'Hoje', 'home'], ['treino', 'Treino', 'gym'], ['semana', 'Semana', 'cal'], ['dieta', 'Dieta', 'food'], ['evolucao', 'Evol.', 'chart']]
   .map(t => '<button data-a="tab" data-v="' + t[0] + '" class="' + (ST.tab === t[0] ? 'on' : '') + '" aria-label="' + t[1] + '">' + svg(t[2]) + t[1] + '</button>').join('') + '</div></nav>';
 const bar = (n, tot, cls) => '<div class="bar ' + (cls || '') + '"><i style="width:' + Math.min(100, tot ? Math.round(n / tot * 100) : 0) + '%"></i></div>';
@@ -2466,8 +2722,9 @@ const goalsHtml = ws => {
 function itemBtns(it) {
   const dw = it.w ? ' data-w="' + esc(it.w) + '"' : '';
   let acts = '';
-  if (it.fuiAct) acts += '<button class="btn skip okb" data-a="' + it.fuiAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.fuiLabel) + '</button>';
-  if (it.missAct) acts += '<button class="btn skip" data-a="' + it.missAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.missLabel) + '</button>';
+  const selFui = it.pres === 'fui', selNao = it.pres === 'nao';
+  if (it.fuiAct) acts += '<button class="btn skip okb' + (selFui ? ' sel-fui' : '') + '" data-a="' + it.fuiAct + '" data-v="' + it.key + '"' + dw + ' aria-pressed="' + selFui + '">' + (selFui ? '✓ ' : '') + esc(it.fuiLabel) + '</button>';
+  if (it.missAct) acts += '<button class="btn skip' + (selNao ? ' sel-nao' : '') + '" data-a="' + it.missAct + '" data-v="' + it.key + '"' + dw + ' aria-pressed="' + selNao + '">' + (selNao ? '✗ ' : '') + esc(it.missLabel) + '</button>';
   if (it.fillAct) acts += '<button class="btn skip" data-a="' + it.fillAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.fillLabel) + '</button>';
   if (it.skipAct) acts += '<button class="btn skip" data-a="' + it.skipAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.skipLabel) + '</button>';
   if (it.undoAct) acts += '<button class="btn undo" data-a="' + it.undoAct + '" data-v="' + it.key + '"' + dw + '>' + esc(it.undoLabel) + '</button>';
@@ -2479,7 +2736,9 @@ function agendaRow(it) {
   if (it.toggle) right = '<button class="btn ' + (it.done ? 'on' : '') + '" data-a="' + (it.toggle === 'jiu' ? 'jiu' : 'pump') + '" data-v="' + it.key + '">' + (it.done ? svg('check', 18) + 'Fui' : 'Fui') + '</button>';
   else if (it.kind === 'gym' && it.done) right = '<span class="st">✓ ' + esc(it.label) + '</span>';
   else if (it.kind === 'gym' && it.moved) right = '<span class="st miss faltou">adiado</span>';
-  else if ((it.kind === 'gym' || it.kind === 'jiu') && (it.skipped || it.missed)) right = '<span class="st miss faltou">faltou</span>';
+  else if ((it.kind === 'gym' || it.kind === 'jiu') && it.pres === 'fui') right = '<span class="st ok">✓ fui</span>';
+  else if ((it.kind === 'gym' || it.kind === 'jiu') && (it.skipped || it.missed)) right = '<span class="st miss faltou">✗ não fui</span>';
+  else if ((it.kind === 'gym' || it.kind === 'jiu') && it.pres === 'nao' && it.past) right = '<span class="st miss faltou">✗ não fui</span>';
   else if (it.kind === 'jiu' && it.fut) right = '<span class="xs mu">em breve</span>';
   const acts = itemBtns(it);
   const duo = (it.fuiAct && it.missAct && !it.skipAct && !it.fillAct) ? ' duo' : '';
@@ -3021,8 +3280,8 @@ const ACT = {
   startW(v) { ST.tab = 'treino'; ST.selW = v; ST.fillDay = null; render(); window.scrollTo(0, 0); },
   selW(v) { ST.selW = v; render(); },
   hideTip() { mut(d => { d.tipOff = true; }); },
-  jiu(v) { mutKeep(d => { const i = d.jiu.indexOf(v); if (i >= 0) d.jiu.splice(i, 1); else d.jiu.push(v); }); mutExtra(e => { if (D().jiu.indexOf(v) >= 0) delete e.grade.missJiu[v]; }); },
-  pump(v) { const e = JSON.parse(JSON.stringify(ST.extra)); e.pump = e.pump || []; const i = e.pump.indexOf(v); if (i >= 0) e.pump.splice(i, 1); else e.pump.push(v); saveJ(KEY_EXTRA, e); ST.extra = e; render(); },
+  jiu(v) { if ((D().jiu || []).indexOf(v) >= 0 && jiuPresence(v) === 'fui') { jiuNaoFui(v); } else { jiuFui(v); } },
+  pump(v) { if (!(ST.extra.pump || []).includes(v)) setMetaFlag(v, (x) => { delete x.nao; delete x.keptReal; delete x.noGym; }); const e = JSON.parse(JSON.stringify(ST.extra)); e.pump = e.pump || []; const i = e.pump.indexOf(v); if (i >= 0) e.pump.splice(i, 1); else e.pump.push(v); saveJ(KEY_EXTRA, e); ST.extra = e; render(); },
   wk(v) { ST.weekOff += parseInt(v, 10); ST.sumText = null; render(); },
   semSeg(v) { ST.semSeg = v; render(); window.scrollTo(0, 0); },
   skipGym(v) { doSkipGym(v); },
@@ -3030,8 +3289,10 @@ const ACT = {
   undoGym(v) { doUndoGym(v); },
   undoJiu(v) { doUndoJiu(v); },
   ics() { downloadIcs(); },
-  markGym(v, el) { doMarkGym(v, el && el.dataset.w); },
-  missGym(v, el) { doMissGym(v, el && el.dataset.w); },
+  markGym(v, el) { markGymFui(v, el && el.dataset.w); },
+  missGym(v, el) { gymNaoFui(v, el && el.dataset.w); },
+  fuiJiu(v) { jiuFui(v); },
+  naoFuiJiu(v) { jiuNaoFui(v); },
   undoMarkGym(v, el) { doUndoMarkGym(v, el && el.dataset.w); },
   fillGym(v, el) { fillGym(v, el && el.dataset.w); },
   openDay(v) { ST.dayOpen = v; render(); },
