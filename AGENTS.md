@@ -7,6 +7,7 @@ Este repositório é o app de verdade: o que está no `main` aparece no iPhone d
 3. **Os dados moram só no iPhone dele.** Não mude o nome nem o formato destas chaves:
    `foco.v1`, `foco.extra.v1`, `foco.meta2027.v1`, `foco.handgrip.v1`, `foco.dieta.v1`, `foco.corpo.v1`, `foco.quote.v1`, `foco.cfg.v1`, `foco.rest.v1`, `foco.ui.v1`, `foco_actbg` e o IndexedDB `foco`/`photos`. O endereço é dividido com outros apps dele, então nada de `localStorage.clear()`.
 4. **Teste antes de publicar.** `?d=AAAA-MM-DD` simula a data e `?tab=` abre uma aba: `hoje`, `semana`, `semana.grade`, `treino`, `meta`, `dieta`, `evolucao.geral`, `evolucao.cargas`, `evolucao.corpo`, `evolucao.barra`, `evolucao.fotos`.
+   Trocas: a lista de um treino aberto vem de `exsDe(W)`, nunca direto de `PLAN[W].ex`; a de um treino salvo vem de `exsSess(s)`. Alternativa nova entra em `ALT` e `TROCAS`, com duas fotos em `ex/`.
 5. **`sw.js` faz o app abrir sem internet.** A página vem sempre da rede quando tem sinal. Se trocar uma foto mantendo o mesmo nome, suba o nome do cache (`foco-v1` para `foco-v2`).
 6. `leituras/` é outro app. `plan.json` e `widgets/` alimentam o widget do Scriptable. Só mexa se ele pedir.
 7. No fim, suba o `VERSAO` no `index.html` e anote a mudança no topo do `CHANGES.md`.

@@ -496,6 +496,26 @@ body.actbg #fundo{opacity:1}
 .ds.vai .rl .b{stroke:var(--ok)}
 .lj{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;flex:1;gap:14px;padding:0 6px}
 
+/* panorama e trocas */
+.pc{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px 0 9px;border-radius:20px;background:rgba(255,255,255,.13);font:800 15.5px/1 var(--d);font-stretch:112%;font-variant-numeric:tabular-nums;flex:none}
+.pc svg{width:22px;height:22px;transform:rotate(-90deg)}
+.pc circle{fill:none;stroke:rgba(255,255,255,.24);stroke-width:4}.pc .b{stroke:var(--gym);stroke-linecap:round;transition:stroke-dashoffset .4s}.pc.ok .b{stroke:var(--ok)}
+.mdw{position:relative;flex:none}
+.trc{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 15px 0 11px;border-radius:20px;background:rgba(0,0,0,.78);font-weight:600;font-size:14.5px;line-height:1;color:var(--tx)}
+.trc svg{width:19px;height:19px}.trc:active{transform:scale(.97)}
+.trs{margin-top:10px}.trs .trc{position:static;background:var(--s2)}
+.cmt{display:flex;align-items:center;gap:10px;margin:12px 0 2px}.cmt .cmf{flex:1;margin:0;min-width:0}.cmt .bt{flex:none;padding:6px 14px 6px 11px;background:var(--s3)}
+.asg{display:flex;align-items:center;gap:12px}.asg b{color:var(--tx);font-weight:600}.asg .bt{flex:none;background:rgba(43,45,50,.92);padding:6px 14px 6px 11px}
+.wpan{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:44px;text-align:left}.wpan>span{flex:1;min-width:0}.wpan svg{width:17px;height:17px;color:var(--t3);flex:none}
+.pnt .num{font-size:66px;letter-spacing:-.05em}.pnt p{font-size:15px;line-height:1.38;color:var(--t2);padding-bottom:5px}.pnt p b{color:var(--tx);font-weight:600}.pnt .trk{height:10px;border-radius:5px;margin-top:16px}.pnt .trk i{border-radius:5px}
+.pnh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.pnh span{font:500 14px/1 var(--b);color:var(--t2)}
+.pnl{min-height:66px;padding:10px 14px}.pnl.ag{background:var(--s3)}
+.ulk{flex:none;text-align:right;font:800 15.5px/1.15 var(--d);font-stretch:108%;font-variant-numeric:tabular-nums}.ulk small{display:block;font:500 12px/1.3 var(--b);color:var(--t2);margin-top:2px}
+.mini.sf{display:grid;place-items:center;background:var(--s3);color:var(--t2)}.mini.sf svg{width:24px;height:24px}
+.lin .mini.sf{width:54px;height:54px;border-radius:14px;flex:none}
+.outro{align-items:flex-end}.outro .inp{height:48px;margin-top:8px;font:600 16px/1 var(--b);background:#000}.outro .bt{min-height:48px;border-radius:16px;background:var(--tx);color:#000}
+.tb small{display:block;font-size:12px;color:var(--t3);font-weight:400}
+
 /* resumo do treino salvo */
 .fim{position:fixed;inset:0;z-index:70;background:#000;overflow:auto;padding:calc(30px + var(--sat)) 20px calc(24px + var(--sab));display:flex;flex-direction:column;gap:26px;animation:some .2s both}
 .fim>*{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
@@ -503,9 +523,9 @@ body.actbg #fundo{opacity:1}
 
 #toast{position:fixed;left:50%;transform:translate(-50%,-18px);top:calc(12px + var(--sat));width:max-content;z-index:90;max-width:calc(100% - 40px);background:var(--tx);color:#000;border-radius:24px;padding:13px 20px;font-weight:600;font-size:15px;line-height:1.3;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 12px 34px rgba(0,0,0,.6)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-.hap{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.hap{position:fixed;left:0;top:0;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden}
 @media (max-width:374px){.heroi .h1{font-size:30px}.fld i{display:none}.fld input{padding:0 6px}.wsel .plate{max-width:58px}.bn input{font-size:38px}}
-@media (max-height:700px){.mf .med{max-height:22vh}.mf .h1{font-size:23px;margin-top:10px}.bn input{font-size:38px;height:46px}}
+@media (max-height:760px){.mf .med{max-height:22vh}.mf .h1{font-size:23px;margin-top:10px}.bn input{font-size:38px;height:46px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head><body>
@@ -887,6 +907,99 @@ const DEMO_CHECK = { inchworm: ['inchworm', 'bear'], mobquad: ['mobquad'], warmf
 const DEMO_BARRA = ['hang', 'escapula', 'isometria', 'negativa', 'barrafixa', 'barrafixa'];
 const imgOf = k => { const x = EXI[k]; return x && !x.noimg ? (x.img || k) : null; };
 
+// ═════════ TROCAS · o que fazer quando a máquina tá ocupada ═════════
+// id: [nome, equipamento, grupo, passos, erros, código]. Código: b barra · h halter · m máquina · p polia · c peso do corpo (só reps)
+// Fotos em ex/ (free-exercise-db, domínio público). Os ids novos começam com x_ pra carga não misturar com a do exercício original.
+const ALT = {
+  x_sup_halter: ['Supino reto com halteres', 'Halteres e banco', 'Peito · tríceps', ['Deite com um halter em cada mão na linha do peito, pés firmes no chão.', 'Empurre os dois pra cima até quase esticar os braços.', 'Desça em 2 s até os cotovelos passarem um pouco da linha do banco.'], ['Bater um halter no outro lá em cima: perde a tensão.', 'Abrir os cotovelos em 90°: fique em uns 45°.'], 'h'],
+  x_sup_maq: ['Supino na máquina', 'Máquina', 'Peito · tríceps', ['Ajuste o banco pra pegada ficar na linha do meio do peito.', 'Empurre até quase esticar os braços, com as costas no encosto.', 'Volte devagar, sem deixar as placas encostarem.'], ['Tirar os ombros do encosto no fim do movimento.'], 'm'],
+  x_sup_smith: ['Supino reto no Smith', 'Smith e banco', 'Peito · tríceps', ['Centralize o banco pra barra descer no meio do peito.', 'Gire os punhos pra destravar e desça em 2 s.', 'Empurre até quase esticar e trave no fim da série.'], ['Banco muito pra frente ou pra trás: a barra cai no pescoço ou na barriga.'], 'b'],
+  x_flexao: ['Flexão de braço', 'Peso do corpo', 'Peito · tríceps', null, null, 'c', 'flexao'],
+  x_inc_barra: ['Supino inclinado com barra', 'Barra e banco inclinado', 'Peito (parte de cima) · ombro', ['Banco a uns 30°, olhos embaixo da barra.', 'Desça controlando até a parte de cima do peito.', 'Empurre em linha reta, sem tirar o quadril do banco.'], ['Banco alto demais: vira desenvolvimento e cansa o ombro.'], 'b'],
+  x_inc_smith: ['Supino inclinado no Smith', 'Smith e banco inclinado', 'Peito (parte de cima) · ombro', ['Banco a uns 30°, com a barra descendo na parte de cima do peito.', 'Destrave girando os punhos e desça em 2 s.', 'Empurre até quase esticar os braços.'], ['Barra na linha do pescoço: ajuste o banco antes de carregar.'], 'b'],
+  x_cross_baixo: ['Crossover de baixo pra cima', 'Polias baixas', 'Peito (parte de cima)', ['Polias embaixo, um pé à frente e tronco firme.', 'Suba as mãos em arco até a altura do queixo, juntando na frente.', 'Volte devagar até sentir o peito alongar.'], ['Dobrar e esticar o cotovelo: o ângulo fica fixo.'], 'p'],
+  x_cruc_inc: ['Crucifixo inclinado com halteres', 'Halteres e banco inclinado', 'Peito (parte de cima)', ['Banco a uns 30°, halteres acima do peito, cotovelos levemente dobrados.', 'Abra os braços em arco até a linha do peito.', 'Feche pelo mesmo caminho, como um abraço.'], ['Descer demais com carga alta: força o ombro.'], 'h'],
+  x_crossover: ['Crossover na polia', 'Polias altas', 'Peito', ['Polias no alto, um pé à frente, tronco um pouco inclinado.', 'Traga as mãos em arco até se encontrarem na frente do quadril.', 'Volte devagar até sentir o peito alongar.'], ['Usar o peso do corpo pra empurrar: a carga tá alta demais.'], 'p'],
+  x_crucifixo: ['Crucifixo com halteres', 'Halteres e banco', 'Peito', ['Deitado, halteres acima do peito, cotovelos levemente dobrados.', 'Abra os braços em arco até a linha do banco.', 'Feche pelo mesmo caminho, apertando o peito.'], ['Dobrar muito o cotovelo: vira supino.'], 'h'],
+  x_des_halter: ['Desenvolvimento com halteres', 'Halteres e banco', 'Ombro · tríceps', ['Sentado com encosto, halteres na altura das orelhas.', 'Empurre pra cima até quase esticar os braços.', 'Desça em 2 s até a linha das orelhas.'], ['Arquear a lombar: aperte o abdômen ou baixe a carga.'], 'h'],
+  desenv: ['Desenvolvimento na máquina', 'Máquina', 'Ombro · tríceps', null, null, 'm', 'desenv'],
+  x_des_smith: ['Desenvolvimento no Smith', 'Smith e banco', 'Ombro · tríceps', ['Banco com encosto quase reto, barra descendo na frente do rosto.', 'Destrave e desça até a altura do queixo.', 'Empurre até quase esticar os braços.'], ['Descer atrás da cabeça no Smith: a barra não acompanha o ombro.'], 'b'],
+  x_arnold: ['Arnold press', 'Halteres e banco', 'Ombro · tríceps', ['Comece com os halteres na frente do rosto, palmas viradas pra você.', 'Suba girando as palmas pra frente.', 'Desça girando de volta até a posição inicial.'], ['Girar com pressa: o giro acompanha a subida inteira.'], 'h'],
+  elevlatpolia: ['Elevação lateral na polia', 'Polia baixa', 'Ombro (lateral)', null, null, 'p', 'elevlatpolia'],
+  x_elev_pe: ['Elevação lateral em pé', 'Halteres leves', 'Ombro (lateral)', ['Em pé, halteres ao lado do corpo, cotovelos levemente dobrados.', 'Suba os braços pro lado até a linha dos ombros.', 'Desça em 2 a 3 s, sem deixar cair.'], ['Balançar o tronco pra subir: baixe a carga.'], 'h'],
+  x_militar: ['Desenvolvimento militar em pé', 'Barra', 'Ombro · tríceps', ['Barra na frente dos ombros, pés na largura do quadril, abdômen firme.', 'Empurre pra cima passando perto do rosto.', 'Desça controlando até a clavícula.'], ['Jogar o quadril pra frente: aperte glúteo e abdômen.'], 'b'],
+  x_fra_polia: ['Tríceps francês na polia', 'Polia com corda', 'Tríceps', ['Corda atrás da cabeça, cotovelos apontando pra frente e pra cima.', 'Estique os braços sem mexer os cotovelos.', 'Volte devagar até sentir o tríceps alongar.'], ['Abrir os cotovelos: mantenha perto da cabeça.'], 'p'],
+  x_testa: ['Tríceps testa com barra W', 'Barra W e banco', 'Tríceps', ['Deitado, barra acima do peito com os braços esticados.', 'Dobre só os cotovelos e desça a barra até perto da testa.', 'Estique de volta sem mexer o ombro.'], ['Abrir os cotovelos ou mexer o braço todo.'], 'b'],
+  x_coice: ['Tríceps coice com halter', 'Halter e banco', 'Tríceps', ['Apoie uma mão no banco, tronco inclinado, cotovelo colado no corpo.', 'Estique o braço pra trás até travar.', 'Volte devagar até 90°.'], ['Baixar o cotovelo durante a série.'], 'h'],
+  x_banco_dip: ['Mergulho no banco', 'Banco', 'Tríceps', ['Mãos na beira do banco, pernas esticadas à frente.', 'Desça dobrando os cotovelos até uns 90°.', 'Suba empurrando com as palmas.'], ['Descer demais: força a frente do ombro.'], 'c'],
+  x_tri_maq: ['Tríceps na máquina', 'Máquina', 'Tríceps', ['Ajuste o banco pros cotovelos ficarem na linha do apoio.', 'Estique os braços até o fim.', 'Volte devagar, sem soltar as placas.'], ['Ajudar com o tronco.'], 'm'],
+  x_dip: ['Mergulho livre nas paralelas', 'Barras paralelas', 'Tríceps · peito', ['Suba nas paralelas com os braços esticados e o tronco reto.', 'Desça até os cotovelos chegarem a uns 90°.', 'Empurre de volta sem balançar.'], ['Descer rápido ou abrir os cotovelos.'], 'c', 'paralela'],
+  x_sup_fechado: ['Supino fechado', 'Barra e banco', 'Tríceps · peito', ['Pegada na largura dos ombros, não mais fechada que isso.', 'Desça a barra até a parte de baixo do peito, cotovelos perto do corpo.', 'Empurre até esticar os braços.'], ['Pegada fechada demais: força o punho.'], 'b'],
+  x_agach_smith: ['Agachamento no Smith', 'Smith', 'Pernas · glúteos', ['Barra nas costas, pés um pouco à frente do corpo.', 'Destrave e desça até a coxa ficar paralela ao chão.', 'Suba empurrando o chão com o pé inteiro.'], ['Pés bem embaixo da barra: joga o joelho muito pra frente.'], 'b'],
+  x_goblet: ['Agachamento goblet', 'Halter ou kettlebell', 'Pernas · glúteos', ['Segure o halter junto do peito, pés na largura dos ombros.', 'Desça com o tronco reto até os cotovelos passarem entre os joelhos.', 'Suba sem jogar o quadril pra trás.'], ['Soltar o halter do peito: o tronco cai pra frente.'], 'h'],
+  x_agach_frontal: ['Agachamento frontal', 'Barra', 'Pernas · tronco', null, null, 'b', 'frontsquat'],
+  x_bulgaro: ['Agachamento búlgaro com halteres', 'Halteres e banco', 'Pernas · glúteos', null, null, 'h', 'bulgaro'],
+  x_passada: ['Passada com halteres', 'Halteres', 'Pernas · glúteos', ['Dê um passo à frente e desça até os dois joelhos chegarem a uns 90°.', 'Empurre com o pé da frente e volte.', 'Faça todas as reps de uma perna ou vá alternando.'], ['Passo curto demais: o joelho passa muito do pé.'], 'h'],
+  x_step: ['Subida no banco com halteres', 'Banco e halteres', 'Pernas · glúteos', ['Pé inteiro em cima do banco.', 'Suba só com a perna de cima, sem impulso da de baixo.', 'Desça devagar e repita.'], ['Empurrar com a perna que tá no chão.'], 'h'],
+  x_mesa_flexora: ['Mesa flexora', 'Máquina', 'Posterior de coxa', ['Deite com os joelhos logo depois da beira da mesa e o rolo acima do calcanhar.', 'Dobre os joelhos levando o rolo até perto do glúteo.', 'Volte em 2 a 3 s.'], ['Levantar o quadril da mesa.'], 'm'],
+  x_flexora_pe: ['Flexora em pé', 'Máquina', 'Posterior de coxa', ['Apoie o tronco e prenda o rolo acima do calcanhar.', 'Dobre o joelho até o fim, uma perna de cada vez.', 'Volte devagar.'], ['Balançar o quadril pra ajudar.'], 'm'],
+  x_stiff: ['Stiff com barra', 'Barra', 'Posterior de coxa · lombar', ['Em pé, joelhos levemente dobrados e parados.', 'Leve o quadril pra trás e desça a barra rente às pernas.', 'Suba apertando o glúteo, com a coluna reta.'], ['Arredondar as costas: pare onde a coluna ainda fica reta.'], 'b'],
+  x_stiff_halter: ['Stiff com halteres', 'Halteres', 'Posterior de coxa · lombar', ['Em pé, halteres na frente das coxas, joelhos levemente dobrados.', 'Leve o quadril pra trás e desça os halteres rente às pernas.', 'Suba apertando o glúteo, com a coluna reta.'], ['Arredondar as costas pra descer mais.'], 'h'],
+  x_adut_polia: ['Adução na polia', 'Polia baixa com tornozeleira', 'Parte interna da coxa', ['Tornozeleira na perna do lado da polia, segure no apoio.', 'Cruze essa perna na frente da outra.', 'Volte devagar, sem deixar o peso puxar.'], ['Girar o quadril pra ajudar.'], 'p'],
+  x_sumo_halter: ['Agachamento sumô com halter', 'Halter', 'Parte interna da coxa · glúteos', ['Pés bem abertos, pontas pra fora, halter entre as pernas.', 'Desça com o tronco reto, joelhos na direção dos pés.', 'Suba apertando a parte interna da coxa.'], ['Deixar o joelho cair pra dentro.'], 'h'],
+  x_pant_sent: ['Panturrilha sentado', 'Máquina', 'Panturrilha', ['Ponta do pé no apoio e o rolo em cima dos joelhos.', 'Desça o calcanhar até alongar.', 'Suba e segure 1 a 2 s no topo.'], ['Quicar embaixo.'], 'm'],
+  x_pant_leg: ['Panturrilha no leg press', 'Leg press', 'Panturrilha', ['Só a ponta dos pés na plataforma, joelhos quase esticados.', 'Deixe a plataforma alongar a panturrilha.', 'Empurre com a ponta do pé e segure 1 s.'], ['Destravar antes de firmar os pés.'], 'm'],
+  x_pant_halter: ['Panturrilha em pé com halteres', 'Halteres e um degrau', 'Panturrilha', ['Ponta do pé no degrau, halteres ao lado do corpo.', 'Desça o calcanhar abaixo do degrau.', 'Suba o máximo e segure 1 a 2 s.'], ['Dobrar os joelhos pra ajudar.'], 'h'],
+  x_pant_smith: ['Panturrilha no Smith', 'Smith e um degrau', 'Panturrilha', ['Barra nas costas, ponta dos pés num degrau ou anilha.', 'Desça o calcanhar até alongar.', 'Suba o máximo e segure 1 a 2 s.'], ['Fazer rápido e curto.'], 'b'],
+  x_abs_polia: ['Abdominal na polia', 'Polia alta com corda', 'Abdômen', ['De joelhos, corda ao lado da cabeça.', 'Enrole o tronco levando os cotovelos na direção das coxas.', 'Volte devagar, sem sentar no calcanhar.'], ['Puxar com os braços: quem dobra é a barriga.'], 'p'],
+  x_abs_solo: ['Abdominal no solo', 'Colchonete', 'Abdômen', ['Deitado, joelhos dobrados, mãos ao lado da cabeça.', 'Tire as escápulas do chão soltando o ar.', 'Volte devagar, sem relaxar no chão.'], ['Puxar o pescoço com as mãos.'], 'c'],
+  x_abs_pernas: ['Elevação de pernas', 'Barra fixa ou apoio', 'Abdômen', ['Pendurado ou no apoio, corpo parado.', 'Suba os joelhos ou as pernas até a linha do quadril.', 'Desça devagar, sem balançar.'], ['Pegar impulso no balanço.'], 'c'],
+  x_pux_triang: ['Puxada com triângulo', 'Polia alta com triângulo', 'Costas · bíceps', ['Sente, trave as coxas e segure o triângulo.', 'Puxe até a parte de cima do peito, cotovelos rente ao corpo.', 'Volte em 2 s até esticar os braços.'], ['Deitar o tronco pra puxar.'], 'p'],
+  x_pux_supin: ['Puxada supinada', 'Polia alta', 'Costas · bíceps', ['Palmas viradas pra você, mãos na largura dos ombros.', 'Puxe a barra até o alto do peito.', 'Volte devagar até esticar os braços.'], ['Puxar só com o bíceps: comece pelas escápulas.'], 'p'],
+  x_barrafixa: ['Barra fixa', 'Barra fixa', 'Costas · bíceps', null, null, 'c', 'barrafixa'],
+  x_pulldown: ['Pulldown com braço reto', 'Polia alta', 'Costas (dorsais)', ['Em pé, tronco um pouco inclinado, braços quase esticados.', 'Leve a barra em arco até as coxas.', 'Volte devagar até a linha dos olhos.'], ['Dobrar os cotovelos: vira tríceps.'], 'p'],
+  x_rem_halter: ['Remada unilateral com halter', 'Halter e banco', 'Costas · bíceps', null, null, 'h', 'remadahalter'],
+  x_rem_cavalinho: ['Remada cavalinho', 'Barra T', 'Costas (meio)', ['Tronco inclinado, joelhos levemente dobrados, coluna reta.', 'Puxe a pegada até a barriga, juntando as escápulas.', 'Desça até esticar os braços.'], ['Levantar o tronco a cada puxada.'], 'b'],
+  x_rem_smith: ['Remada curvada no Smith', 'Smith', 'Costas (meio)', ['Tronco inclinado, barra na linha dos joelhos.', 'Puxe até a barriga, cotovelos perto do corpo.', 'Desça controlando.'], ['Ficar reto demais: sai das costas e vai pro trapézio.'], 'b'],
+  x_rem_alta_polia: ['Remada alta na polia, de joelhos', 'Polia alta', 'Costas (parte de cima)', ['De joelhos de frente pra polia alta, braços esticados.', 'Puxe com os cotovelos abertos até perto do peito.', 'Volte devagar.'], ['Jogar o corpo pra trás.'], 'p'],
+  x_rem_banco: ['Remada com apoio no banco', 'Halteres e banco inclinado', 'Costas (meio)', ['Peito apoiado no banco inclinado, halteres pendurados.', 'Puxe os cotovelos pra trás, juntando as escápulas.', 'Desça até esticar os braços.'], ['Tirar o peito do banco.'], 'h'],
+  x_rem_2halteres: ['Remada curvada com halteres', 'Halteres', 'Costas · bíceps', ['Tronco inclinado, coluna reta, halteres embaixo dos ombros.', 'Puxe até a lateral da barriga.', 'Desça em 2 s.'], ['Arredondar as costas.'], 'h'],
+  x_hiper: ['Extensão no banco romano', 'Banco romano', 'Lombar · glúteos', null, null, 'c', 'lombar'],
+  x_superman: ['Superman', 'Colchonete', 'Lombar · glúteos', ['Deitado de barriga pra baixo, braços à frente.', 'Suba peito e pernas juntos, uns 10 cm.', 'Segure 2 s e desça.'], ['Jogar a cabeça pra trás.'], 'c'],
+  x_rosca_direta: ['Rosca direta com barra', 'Barra', 'Bíceps', ['Em pé, barra na largura dos ombros, cotovelos colados.', 'Suba até contrair o bíceps.', 'Desça em 2 a 3 s até esticar.'], ['Balançar o tronco.'], 'b'],
+  x_rosca_alt: ['Rosca alternada com halteres', 'Halteres', 'Bíceps', ['Halteres ao lado do corpo, palmas pra dentro.', 'Suba um braço girando a palma pra cima.', 'Desça devagar e troque o braço.'], ['Levar o cotovelo pra frente.'], 'h'],
+  x_scott: ['Rosca Scott', 'Banco Scott', 'Bíceps', ['Axilas na beira do apoio, braços colados.', 'Suba até a mão chegar perto do queixo.', 'Desça até quase esticar, sem travar.'], ['Soltar o peso embaixo: força o cotovelo.'], 'b'],
+  x_martelo: ['Rosca martelo', 'Halteres', 'Bíceps · antebraço', ['Halteres com as palmas viradas pra dentro.', 'Suba sem girar o punho.', 'Desça em 2 s.'], ['Balançar o ombro.'], 'h'],
+  x_rosca_corda: ['Rosca martelo na polia', 'Polia baixa com corda', 'Bíceps · antebraço', ['Corda na polia baixa, cotovelos colados.', 'Suba mantendo as palmas viradas uma pra outra.', 'Desça até esticar os braços.'], ['Afastar os cotovelos do corpo.'], 'p'],
+  x_conc: ['Rosca concentrada', 'Halter', 'Bíceps', ['Sentado, cotovelo apoiado na parte interna da coxa.', 'Suba o halter até o ombro.', 'Desça devagar até esticar.'], ['Empurrar com a perna.'], 'h'],
+  x_rosca_inc: ['Rosca inclinada com halteres', 'Halteres e banco inclinado', 'Bíceps', ['Banco a uns 45°, braços pendurados atrás da linha do corpo.', 'Suba sem trazer o cotovelo pra frente.', 'Desça até alongar o bíceps.'], ['Carga alta demais: aqui quem manda é o alongamento.'], 'h'],
+  x_punho: ['Rosca de punho', 'Barra e banco', 'Antebraço', ['Antebraços apoiados no banco, palmas pra cima, punhos pra fora.', 'Deixe a barra descer até a ponta dos dedos.', 'Suba fechando a mão e dobrando o punho.'], ['Levantar o antebraço do banco.'], 'b'],
+  x_punho_inv: ['Rosca de punho inversa', 'Barra e banco', 'Antebraço', ['Antebraços apoiados no banco, palmas pra baixo.', 'Desça o punho devagar.', 'Suba as costas da mão o máximo que der.'], ['Carga alta demais: comece bem leve.'], 'b'],
+  x_rosca_inv: ['Rosca inversa', 'Barra', 'Antebraço · bíceps', ['Em pé, pegada com as palmas pra baixo.', 'Suba com os cotovelos colados.', 'Desça em 2 a 3 s.'], ['Dobrar o punho pra trás.'], 'b'],
+  x_terra: ['Levantamento terra', 'Barra', 'Posterior · costas', ['Barra em cima do meio do pé, mãos logo fora das pernas.', 'Coluna reta, peito aberto, e empurre o chão.', 'Trave o quadril em cima e desça a barra rente às pernas.'], ['Arredondar a lombar ou puxar no tranco.'], 'b'],
+  x_barra_elast: ['Barra fixa com elástico', 'Barra fixa e elástico', 'Costas · bíceps', ['Prenda o elástico na barra e apoie o pé ou o joelho nele.', 'Puxe até o queixo passar da barra.', 'Desça em 2 a 3 s.'], ['Subir no balanço do elástico.'], 'c'],
+  x_flexao_inc: ['Flexão com as mãos no alto', 'Cama, banco ou mesa', 'Peito', ['Mãos num apoio firme, corpo reto.', 'Desça o peito até o apoio.', 'Empurre até esticar os braços.'], ['Deixar o quadril cair.'], 'c'],
+  x_flexao_fech: ['Flexão fechada', 'Peso do corpo', 'Tríceps · peito', ['Mãos embaixo do peito, mais fechadas que os ombros.', 'Desça com os cotovelos rente ao corpo.', 'Empurre até esticar os braços.'], ['Abrir os cotovelos.'], 'c'],
+  x_flexao_decl: ['Flexão com os pés no alto', 'Cama ou cadeira', 'Peito · ombro', ['Pés numa cama ou cadeira firme, corpo reto.', 'Desça o rosto na direção do chão.', 'Empurre até esticar os braços.'], ['Arquear a lombar.'], 'c'],
+  x_agach_corpo: ['Agachamento sem peso', 'Peso do corpo', 'Pernas · glúteos', ['Pés na largura dos ombros, braços à frente.', 'Desça até a coxa ficar paralela ao chão.', 'Suba apertando o glúteo.'], ['Tirar o calcanhar do chão.'], 'c'],
+  x_passada_corpo: ['Passada sem peso', 'Peso do corpo', 'Pernas · glúteos', ['Dê um passo à frente e desça os dois joelhos a uns 90°.', 'Empurre com o pé da frente.', 'Alterne as pernas.'], ['Bater o joelho de trás no chão.'], 'c'],
+  x_rem_invertida: ['Remada invertida', 'Barra baixa ou mesa firme', 'Costas · bíceps', ['Embaixo da barra ou da mesa, corpo reto e calcanhares no chão.', 'Puxe o peito até a barra.', 'Desça devagar até esticar os braços.'], ['Deixar o quadril cair.'], 'c'],
+};
+// Vaga do plano → o que entra no lugar, do mais parecido pro menos
+const TROCAS = {
+  supino: ['x_sup_halter', 'x_sup_maq', 'x_sup_smith', 'x_flexao'], desenv_inc_barra: ['x_des_halter', 'desenv', 'x_des_smith', 'x_arnold'], frances: ['x_fra_polia', 'x_testa', 'x_coice', 'x_banco_dip'],
+  inclinado: ['x_inc_barra', 'x_inc_smith', 'x_cruc_inc', 'x_cross_baixo'], elevlat_flex: ['elevlatpolia', 'x_elev_pe'], elevlat_neutra: ['elevlatpolia', 'x_elev_pe'], elevlat: ['x_elev_pe', 'elevlatpolia'],
+  polia: ['x_tri_maq', 'x_coice', 'x_testa', 'x_banco_dip'], voador: ['x_crossover', 'x_crucifixo', 'x_sup_maq', 'x_flexao'], desenv_nuca_barra: ['x_militar', 'x_des_halter', 'desenv', 'x_des_smith'], paralela: ['x_dip', 'x_banco_dip', 'x_sup_fechado', 'x_tri_maq'],
+  agach: ['x_agach_smith', 'x_goblet', 'x_bulgaro', 'x_agach_frontal'], squat: ['x_agach_smith', 'x_goblet', 'x_passada', 'x_bulgaro'], legpress: ['x_goblet', 'x_passada', 'x_step', 'x_bulgaro'], flexora: ['x_mesa_flexora', 'x_flexora_pe', 'x_stiff_halter', 'x_stiff'],
+  virilha: ['x_adut_polia', 'x_sumo_halter'], extensora: ['x_goblet', 'x_passada', 'x_step'], panturrilha: ['x_pant_sent', 'x_pant_leg', 'x_pant_smith', 'x_pant_halter'], abs: ['x_abs_polia', 'x_abs_pernas', 'x_abs_solo'],
+  puxfrontal: ['x_pux_triang', 'x_pux_supin', 'x_barrafixa', 'x_pulldown'], puxbaixa: ['x_rem_halter', 'x_rem_cavalinho', 'x_rem_banco', 'x_rem_smith'], highrow: ['x_rem_alta_polia', 'x_rem_banco', 'x_rem_halter', 'x_pux_triang'], remadamaq: ['x_rem_banco', 'x_rem_cavalinho', 'x_rem_halter'],
+  remadacurv: ['x_rem_2halteres', 'x_rem_smith', 'x_rem_cavalinho'], lombar: ['x_hiper', 'x_stiff', 'x_superman'], bicepsw: ['x_rosca_direta', 'x_scott', 'x_rosca_alt', 'x_martelo'], bicepspolia: ['x_rosca_corda', 'x_rosca_alt', 'x_martelo', 'x_rosca_direta'], bicepsmaq: ['x_scott', 'x_conc', 'x_rosca_inc', 'x_martelo'], finger: ['x_punho', 'x_punho_inv', 'x_rosca_inv'],
+  agach_f: ['x_agach_smith', 'x_agach_frontal', 'x_goblet'], trapbar_f: ['x_terra', 'x_stiff'], supino_f: ['x_sup_smith', 'x_sup_halter', 'x_sup_maq'], barrafixa_f: ['x_barra_elast', 'x_pux_supin', 'x_pux_triang'], bulgaro_f: ['x_passada', 'x_step'],
+  flexao_v: ['x_flexao_inc', 'x_flexao_fech'], bulgaro_v: ['x_passada_corpo', 'x_agach_corpo'], remada_v: ['x_rem_invertida', 'x_superman'], pike_v: ['x_flexao_decl'], barra_v: ['x_rem_invertida', 'x_superman'], prancha_v: ['x_abs_solo'],
+};
+// Entram na mesma biblioteca do "Como fazer"
+Object.keys(ALT).forEach(id => { const a = ALT[id]; DEMO_OF[id] = a[3] ? id : a[6]; if (a[3]) EXI[id] = { n: a[0], g: a[2], eq: a[1], steps: a[3], erros: a[4], img: a[6] || id }; });
+
 // ═════════ CONTEÚDO · frases, fotos, cardápio da lanchonete ═════════
 
 const NOTION = {
@@ -1064,7 +1177,7 @@ const corpoNorm = c => { c = c && typeof c === 'object' ? c : {}; return Object.
 const dietaNorm = x => { x = x && typeof x === 'object' ? x : {}; return Object.assign({}, x, { days: x.days && typeof x.days === 'object' ? x.days : {} }); };
 const metaNorm = m => { m = m && typeof m === 'object' ? m : {}; if (!m.days || typeof m.days !== 'object') m.days = {}; return m; };
 const hgNorm = h => { h = h && typeof h === 'object' ? h : {}; const lv = parseInt(h.level, 10); return { level: lv >= 1 && lv <= 5 ? lv : 1, days: h.days && typeof h.days === 'object' ? h.days : {} }; };
-const CFG0 = { autoRest: true, sound: true, wake: true, travel: null, backup: null, bkSnooze: null, news: null, home: 'hoje' };
+const CFG0 = { autoRest: true, sound: true, wake: true, travel: null, backup: null, bkSnooze: null, news: null, home: 'hoje', ilha: false, ilhaVolta: false };
 
 // ───────── estado da tela ─────────
 const ST = {
@@ -1100,6 +1213,12 @@ function setCfg(k, v, quiet) { ST.cfg = Object.assign({}, ST.cfg, { [k]: v }); s
 
 // ───────── cargas: histórico e sugestão ─────────
 const EXBY = {}; Object.keys(PLAN).forEach(W => PLAN[W].ex.forEach(e => { EXBY[e.id] = e; }));
+// Alternativas (quando a máquina tá ocupada) também têm histórico próprio. As do treino de Força levam _f pra não misturar as cargas.
+const EQ_ALT = { b: 'barra', h: 'db', m: 'maq', p: 'polia', c: 'peso' };
+Object.keys(ALT).forEach(id => { const a = ALT[id]; if (!EXBY[id]) EXBY[id] = { id, n: a[0], g: a[2].split(' · ')[0], s: 3, r: '10–12', lo: 10, hi: 12, kg: null, rest: 60, eq: EQ_ALT[a[5]], ref: [], alt: true, mode: a[5] === 'c' ? 'corpo' : undefined }; });
+PLAN.F.ex.forEach(e => (TROCAS[e.id] || []).forEach(id => { EXBY[id + '_f'] = Object.assign({}, EXBY[id], { id: id + '_f', n: EXBY[id].n + ' (força)' }); DEMO_OF[id + '_f'] = DEMO_OF[id]; }));
+// Dados de um exercício pelo id: do plano, das alternativas, de um treino antigo ou digitado por ele
+const exInfo = id => EXBY[id] || { id, n: (ST.extra.nomes || {})[id] || (EXI[id] ? EXI[id].n : /^u_/.test(id) ? cap1(id.replace(/^u_|_f$/g, '').replace(/_/g, ' ')) : id), g: '', s: 3, r: '10–12', lo: 10, hi: 12, kg: null, rest: 60, eq: 'maq', ref: [], alt: true };
 const NOME_CURTO = { elevlat_flex: 'Elevação lateral flexionada', elevlat_neutra: 'Elevação lateral neutra', elevlat: 'Elevação lateral sentada', desenv_inc_barra: 'Desenvolvimento inclinado', desenv_nuca_barra: 'Desenvolvimento na nuca', trapbar_f: 'Terra com trap bar', bicepsw: 'Bíceps barra W' };
 const curto = e => NOME_CURTO[e.id] || e.n.split(' (')[0];
 const incOf = e => e.eq === 'db' ? ((e.kg != null && e.kg < 5) ? 1 : 2) : ((e.kg != null && e.kg < 10) ? 1 : 2.5);
@@ -1172,7 +1291,7 @@ function sugOf(e, S, t0) {
   const staleTxt = age == null ? 'Registro sem data' : 'Último registro há ' + age + ' dias';
   const ses = sessWith(e.id, S).slice(-2), topo = e.hi ?? e.lo ?? e.ph ?? 10;
   if (!ses.length) {
-    if (e.kg == null && !(e.ref && e.ref.length)) return Object.assign(base, { k: 'new', kg: null, reps: topo, txt: 'Sem histórico: defina a carga no 1º treino. Depois sobe de ' + fk(inc) + ' em ' + fk(inc) + ' kg.' });
+    if (e.kg == null && !(e.ref && e.ref.length)) return Object.assign(base, { k: 'new', kg: null, reps: topo, txt: e.vaga ? 'Acha a carga na 1ª série, começando leve, e anota. Se um dia usar de novo, o app lembra.' : 'Sem histórico: defina a carga no 1º treino. Depois sobe de ' + fk(inc) + ' em ' + fk(inc) + ' kg.' });
     const kg = stale ? startKg(e, last.kg) : last.kg;
     return Object.assign(base, { k: stale ? 'reav' : 'base', kg, reps: topo, txt: stale ? staleTxt + ': volte com ~' + fk(kg) + ' kg' + aj + ' e reavalie pelas reps.' : 'Comece com ' + fk(kg) + ' kg' + aj + '.' });
   }
@@ -1506,6 +1625,9 @@ function horaDe(s) { const p = String(s || '').split(' · '); return /^\d{1,2}h/
 
 // No resumo o nome vai igual ao do Notion; só encurta quando dois exercícios do treino teriam o mesmo nome
 const nomeResumo = (W, e) => { const b = x => x.n.split(' (')[0]; return PLAN[W].ex.filter(x => b(x) === b(e)).length > 1 ? curto(e) : b(e); };
+const cargasTxt = s => PLAN[s.w] ? exsSess(s).map(e => nomeResumo(s.w, e) + ' ' + (e.mode === 'corpo' ? '' : kgRange(s.ex[e.id]) + 'kg×') + repsTxt(s.ex[e.id])) : [];
+// Um treino em uma linha (vira o título da página quando compartilha com o Notion)
+function treinoTxt(s) { const v = volOf(s), c = cargasTxt(s), b = s.barra; return dmY(pd(s.day)) + ' · ' + TR(s.w) + [s.dur ? s.dur + ' min' : '', setsOf(s) ? pl(setsOf(s), 'série', 'séries') : '', v ? fint(v) + ' kg no total' : '', s.cardio ? 'com escada' : ''].filter(Boolean).map(x => ' · ' + x).join('') + (c.length ? ' · ' + c.join('; ') : '') + (b ? '; Barra (' + (BARRA[b.stage] || { n: 'livre' }).n.toLowerCase() + ') ' + b.vals.join('·') : ''); }
 function weekSummaryText(m0) {
   const end = addD(m0, 6), t0 = today(), ws = weekStats(m0), idx = weekIdx(m0), ph = phaseWeek(m0), L = [];
   L.push('FOCO · ' + (idx >= 0 && idx <= 10 ? 'S' + idx + ' · ' : '') + dm(m0) + ' a ' + dm(end) + (ph ? ' · Fase ' + ph.id + ' ' + ph.short : '') + (ws.trip ? ' · viagem' : ''));
@@ -1520,7 +1642,7 @@ function weekSummaryText(m0) {
       parts.push(TR(it.w) + ' ' + (it.done ? '✅' : it.moved ? 'adiado pra ' + niceDay(it.moved) : it.missed ? 'faltou' : it.past ? '❌' : '·'));
     });
     if (M.A.livre) parts.push(M.A.livreLabel + ' ✅');
-    M.ds.forEach(s => { const lifts = PLAN[s.w] ? PLAN[s.w].ex.filter(e => s.ex && s.ex[e.id]).map(e => nomeResumo(s.w, e) + ' ' + (e.mode === 'corpo' ? '' : kgRange(s.ex[e.id]) + 'kg×') + repsTxt(s.ex[e.id])) : []; parts.push('[' + WL(s.w) + (s.dur ? ' ' + s.dur + 'min' : '') + (lifts.length ? ': ' + lifts.join('; ') : '') + ']'); });
+    M.ds.forEach(s => { const lifts = cargasTxt(s); parts.push('[' + WL(s.w) + (s.dur ? ' ' + s.dur + 'min' : '') + (lifts.length ? ': ' + lifts.join('; ') : '') + ']'); });
     L.push(WD[i] + ' ' + dm(d) + ': ' + (parts.length ? parts.join(' · ') : 'descanso'));
   }
   const c = (ST.corpo.log || {})[ymd(m0)]; if (c && (c.peso != null || c.cint != null)) L.push('Medidas: ' + [c.peso != null ? 'peso ' + fk(c.peso) + ' kg' : '', c.cint != null ? 'cintura ' + fk(c.cint) + ' cm' : ''].filter(Boolean).join(' · '));
@@ -1588,6 +1710,7 @@ function draftOf(W) { // cria se não existir
 }
 // Abriu o treino e não marcou nada: não fica treino aberto à toa
 const rascVazio = dr => !dr || !(Object.values(dr.sets || {}).some(L => Array.isArray(L) && L.some(r => r && (r.done || r.kg !== '' || r.reps !== ''))) || Object.values(dr.checks || {}).some(Boolean) || (dr.barra || []).some(r => r && (r.done || r.v !== '')));
+const temTroca = dr => !!dr && (Object.keys(dr.troca || {}).length > 0 || Array.isArray(dr.ordem));
 function editDraft(W, fn, quiet) { fn(draftOf(W)); saveJ(KEY, ST.data); if (!quiet) render(); }
 function rowOf(dr, id, i) { const a = dr.sets[id] = dr.sets[id] || []; while (a.length <= i) a.push({ kg: '', reps: '', done: false }); return a[i] = a[i] || { kg: '', reps: '', done: false }; }
 function browOf(dr, i) { while (dr.barra.length <= i) dr.barra.push({ v: '', done: false }); return dr.barra[i] = dr.barra[i] || { v: '', done: false }; }
@@ -1610,13 +1733,85 @@ function resumeDraft(W) {
   editDraft(W, x => { x.pausedMs = pausedAcc(x) + Math.max(0, Date.now() - x.pausedAt); x.pausedAt = null; });
 }
 const ilhaSecs = () => { const l = restLeft(); return l > 0 ? l : ST.restHeld > 0 ? ST.restHeld : 90; };
-const ilhaUrl = s => 'shortcuts://run-shortcut?name=FOCO%20Descanso&input=text&text=' + Math.max(1, Math.round(s));
+// Dynamic Island: quem mostra é o timer do iPhone, ligado pelo atalho "FOCO Descanso". Com ilhaVolta, o iPhone reabre o FOCO quando o atalho termina.
+const ilhaUrl = (s, volta) => { const v = volta != null ? volta : ST.cfg.ilhaVolta, q = 'run-shortcut?name=FOCO%20Descanso&input=text&text=' + Math.max(1, Math.round(s)); return v ? 'shortcuts://x-callback-url/' + q + '&x-success=' + encodeURIComponent('webapp://' + location.host + location.pathname) : 'shortcuts://' + q; };
+let ilhaPend = 0; // segundos do descanso que acabou de começar por causa de uma série marcada
+
+// ───────── trocas e ordem deste treino ─────────
+// dr.troca[vaga] = [{ id, n }]: quem ocupa a vaga do plano e em quantas séries. dr.ordem = ordem dos blocos quando ele deixa um pra depois.
+const POR_LADO = { x_passada: 'perna', x_step: 'perna', x_bulgaro: 'perna', x_flexora_pe: 'perna', x_adut_polia: 'perna', x_passada_corpo: 'perna', x_coice: 'braço', x_conc: 'braço', x_rem_halter: 'braço' };
+const naVaga = {};
+function exNaVaga(e, id, n) {
+  if (id === e.id && n === e.s) return e;
+  const k = e.id + '|' + id + '|' + n + '|' + ((ST.extra.nomes || {})[id] || ''); if (naVaga[k]) return naVaga[k];
+  if (id === e.id) return naVaga[k] = Object.assign({}, e, { s: n });
+  const b = exInfo(id), lado = POR_LADO[id.replace(/_f$/, '')];
+  // prancha é em segundos e o que entra conta reps; "até a falha" com barra ou halter novo vira faixa de reps, que é mais seguro
+  const fx = e.unit === 's' && b.unit !== 's' ? [12, 15] : /^(falha|máx)$/.test(e.r) && b.mode !== 'corpo' ? [10, 12] : null, r = fx ? fx.join('–') : e.r.replace(/ por perna$/, '');
+  return naVaga[k] = { id, n: b.n, g: b.g, s: n, r: r + (lado && /^\d/.test(r) ? ' por ' + lado : ''), lo: fx ? fx[0] : e.lo, hi: fx ? fx[1] : e.hi, ph: fx ? undefined : e.ph, kg: null, ref: [], rest: e.rest, eq: b.eq, mode: b.mode || (e.mode === 'forca' ? 'forca' : undefined), unit: b.unit, vaga: e.id, noLugar: e.n };
+}
+function segsDe(W, e) { const dr = D().drafts[W], t = dr && dr.troca && dr.troca[e.id]; if (!Array.isArray(t)) return [e]; const L = t.filter(x => x && typeof x.id === 'string' && x.n > 0 && x.n < 20).map(x => exNaVaga(e, x.id, Math.round(x.n))); return L.length ? L : [e]; }
+// Séries marcadas de um exercício no rascunho, já em número
+const seriesOk = (dr, id) => (dr && dr.sets && Array.isArray(dr.sets[id]) ? dr.sets[id] : []).filter(r => r && r.done).map(r => ({ kg: num(r.kg) ?? 0, reps: num(r.reps) ?? 0 }));
+function blocosDe(W) { // blocos na ordem de hoje. Um tri-set é um bloco só, com 3 vagas
+  const P = PLAN[W], L = P.ex, B = []; if (P.barra === 'start') B.push({ k: 'barra', vagas: [] });
+  for (let a = 0; a < L.length;) { let b = a; while (L[b].rest === 0 && b < L.length - 1) b++; B.push({ k: L[a].id, vagas: L.slice(a, b + 1) }); a = b + 1; }
+  const dr = D().drafts[W], o = dr && dr.ordem; if (!Array.isArray(o)) return B;
+  const pos = b => { const i = o.indexOf(b.k); return i < 0 ? 999 : i; }; return B.map((b, i) => ({ b, i })).sort((x, y) => pos(x.b) - pos(y.b) || x.i - y.i).map(x => x.b);
+}
+const exsDe = W => blocosDe(W).flatMap(b => b.vagas.flatMap(v => segsDe(W, v)));
+const exDe = (W, id) => exsDe(W).find(e => e.id === id) || exInfo(id);
+const vagaDe = (W, id) => PLAN[W].ex.find(e => segsDe(W, e).some(x => x.id === id)) || null;
+const blocoDe = (W, id) => blocosDe(W).find(b => b.k === id || b.vagas.some(v => segsDe(W, v).some(x => x.id === id))) || null;
+function blocoFalta(W, b) { // séries que faltam no bloco
+  if (b.k === 'barra') { const dr = D().drafts[W]; let n = 0; for (let i = 0; i < barraStage().sets; i++) if (!(dr && dr.barra && dr.barra[i] && dr.barra[i].done)) n++; return n; }
+  return b.vagas.reduce((a, v) => a + segsDe(W, v).reduce((x, e) => { for (let i = 0; i < e.s; i++) if (!setAt(W, e.id, i).done) x++; return x; }, 0), 0);
+}
+// As séries já feitas ficam com o exercício em que foram feitas; as que faltam passam pro novo
+function trocaEx(W, vaga, novo) {
+  const e = PLAN[W].ex.find(x => x.id === vaga); if (!e) return false; let ok = false;
+  editDraft(W, dr => {
+    const L = []; let resta = 0;
+    segsDe(W, e).forEach(s => { const f = (Array.isArray(dr.sets[s.id]) ? dr.sets[s.id] : []).slice(0, s.s).filter(r => r && r.done); if (f.length) { L.push({ id: s.id, n: f.length }); dr.sets[s.id] = f; } else delete dr.sets[s.id]; resta += s.s - f.length; });
+    if (!resta) return; ok = true;
+    const ja = L.find(x => x.id === novo); if (ja) ja.n += resta; else L.push({ id: novo, n: resta });
+    dr.troca = Object.assign({}, dr.troca); if (L.length === 1 && L[0].id === vaga) delete dr.troca[vaga]; else dr.troca[vaga] = L;
+  }, true);
+  return ok;
+}
+// O que dá pra pôr numa vaga: as alternativas do plano mais o que ele já usou ali. Fica de fora o que já está no treino de hoje.
+function opcoesDe(W, vaga) {
+  const L = (TROCAS[vaga] || []).map(id => W === 'F' ? id + '_f' : id), usou = []; D().sessions.forEach(s => { const t = s.troca || {}; Object.keys(t).forEach(id => { if (t[id] === vaga && s.w === W && !L.includes(id) && !usou.includes(id)) usou.push(id); }); });
+  const ja = exsDe(W).map(e => e.id); return usou.reverse().slice(0, 4).concat(L).filter(id => !ja.includes(id));
+}
+// Nome digitado por ele vira um exercício com histórico próprio
+function novoEx(W, nome) {
+  const n = String(nome || '').replace(/\s+/g, ' ').trim().slice(0, 48); if (n.length < 2) return null;
+  const s = n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); if (!s) return null;
+  const id = 'u_' + s + (W === 'F' ? '_f' : ''); if (exsDe(W).some(e => e.id === id)) return null;
+  mutExtra(x => { x.nomes = Object.assign({}, x.nomes, { [id]: cap1(n) }); }, true); return id;
+}
+// Exercícios de um treino salvo, na ordem do plano, com o que entrou no lugar de cada um
+function exsSess(s, tudo) {
+  const P = PLAN[s.w], X = s.ex || {}, t = s.troca || {}, ids = Object.keys(X), L = [];
+  if (P) P.ex.forEach(e => { if (X[e.id]) L.push(e); ids.forEach(id => { if (t[id] === e.id && id !== e.id) L.push(exNaVaga(e, id, X[id].length)); }); });
+  ids.forEach(id => { if ((tudo || t[id]) && !L.some(e => e.id === id)) L.push(exInfo(id)); }); return L;
+}
+// Trocas que ele já fez num treino (pra Evolução)
+function trocasUsadas(W) { const L = []; D().sessions.forEach(s => { if (s.w === W && s.troca) exsSess(s).forEach(e => { const v = e.vaga && PLAN[W].ex.find(p => p.id === e.vaga); if (v && !L.some(x => x.id === e.id)) L.push(exNaVaga(v, e.id, v.s)); }); }); return L; }
+// "Fazer depois": o bloco vai pra logo depois do próximo que falta
+function deixaDepois(W, k) {
+  const B = blocosDe(W), i = B.findIndex(b => b.k === k), j = B.findIndex((b, x) => x > i && blocoFalta(W, b)); if (i < 0 || j < 0) return null;
+  const o = B.map(b => b.k); o.splice(i, 1); o.splice(j, 0, k); editDraft(W, dr => { dr.ordem = o; }, true); return B[j];
+}
+// Minutos que faltam: uns 40 s por série mais o descanso
+const faltaMin = W => { const s = filaDe(W).filter(p => p.t !== 'check' && !passoFeito(W, p)).reduce((a, p) => a + 40 + (p.t === 'set' ? p.e.rest : 60), 0); return s ? Math.max(1, Math.round(s / 60)) : 0; };
 
 function workoutProgress(W) {
   const P = PLAN[W], dr = D().drafts[W] || null; let sd = 0, stot = 0, ed = 0, etot = 0;
   const tally = f => { etot++; stot += f.length; const n = f.filter(Boolean).length; sd += n; if (n === f.length) ed++; };
   if (P.barra === 'start') { const B = barraStage(); tally(Array.from({ length: B.sets }, (_, i) => !!(dr && dr.barra && dr.barra[i] && dr.barra[i].done))); }
-  P.ex.forEach(e => tally(Array.from({ length: e.s }, (_, i) => setAt(W, e.id, i).done)));
+  exsDe(W).forEach(e => tally(Array.from({ length: e.s }, (_, i) => setAt(W, e.id, i).done)));
   return { sd, stot, ed, etot, rem: etot - ed, pct: stot ? Math.round(sd / stot * 100) : 0, full: stot > 0 && sd >= stot };
 }
 const barraStage = () => BARRA[Math.min(D().barra.stage || 0, BARRA.length)] || { n: 'Barra livre', sets: 3, target: null, unit: 'reps', how: 'Máximo de repetições limpas por série.' };
@@ -1625,38 +1820,38 @@ const barraStage = () => BARRA[Math.min(D().barra.stage || 0, BARRA.length)] || 
 function filaDe(W) {
   const P = PLAN[W], q = [];
   const chk = { push: 'warma', legs: 'mobquad', pull: 'warmc', light: 'warmf' }[P.warm]; if (chk) q.push({ t: 'check', k: chk });
-  if (P.barra === 'start') for (let i = 0; i < barraStage().sets; i++) q.push({ t: 'barra', i, n: barraStage().sets });
-  for (let a = 0; a < P.ex.length;) {
-    let b = a; while (P.ex[b].rest === 0 && b < P.ex.length - 1) b++;
-    const grp = P.ex.slice(a, b + 1), n = Math.max(...grp.map(e => e.s));
-    for (let i = 0; i < n; i++) grp.forEach((e, g) => { if (i < e.s) q.push({ t: 'set', e, i, n: e.s, grp: grp.length > 1 ? { g: g + 1, de: grp.length, volta: i + 1, voltas: n } : null }); });
-    a = b + 1;
-  }
+  blocosDe(W).forEach(b => {
+    if (b.k === 'barra') { for (let i = 0; i < barraStage().sets; i++) q.push({ t: 'barra', i, n: barraStage().sets, bl: 'barra' }); return; }
+    const V = b.vagas.map(v => segsDe(W, v)), n = Math.max(...b.vagas.map(v => v.s)), de = b.vagas.length;
+    for (let i = 0; i < n; i++) V.forEach((S, g) => { let r = i; for (const e of S) { if (r < e.s) { q.push({ t: 'set', e, i: r, n: e.s, bl: b.k, grp: de > 1 ? { g: g + 1, de, volta: i + 1, voltas: n } : null }); break; } r -= e.s; } });
+  });
   if (P.finisher) q.push({ t: 'check', k: 'finisher' }); if (P.cardio !== false) q.push({ t: 'check', k: 'cardio' });
   return q;
 }
 function passoFeito(W, p) { const dr = D().drafts[W]; if (!dr) return false; if (p.t === 'set') return !!setAt(W, p.e.id, p.i).done; if (p.t === 'barra') return !!(dr.barra && dr.barra[p.i] && dr.barra[p.i].done); return !!(dr.checks && dr.checks[p.k]); }
 
 function marcaSerie(W, id, i, kg, reps) {
-  const era = workoutProgress(W).full, e = EXBY[id]; let on = false;
+  const era = workoutProgress(W).full, e = exDe(W, id); let on = false;
   editDraft(W, dr => { const r = rowOf(dr, id, i); r.done = on = !r.done; if (on) { if (r.kg === '' && kg) r.kg = kg; if (r.reps === '' && reps) r.reps = reps; } }, true);
   const g = workoutProgress(W), dr = D().drafts[W];
-  if (on && e && e.rest && !isPaused(dr) && !dr.day && !g.full && (ST.cfg.autoRest || PLAN[W].forca)) startRest(e.rest, true);
+  if (on && e && e.rest && !isPaused(dr) && !dr.day && !g.full && (ST.cfg.autoRest || PLAN[W].forca)) { startRest(e.rest, true); ilhaPend = e.rest; }
   if (g.full && !era) { stopRest(true); if (!ST.focus) toast(TR(W) + ' 100% fechado! 💪', 3200); }
   render(); return on;
 }
 
 function finishW(W) {
   const dr = D().drafts[W]; if (!dr) return; const Dd = D(), ex = {}; let sets = 0;
-  PLAN[W].ex.forEach(e => { const rows = ((dr.sets && dr.sets[e.id]) || []).filter(r => r && r.done).map(r => ({ kg: num(r.kg) ?? 0, reps: num(r.reps) ?? 0 })); if (rows.length) { ex[e.id] = rows; sets += rows.length; } });
+  const L = exsDe(W), troca = {}; L.forEach(e => { const rows = seriesOk(dr, e.id); if (rows.length) { ex[e.id] = rows; sets += rows.length; if (e.vaga) troca[e.id] = e.vaga; } });
+  Object.keys(dr.sets || {}).forEach(id => { if (!ex[id]) { const rows = seriesOk(dr, id); if (rows.length) { ex[id] = rows; sets += rows.length; } } }); // nada que ele marcou se perde
   const stage = Math.min(Dd.barra.stage, BARRA.length), bvals = PLAN[W].barra ? (dr.barra || []).filter(r => r && r.done && num(r.v) != null).map(r => num(r.v)) : [];
   if (!sets && !bvals.length) { toast('Marque pelo menos uma série'); return; }
   const now = nowD(), hj = ymd(now), ini = !QD && dr.start ? ymd(new Date(dr.start)) : hj, el = elapsedMs(dr, Date.now()),
     day = dr.day || (now.getHours() < 5 && el < 6 * 3600000 && diffD(ini, hj) === 1 ? ini : hj), // começou à noite e passou da meia-noite: vale o dia em que começou
     min = el != null ? Math.round(el / 60000) : null;
   const sess = { id: 's' + Date.now(), ts: dr.day ? day + 'T15:00:01.000Z' : now.toISOString(), day, w: W, dur: !dr.day && min > 0 && min <= 240 ? min : null, ex, cardio: !!(dr.checks && dr.checks.cardio), barra: bvals.length ? { stage, vals: bvals } : null };
+  if (Object.keys(troca).length) sess.troca = troca; // { quem entrou: vaga do plano }
   const prs = [], beat = [], prevW = Dd.sessions.filter(s => s.w === W && sessIsReal(s) && s.day < day).slice(-1)[0] || null, vol = volOf(sess);
-  PLAN[W].ex.forEach(e => {
+  L.forEach(e => {
     if (!ex[e.id] || e.mode === 'corpo') return; const b = bestOf(e, ex[e.id]), prev = sessWith(e.id).map(s => bestOf(e, s.ex[e.id])).filter(v => v > 0), top = prev.length ? (e.assist ? Math.min(...prev) : Math.max(...prev)) : null;
     if (b && top != null && better(e, b, top)) prs.push(e.n + ': ' + fk(b) + ' kg' + (e.assist ? ' de ajuda' : '') + ' (era ' + fk(top) + ')');
     else if (b && top == null && e.kg != null && better(e, b, e.kg)) beat.push(e.n + ': ' + fk(b) + ' kg (na planilha, ' + fk(e.kg) + ')');
@@ -1719,7 +1914,8 @@ const IC = {
   gear: '<circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v2.700M12 18.500v2.700M21.200 12h-2.700M5.500 12H2.800M18.500 5.500l-1.900 1.900M7.400 16.600l-1.900 1.900M18.500 18.500l-1.900-1.900M7.400 7.400 5.500 5.500"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>', check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>', play: '<path d="M8.500 5.500v13l10.500-6.500z" fill="currentColor" stroke="none"/>', pause: '<path d="M8.500 6v12M15.500 6v12" stroke-width="3.400"/>',
   ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', down: '<path d="m6 9.500 6 6 6-6"/>', next: '<path d="m9.500 6 6 6-6 6"/>', back: '<path d="m14.500 6-6 6 6 6"/>',
-  plus: '<path d="M12 5.500v13M5.500 12h13"/>', minus: '<path d="M5.500 12h13"/>', list: '<path d="M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.01M4 12h.01M4 17.500h.01"/>', redo: '<path d="M20 11.500a8 8 0 1 0-2.300 6M20 5v6.500h-6.500"/>', trash: '<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13"/>',
+  plus: '<path d="M12 5.500v13M5.500 12h13"/>', minus: '<path d="M5.500 12h13"/>', list: '<path d="M8.500 6.500H20M8.500 12H20M8.500 17.500H20M4 6.500h.01M4 12h.01M4 17.500h.01"/>', redo: '<path d="M20 11.500a8 8 0 1 0-2.300 6M20 5v6.500h-6.500"/>', troca: '<path d="M4 8.500h14M14.500 5 18 8.500 14.500 12M20 15.500H6M9.500 12 6 15.500 9.500 19"/>', depois: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.200V12l3.200 2"/>', envia: '<path d="M12 14.500V3.800M8 7.500l4-4 4 4M6.500 11h-1A1.500 1.500 0 0 0 4 12.500v6A1.500 1.500 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500v-6a1.500 1.500 0 0 0-1.500-1.500h-1"/>',
+  trash: '<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13"/>',
 };
 const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>';
 const bt = (a, txt, o = {}) => '<button type="button" class="' + (o.c != null ? o.c : 'bt') + (o.on ? ' on' : '') + '" data-a="' + a + '"' + (o.v != null ? ' data-v="' + esc(o.v) + '"' : '') + (o.x || '') + (o.off ? ' disabled' : '') + (o.on != null && !o.semPress ? ' aria-pressed="' + !!o.on + '"' : '') + (o.l ? ' aria-label="' + esc(o.l) + '"' : '') + '>' + txt + '</button>';
@@ -1819,16 +2015,21 @@ const tabBar = () => [['hoje', 'Hoje', 'dia'], ['treino', 'Treino', 'gym'], ['me
 
 function anel(n, tot, txt) { const C = 2 * Math.PI * 18, f = tot ? Math.min(1, n / tot) : 0, ok = tot && n >= tot; return '<span class="anel' + (ok ? ' ok' : '') + '"><svg viewBox="0 0 42 42" aria-hidden="true"><circle class="a" cx="21" cy="21" r="18"/><circle class="b" cx="21" cy="21" r="18" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - f)).toFixed(1) + '"' + (f ? '' : ' style="opacity:0"') + '/></svg><b>' + (ok ? '✓' : txt) + '</b></span>'; }
 
+// Pílula com a % do treino: abre o panorama
+function pilula(W, g) { const C = 2 * Math.PI * 8; return bt('pan', '<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8"/><circle class="b" cx="11" cy="11" r="8" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - g.pct / 100)).toFixed(1) + '"' + (g.sd ? '' : ' style="opacity:0"') + '/></svg>' + g.pct + '%', { c: 'pc' + (g.full ? ' ok' : ''), v: W, l: g.pct + '% do treino feito. Ver o que falta' }); }
+// Miniatura do exercício (foto, ou o halter quando não tem)
+function mini(id) { const k = DEMO_OF[id], im = k && imgOf(k); return im ? '<img class="mini" src="ex/' + im + '-0.jpg" alt="" loading="lazy">' : '<span class="mini sf">' + svg('gym') + '</span>'; }
+
 // "Como fazer": vídeo dele quando existe, senão as duas fotos (início e fim)
 function midia(k, vi, mini) {
   const x = EXI[k]; if (!x) return ''; const v = x.videos && x.videos.length ? x.videos[Math.min(vi || 0, x.videos.length - 1)] : null, im = imgOf(k);
-  if (v && !mini) return '<div class="med" data-k="v-' + v.src + '"><video src="' + v.src + '" playsinline autoplay muted loop controls preload="metadata"></video></div>';
+  if (v && !mini) return '<div class="med" data-k="v-' + v.src + '"><video src="' + v.src + '"' + (im ? ' poster="ex/' + im + '-0.jpg"' : '') + ' playsinline autoplay muted loop controls preload="metadata"></video></div>';
   if (im) return '<div class="med" data-k="i-' + im + '"><img src="ex/' + im + '-0.jpg" alt="' + esc(x.n) + ', posição inicial"><img src="ex/' + im + '-1.jpg" alt="" ></div>';
   return '<div class="med sem">Sem foto pra este. Siga o passo a passo.</div>';
 }
 function comoFazer(keys, rot) { // linha com miniatura que abre a folha
   const k = keys[0], x = EXI[k]; if (!x) return ''; const nv = x.videos ? x.videos.length : 0, im = imgOf(k);
-  return '<button type="button" class="cmf" data-a="demo" data-v="' + keys.join(',') + '"><span class="im">' + (nv ? '<video src="' + x.videos[0].src + '#t=0.8" muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><i>' + svg('play') + '</i>' : im ? '<img src="ex/' + im + '-0.jpg" alt="" loading="lazy"><img src="ex/' + im + '-1.jpg" alt="" loading="lazy">' : '<i>' + svg('play') + '</i>') + '</span><span class="sp">' + (rot || (nv ? (nv === 1 ? 'Ver o vídeo' : 'Ver os ' + nv + ' vídeos') + ' da execução' : 'Como fazer')) + '</span>' + '</button>';
+  return '<button type="button" class="cmf" data-a="demo" data-v="' + keys.join(',') + '"><span class="im">' + (nv ? '<video src="' + x.videos[0].src + '#t=0.8"' + (im ? ' poster="ex/' + im + '-0.jpg"' : '') + ' muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video><i>' + svg('play') + '</i>' : im ? '<img src="ex/' + im + '-0.jpg" alt="" loading="lazy"><img src="ex/' + im + '-1.jpg" alt="" loading="lazy">' : '<i>' + svg('play') + '</i>') + '</span><span class="sp">' + (rot || (nv ? (nv === 1 ? 'Ver o vídeo' : 'Ver os ' + nv + ' vídeos') + ' da execução' : 'Como fazer')) + '</span>' + '</button>';
 }
 const SELO = { up: ['up', e => (e.assist ? 'Menos ajuda' : 'Subir carga')], upq: ['up', () => 'Pode subir'], nivel: ['up', () => 'Próximo nível'], hold: ['', () => 'Manter'], holdf: ['', () => 'Manter'], holdbw: ['', () => 'Mesmo nível'], down: ['', () => 'Manter ou aliviar'], reav: ['', () => 'Reavaliar'], new: ['', () => '1ª vez'], base: ['', () => 'Começar'], corpo: ['', () => ''] };
 
@@ -1851,7 +2052,7 @@ function heroi() {
     const n = { up: 0, reav: 0, down: 0 }; PLAN[W].ex.forEach(e => { const k = sugOf(e).k; if (k === 'upq') n.up++; else if (n[k] != null) n[k]++; });
     inf = ab ? '<b>' + g.sd + ' de ' + g.stot + '</b> séries feitas' : PLAN[W].ex.length + ' exercícios, uns ' + estMin(W) + ' min';
     const sg = [n.up ? pl(n.up, 'exercício pronto pra subir', 'exercícios prontos pra subir') : '', n.reav ? pl(n.reav, 'carga pra reavaliar', 'cargas pra reavaliar') : ''].filter(Boolean).join(', '); if (sg) extra = '<br><span class="okc">' + sg + '</span>';
-    cta = bt('comeca', ab ? 'Continuar ' + TR(W, 1) + ', ' + g.pct + '%' : 'Começar treino ' + (W === 'V' ? 'de viagem' : WL(W)), { c: 'go', v: W });
+    cta = bt('comeca', ab ? 'Continuar ' + TR(W, 1) + ', ' + g.pct + '%' : 'Começar treino ' + (W === 'V' ? 'de viagem' : WL(W)), { c: 'go', v: W }) + (ab ? '<div style="text-align:center;margin-top:6px">' + bt('pan', 'Ver o que falta', { c: 'lk', v: W }) + '</div>' : '');
   }
   const b = BUILD[W];
   return '<section class="heroi" data-k="heroi"><div class="ft"><img src="img/build-' + b.img + '.jpg" alt="" style="object-position:' + b.pos + '"></div><div class="qd">' + plate(W, feitos.length && !pz ? 'p-ok' : '', 38) + quando + '</div><h2 class="h1">' + esc(PLAN[W].title) + '</h2><p class="inf">' + inf + extra + '</p>' + cta + '</section>';
@@ -1859,7 +2060,7 @@ function heroi() {
 
 function cartaoNovo() {
   if (ST.cfg.news === VERSAO || !D().sessions.length) return '';
-  return '<section class="sec" data-k="novo"><div class="card"><h2 class="h3">O FOCO tá de cara nova</h2><p class="nota" style="margin:6px 0 14px">Seus dados são os mesmos. Mudou o visual, entrou o modo foco e a Semana veio pra cá.</p><div class="wrapr">' + bt('sheet', 'Ver o que mudou', { v: 'novo' }) + bt('novoX', 'Fechar', { c: 'bt out' }) + '</div></div></section>';
+  return '<section class="sec" data-k="novo"><div class="card"><h2 class="h3">O FOCO tá de cara nova</h2><p class="nota" style="margin:6px 0 14px">Seus dados são os mesmos. Entrou o modo foco, dá pra trocar exercício e a Semana veio pra cá.</p><div class="wrapr">' + bt('sheet', 'Ver o que mudou', { v: 'novo' }) + bt('novoX', 'Fechar', { c: 'bt out' }) + '</div></div></section>';
 }
 function cartaoViagem() {
   const t0 = today(); if (!inTrip(t0)) return '';
@@ -1924,7 +2125,7 @@ function viewSemana() {
   return topoSemana(m0) + (ex.length ? '<p class="sm t2" style="margin-top:10px">Mais ' + ex.join(' e ') + ', que são extra e não entram na meta.</p>' : '')
     + '<div class="lst" style="margin-top:24px">' + dias.map(linhaDia).join('') + '</div>'
     + sec('prof', 'Tetris BJJ', '', '<div class="lst"><div class="lin">' + plate('柔', 'p-jiu', 44) + '<div class="sp"><b>Professor Wagner</b><span class="sb">Ter 21h, qua No-Gi 11h, qui 21h, sex 19h, sáb 7h</span></div></div>' + bt('ics', '<span class="sp"><b>Lembretes no iPhone</b><span class="sb">Baixa a semana pro Calendário, com alerta 1h antes</span></span>' + svg('next'), { c: 'lin' }) + '</div>')
-    + sec('notion', 'Notion', '', '<div class="card"><p class="nota" style="margin-bottom:14px">O app não escreve no Notion. Copie o resumo da semana e cole pra quem atualiza o check-in.</p>' + bt('copySum', 'Copiar resumo da semana', { c: 'go sec2', v: ymd(m0), x: ' style="background:var(--s3)"' }) + (ST.sumText != null ? '<textarea class="sum" readonly aria-label="Resumo da semana" style="margin-top:12px">' + esc(ST.sumText) + '</textarea>' : '') + '</div><div class="lst" style="margin-top:10px">' + [['ferias', 'Treino e dieta das férias', 'Plano completo'], ['checkin', 'Check-in de treinos', 'Uma linha por treino'], ['evolucao', 'Check-in de evolução', 'Peso, medidas e fotos'], ['aval', 'Avaliações corporais', 'Bioimpedância e dobras']].map(a => '<a class="lin" href="' + NOTION[a[0]] + '" target="_blank" rel="noopener"><span class="sp"><b>' + a[1] + '</b><span class="sb">' + a[2] + '</span></span>' + svg('ext') + '</a>').join('') + '</div>') + '</main>';
+    + sec('notion', 'Notion', '', '<div class="card"><p class="nota" style="margin-bottom:14px">Tudo o que você marca fica guardado no iPhone. O FOCO não escreve no Notion sozinho: manda daqui e escolhe o Notion no menu do iPhone, ou copia e cola.</p><div class="col" style="gap:10px">' + bt('mandaSem', svg('envia') + 'Mandar a semana', { c: 'go sec2', v: ymd(m0), x: ' style="background:var(--s3)"' }) + bt('copySum', 'Copiar resumo', { c: 'go sec2', v: ymd(m0), x: ' style="background:var(--s3)"' }) + '</div>' + (ST.sumText != null ? '<textarea class="sum" readonly aria-label="Resumo da semana" style="margin-top:12px">' + esc(ST.sumText) + '</textarea>' : '') + '</div><div class="lst" style="margin-top:10px">' + [['ferias', 'Treino e dieta das férias', 'Plano completo'], ['checkin', 'Check-in de treinos', 'Uma linha por treino'], ['evolucao', 'Check-in de evolução', 'Peso, medidas e fotos'], ['aval', 'Avaliações corporais', 'Bioimpedância e dobras']].map(a => '<a class="lin" href="' + NOTION[a[0]] + '" target="_blank" rel="noopener"><span class="sp"><b>' + a[1] + '</b><span class="sb">' + a[2] + '</span></span>' + svg('ext') + '</a>').join('') + '</div>') + '</main>';
 }
 
 // ───────── Grade ─────────
@@ -1947,10 +2148,11 @@ const CHECKS = {
   cardio: { n: 'Cárdio na escada', m: '400 kcal, só se não tiver jiu no dia.', g: 'Cárdio' },
 };
 const infoCheck = k => k === 'cardio' ? (tplItems(nowD()).some(p => p.k === 'jiu') ? 'Hoje tem jiu: pode pular.' : 'Se fez o finalizador, pode encurtar a escada.') : CHECKS[k].i || '';
-const grupoDe = (W, id) => { const p = filaDe(W).find(x => x.t === 'set' && x.e.id === id); if (!p || !p.grp) return [id]; const L = PLAN[W].ex, i = L.findIndex(e => e.id === id), a = i - (p.grp.g - 1); return L.slice(a, a + p.grp.de).map(e => e.id); };
+const ehEx = id => !!id && id !== 'barra' && !/^c-/.test(id);
+const grupoDe = (W, id) => { const b = blocoDe(W, id); return b && b.vagas.length > 1 ? b.vagas.flatMap(v => segsDe(W, v)).map(e => e.id) : [id]; };
 const exFeitas = (W, e) => { let n = 0; for (let i = 0; i < e.s; i++) if (setAt(W, e.id, i).done) n++; return n; };
 function proxAberto(W, depois) { // próximo exercício com série faltando (a partir de `depois`)
-  const L = PLAN[W].ex, i = depois ? L.findIndex(e => e.id === depois) + 1 : 0, f = L.slice(i).concat(L.slice(0, i)).find(e => exFeitas(W, e) < e.s); return f ? f.id : null;
+  const L = exsDe(W), i = depois ? L.findIndex(e => e.id === depois) + 1 : 0, f = L.slice(i).concat(L.slice(0, i)).find(e => exFeitas(W, e) < e.s); return f ? f.id : null;
 }
 function alvoTxt(e, sg) { return sg.kg != null ? fk(sg.kg) + ' kg' : ''; }
 // Sugestão da série: se ele já mexeu na carga hoje, as próximas séries seguem a carga nova
@@ -1968,13 +2170,13 @@ function historico(e, sg) {
 }
 function cartaoEx(W, e, num_, ab, grp) {
   const sg = sugOf(e), n = exFeitas(W, e), ok = n >= e.s, dr = D().drafts[W], sl = SELO[sg.k] || ['', () => ''], dk = DEMO_OF[e.id];
-  const feitas = ok && dr ? (dr.sets[e.id] || []).filter(r => r.done).map(r => ({ kg: num(r.kg) ?? 0, reps: num(r.reps) ?? 0 })) : null;
-  const sub = feitas ? (e.mode === 'corpo' ? '' : kgRange(feitas) + ' kg × ') + repsTxt(feitas) : e.s + ' × ' + e.r + (/^\d/.test(e.r) && !/perna|s$|falha/.test(e.r) ? ' reps' : '') + (e.rest ? ', descanso ' + restTxt(e.rest) : grp ? ', sem descanso' : '');
+  const feitas = ok && dr ? seriesOk(dr, e.id) : null;
+  const sub = feitas ? (e.mode === 'corpo' ? '' : kgRange(feitas) + ' kg × ') + repsTxt(feitas) : e.s + ' × ' + e.r + (/^\d/.test(e.r) && !/perna|s$|falha/.test(e.r) ? ' reps' : '') + (e.vaga ? ', no lugar de ' + curto(EXBY[e.vaga]).toLowerCase() : e.rest ? ', descanso ' + restTxt(e.rest) : grp ? ', sem descanso' : '');
   const cab = '<button type="button" class="xr" data-a="abreEx" data-v="' + e.id + '" aria-expanded="' + ab + '">' + anel(n, e.s, num_) + '<span class="sp"><span class="nm">' + esc(e.n) + '</span><span class="sb">' + esc(sub) + '</span></span>' + (!ab && !ok && e.mode !== 'corpo' ? '<span class="kg ' + sl[0] + '">' + (alvoTxt(e, sg) || '–') + '<small>' + sl[1](e).toLowerCase() + '</small></span>' : '') + '</button>';
   if (!ab) return '<div class="xe' + (ok ? ' ft' : '') + '" data-k="x-' + e.id + '">' + cab + '</div>';
   const fsug = sl[1](e), dica = e.mode === 'forca' ? [hintOf(e, D().sessions), e.tip].filter(Boolean).join(' ') : e.note ? cap1(e.note.replace(/ · /g, ', ')) + '.' : '', ult = ultimaTxt(e, sg);
-  return '<div class="xe ab" data-k="x-' + e.id + '">' + cab + '<div class="bd"><p class="sug ' + sl[0] + '">' + (fsug ? '<b>' + fsug + '.</b> ' : '') + esc(sg.txt) + '</p>' + (e.cue ? '<p class="olho">' + esc(e.cue) + '</p>' : '') + (dica ? '<p class="sm t2" style="margin-top:8px">' + esc(dica) + '</p>' : '') + (dk ? comoFazer([dk]) : '')
-    + '<div class="sets">' + Array.from({ length: e.s }, (_, i) => linhaSerie(W, e, sg, i)).join('') + '</div>' + (ult ? '<p class="xs t3" style="margin-top:12px">' + esc(ult) + '</p>' : !e.kg || e.mode ? '' : '<p class="xs t3" style="margin-top:12px">Planilha: ' + fk(e.kg) + ' kg' + (e.assist ? ' de ajuda' : '') + '</p>') + historico(e, sg) + '</div></div>';
+  return '<div class="xe ab" data-k="x-' + e.id + '">' + cab + '<div class="bd"><p class="sug ' + sl[0] + '">' + (fsug ? '<b>' + fsug + '.</b> ' : '') + esc(sg.txt) + '</p>' + (e.cue ? '<p class="olho">' + esc(e.cue) + '</p>' : '') + (dica ? '<p class="sm t2" style="margin-top:8px">' + esc(dica) + '</p>' : '') + '<div class="cmt">' + (dk ? comoFazer([dk]) : '') + (ok ? '' : bt('trocar', svg('troca') + 'Trocar', { v: e.id, x: ' data-w="' + W + '"', l: 'Trocar ' + e.n + ' por outro' })) + '</div>'
+    + '<div class="sets">' + Array.from({ length: e.s }, (_, i) => linhaSerie(W, e, sg, i)).join('') + '</div>' + (ult ? '<p class="xs t3" style="margin-top:12px">' + esc(ult) + '</p>' : !e.kg || e.mode || e.vaga ? '' : '<p class="xs t3" style="margin-top:12px">Planilha: ' + fk(e.kg) + ' kg' + (e.assist ? ' de ajuda' : '') + '</p>') + historico(e, sg) + '</div></div>';
 }
 function cartaoCheck(W, k, num_) {
   const c = CHECKS[k], dr = D().drafts[W], on = !!(dr && dr.checks && dr.checks[k]), id = 'c-' + k, ab = ST.exOpen === id;
@@ -1998,15 +2200,15 @@ function viewTreino() {
   const cab = '<div class="wtop' + (dr ? '' : ' ft') + '" data-k="wtop-' + W + (dr ? 'a' : '') + '">' + (dr ? '' : '<img src="img/build-' + BUILD[W].img + '.jpg" alt="" style="object-position:' + BUILD[W].pos + '">') + '<h2 class="h1">' + esc(P.title) + '</h2><p class="inf">' + esc(BUILD[W].sub) + '.<br>' + P.ex.length + ' exercícios, ' + P.ex.reduce((a, e) => a + e.s, 0) + ' séries, uns ' + estMin(W) + ' min.</p></div>';
   const aviso = dia ? '<div class="aviso" style="margin-top:16px" data-k="fill">Lançando o treino de <b>' + niceDay(dia) + '</b>. O tempo não conta. ' + bt('fillX', 'Cancelar', { c: 'lk', x: ' style="min-height:28px;margin-left:4px"' }) + '</div>' : '';
   const falta = g.sd + ' de ' + g.stot + ' séries<br>' + (g.rem === 0 ? 'tudo feito' : g.rem === 1 ? 'falta 1 exercício' : 'faltam ' + g.rem + ' exercícios');
-  const barra = dr ? '<div class="wbar" data-k="wbar"><div class="row"><b class="pct" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + g.pct + '" aria-label="Progresso do treino">' + g.pct + '%</b><span class="sp xs t2">' + falta + '</span>' + (el != null ? '<span class="clk" data-clk="' + W + '">' + (el > 14400000 ? 'aberto' : fmtClock(el)) + '</span>' + bt(pz ? 'retoma' : 'pausa', svg(pz ? 'play' : 'pause'), { c: 'ib bg', v: W, l: pz ? 'Retomar treino' : 'Pausar treino' }) : '') + '</div>' + trk(g.sd, g.stot, g.full ? 'k' : 'g') + '</div>' : '';
+  const barra = dr ? '<div class="wbar" data-k="wbar"><div class="row">' + bt('pan', '<b class="pct">' + g.pct + '%</b><span class="xs t2">' + falta + '</span>' + svg('next'), { c: 'wpan', v: W, l: g.pct + '% do treino feito, ' + g.sd + ' de ' + g.stot + ' séries. Ver o que falta' }) + (el != null ? '<span class="clk" data-clk="' + W + '">' + (el > 14400000 ? 'aberto' : fmtClock(el)) + '</span>' + bt(pz ? 'retoma' : 'pausa', svg(pz ? 'play' : 'pause'), { c: 'ib bg', v: W, l: pz ? 'Retomar treino' : 'Pausar treino' }) : '') + '</div>' + trk(g.sd, g.stot, g.full ? 'k' : 'g') + '</div>' : '';
   const cta = pz ? '<div style="margin-top:14px" data-k="cta">' + bt('retoma', svg('play') + 'Retomar treino', { c: 'go', v: W }) + '<p class="sm t2" style="margin-top:8px;text-align:center">Pausado. O relógio está parado.</p></div>'
     : g.full ? '<div style="margin-top:14px" data-k="cta">' + bt('finish', 'Finalizar ' + TR(W, 1), { c: 'go', v: W, x: ' style="background:var(--ok);color:#04170c"' }) + '</div>' : '<div style="margin-top:' + (dr ? 14 : 20) + 'px" data-k="cta">' + bt('foco', svg('play') + (dr ? 'Continuar no modo foco' : 'Começar no modo foco'), { c: 'go', v: W }) + '</div>';
   const Q = QUOTES[quoteIdx(W)], fr = '<div class="fr" data-k="frase"><p>“' + esc(Q.t) + '”' + (Q.a ? '<span>' + esc(Q.a) + '</span>' : '') + '</p>' + bt('quote', svg('redo'), { c: 'ib', v: W, l: 'Outra frase' }) + '</div>';
   const dsc = '<div class="dsc" data-k="dsc" role="group" aria-label="Descanso">' + [60, 90, 120, 180].map(s => bt('rest', mmss(s), { v: s, l: 'Descansar ' + restTxt(s) })).join('') + '<a class="bt" data-ilha="1" href="' + ilhaUrl(ilhaSecs()) + '">🏝️ Ilha</a><a class="bt" href="' + esc(linkAtalho(W)) + '">📲 Atalho</a></div>';
-  const autoId = ST.exOpen === undefined ? (dr ? proxAberto(W) : null) : ST.exOpen, ab = autoId && EXBY[autoId] ? grupoDe(W, autoId) : [], L = []; let n = 0;
+  const autoId = ST.exOpen === undefined ? (dr ? proxAberto(W) : null) : ST.exOpen, ab = ehEx(autoId) ? grupoDe(W, autoId) : [], L = []; let n = 0;
   const chk = { push: 'warma', legs: 'mobquad', pull: 'warmc', light: 'warmf' }[P.warm];
-  if (chk) L.push(cartaoCheck(W, chk, '')); if (P.barra === 'start') L.push(cartaoBarra(W, ++n));
-  P.ex.forEach(e => L.push(cartaoEx(W, e, ++n, ab.includes(e.id), grupoDe(W, e.id).length > 1)));
+  if (chk) L.push(cartaoCheck(W, chk, ''));
+  blocosDe(W).forEach(b => { if (b.k === 'barra') return void L.push(cartaoBarra(W, ++n)); b.vagas.forEach(v => segsDe(W, v).forEach(e => L.push(cartaoEx(W, e, ++n, ab.includes(e.id), b.vagas.length > 1)))); });
   if (P.finisher) L.push(cartaoCheck(W, 'finisher', '')); if (P.cardio !== false) L.push(cartaoCheck(W, 'cardio', ''));
   const fim = dr ? '<div class="col" style="gap:10px;margin-top:22px" data-k="fim">' + (g.sd ? bt('finish', 'Finalizar ' + TR(W, 1), { c: 'go', v: W }) : '') + bt('discard', 'Descartar registro', { c: 'go sec2', v: W }) + '</div>' : '';
   return topo('Treino', '') + '<main>' + sel + cab + aviso + barra + cta + fr + '<div class="lst xs1" data-k="exs">' + L.join('') + '</div>' + dsc + fim + '<section class="sec" data-k="extras"><div class="lst">' + (phaseOf(today()) ? regrasFase(phaseOf(today())) : '') + vizBloco('viz') + '</div></section></main>';
@@ -2030,7 +2232,7 @@ function viewFoco() {
   const F = ST.focus; if (!F || !PLAN[F.W] || !D().drafts[F.W]) return '';
   const W = F.W, dr = D().drafts[W], q = filaDe(W), i = Math.max(0, Math.min(F.at, q.length)), p = q[i], g = workoutProgress(W), pz = isPaused(dr), el = elapsedMs(dr, Date.now());
   const ks = []; q.forEach(x => { const k = chaveP(x); let o = ks.find(y => y.k === k); if (!o) ks.push(o = { k, n: 0, d: 0 }); o.n++; if (passoFeito(W, x)) o.d++; });
-  const topoF = c => '<div class="mt"><span class="clk"' + (dr.day ? '' : ' data-clk="' + W + '"') + '>' + (dr.day ? niceDay(dr.day) : fmtClock(el)) + '</span>' + (dr.day ? '' : bt(pz ? 'retoma' : 'pausa', svg(pz ? 'play' : 'pause'), { c: 'ib', v: W, l: pz ? 'Retomar' : 'Pausar' })) + bt('focoX', 'Lista', { c: 'bt lis', l: 'Ver a lista de exercícios' }) + '</div>' + (c ? '' : '<div class="pss" role="img" aria-label="' + g.sd + ' de ' + g.stot + ' séries feitas">' + ks.map(o => '<i class="' + (o.d >= o.n ? 'ok' : '') + '" style="' + (p && chaveP(p) === o.k ? 'box-shadow:0 0 0 1.5px rgba(255,255,255,.5)' : '') + '"><b style="width:' + Math.round(o.d / o.n * 100) + '%"></b></i>').join('') + '</div>');
+  const topoF = c => '<div class="mt"><span class="clk"' + (dr.day ? '' : ' data-clk="' + W + '"') + '>' + (dr.day ? niceDay(dr.day) : fmtClock(el)) + '</span>' + (dr.day ? '' : bt(pz ? 'retoma' : 'pausa', svg(pz ? 'play' : 'pause'), { c: 'ib', v: W, l: pz ? 'Retomar' : 'Pausar' })) + pilula(W, g) + bt('focoX', 'Lista', { c: 'bt lis', l: 'Ver a lista de exercícios' }) + '</div>' + (c ? '' : '<div class="pss" role="button" tabindex="0" data-a="pan" data-v="' + W + '" aria-label="' + g.sd + ' de ' + g.stot + ' séries feitas. Ver o que falta">' + ks.map(o => '<i class="' + (o.d >= o.n ? 'ok' : '') + '" style="' + (p && chaveP(p) === o.k ? 'box-shadow:0 0 0 1.5px rgba(255,255,255,.5)' : '') + '"><b style="width:' + Math.round(o.d / o.n * 100) + '%"></b></i>').join('') + '</div>');
   if (pz) return '<div class="mf" data-k="mf">' + topoF() + '<div class="mm lj">' + plate(W, '', 128) + '<h2 class="h1">Pausado</h2><p class="de">O relógio parou em ' + fmtClock(el) + '. Suas séries estão salvas.</p></div><div class="pe">' + bt('retoma', svg('play') + 'Retomar', { c: 'go', v: W }) + '</div></div>';
   if (!p) { // fim da fila
     const falta = g.stot - g.sd;
@@ -2040,12 +2242,13 @@ function viewFoco() {
   let mm = '', btn = '';
   if (p.t === 'set') {
     const e = p.e, sg = sugOf(e), r = setAt(W, e.id, p.i), v = phHoje(W, e, sg, p.i), dk = DEMO_OF[e.id], x = ' data-w="' + W + '" data-id="' + e.id + '" data-i="' + p.i + '"', sl = SELO[sg.k] || ['', () => ''], ult = ultimaTxt(e, sg);
-    mm = (dk ? '<div data-k="md-' + dk + '" data-a="demo" data-v="' + dk + '" role="button" tabindex="0" aria-label="Como fazer">' + midia(dk, 0).replace(' controls', '') + '</div>' : '') + '<h2 class="h1">' + esc(e.n) + '</h2><p class="de">Série <b>' + (p.i + 1) + ' de ' + p.n + '</b>, meta ' + esc(e.r) + (p.grp ? '. ' + ['', '', 'Bi-set', 'Tri-set'][p.grp.de] + ' ' + p.grp.g + ' de ' + p.grp.de + (e.rest ? '' : ', sem descanso') : '') + '</p><p class="sug ' + sl[0] + '" style="margin-top:8px">' + (p.i === 0 && e.cue ? esc(e.cue) : (sl[1](e) ? '<b>' + sl[1](e) + '.</b> ' : '') + esc(ult || sg.txt)) + '</p>'
+    const tr = exFeitas(W, e) >= e.s ? '' : bt('trocar', svg('troca') + 'Trocar', { c: 'trc', v: e.id, x: ' data-w="' + W + '"', l: 'Trocar ' + e.n + ' por outro' });
+    mm = (dk ? '<div class="mdw" data-k="md-' + dk + '"><div data-a="demo" data-v="' + dk + '" role="button" tabindex="0" aria-label="Como fazer">' + midia(dk, 0).replace(' controls', '') + '</div>' + tr + '</div>' : '') + '<h2 class="h1">' + esc(e.n) + '</h2>' + (dk || !tr ? '' : '<div class="trs">' + tr + '</div>') + '<p class="de">Série <b>' + (p.i + 1) + ' de ' + p.n + '</b>, meta ' + esc(e.r) + (p.grp ? '. ' + ['', '', 'Bi-set', 'Tri-set'][p.grp.de] + ' ' + p.grp.g + ' de ' + p.grp.de + (e.rest ? '' : ', sem descanso') : '') + (e.vaga ? '. No lugar de ' + esc(curto(EXBY[e.vaga]).toLowerCase()) : '') + '</p><p class="sug ' + sl[0] + '" style="margin-top:8px">' + (p.i === 0 && e.cue ? esc(e.cue) : (sl[1](e) ? '<b>' + sl[1](e) + '.</b> ' : '') + esc(ult || sg.txt)) + '</p>'
       + '<div class="big2' + (e.mode === 'corpo' ? ' um' : '') + '">' + (e.mode === 'corpo' ? '' : campoGrande('kg', e.assist ? 'kg de ajuda' : 'kg', r.kg, v.kg, x)) + campoGrande('reps', e.unit === 's' ? 'segundos' : 'reps', r.reps, v.reps, x) + '</div>';
     btn = (e.unit === 's' ? bt('crono', F.sw ? 'Parar em <span id="sw">0 s</span>' : 'Contar o tempo', { c: 'go sec2', x }) : '') + bt('focoSet', feito ? 'Desmarcar série' : svg('check') + 'Série feita', { c: 'go' + (feito ? ' sec2' : ''), v: i, x: x + ' data-kg="' + esc(v.kg) + '" data-reps="' + esc(v.reps) + '"' });
   } else if (p.t === 'barra') {
     const B = barraStage(), st = Math.min(D().barra.stage || 0, BARRA.length), r = (dr.barra && dr.barra[p.i]) || { v: '' }, logs = D().sessions.filter(s => s.barra && s.barra.stage === st), l = logs[logs.length - 1], ph = l ? String(l.barra.vals[Math.min(p.i, l.barra.vals.length - 1)]) : B.target ? String(B.target) : '10', dk = DEMO_BARRA[Math.min(st, 5)], x = ' data-w="' + W + '" data-i="' + p.i + '" data-ph="' + ph + '"';
-    mm = '<div data-k="md-b" data-a="demo" data-v="' + dk + '" role="button" tabindex="0" aria-label="Como fazer">' + midia(dk, 0) + '</div><h2 class="h1">Barra: ' + esc(B.n.toLowerCase()) + '</h2><p class="de">Série <b>' + (p.i + 1) + ' de ' + p.n + '</b>, meta ' + metaBarra(B) + '</p><p class="sug" style="margin-top:8px">' + esc(B.how) + '</p><div class="big2 um">' + campoGrande('barra', B.unit === 's' ? 'segundos' : 'reps', r.v, ph, x) + '</div>';
+    mm = '<div class="mdw" data-k="md-b"><div data-a="demo" data-v="' + dk + '" role="button" tabindex="0" aria-label="Como fazer">' + midia(dk, 0) + '</div>' + (blocoFalta(W, { k: 'barra', vagas: [] }) ? bt('depois', svg('depois') + 'Fazer depois', { c: 'trc', v: 'barra', x: ' data-w="' + W + '"' }) : '') + '</div><h2 class="h1">Barra: ' + esc(B.n.toLowerCase()) + '</h2><p class="de">Série <b>' + (p.i + 1) + ' de ' + p.n + '</b>, meta ' + metaBarra(B) + '</p><p class="sug" style="margin-top:8px">' + esc(B.how) + '</p><div class="big2 um">' + campoGrande('barra', B.unit === 's' ? 'segundos' : 'reps', r.v, ph, x) + '</div>';
     btn = (B.unit === 's' ? bt('crono', F.sw ? 'Parar em <span id="sw">0 s</span>' : 'Contar o tempo', { c: 'go sec2', x }) : '') + bt('focoBarra', feito ? 'Desmarcar série' : svg('check') + 'Série feita', { c: 'go' + (feito ? ' sec2' : ''), v: i, x });
   } else {
     const c = CHECKS[p.k], dk = (DEMO_CHECK[p.k] || [])[0];
@@ -2057,7 +2260,7 @@ function viewFoco() {
 const DESC_BG = ACTBG.filter(s => !/inspo-3/.test(s)); // a referência 3 tem texto na foto
 function descansoCheio(W, p, topoF) {
   if (!ST.rest) return ''; const l = restLeft(); if (l <= 0) return ''; const C = 2 * Math.PI * 92, g = workoutProgress(W), Q = QUOTES[(quoteIdx(W) + g.sd) % QUOTES.length];
-  return '<div class="ds" data-k="ds"><div class="bgd">' + (actBgOn ? '<img src="' + DESC_BG[g.sd % DESC_BG.length] + '" alt="">' : '') + '</div>' + topoF(1) + '<div class="ct"><div class="rl"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="a" cx="100" cy="100" r="92"/><circle class="b" id="restc" cx="100" cy="100" r="92" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - l / ST.rest.dur)).toFixed(1) + '"/></svg><span class="num" data-rest="1" role="timer">' + mmss(l) + '</span></div><div class="aj">' + bt('bump', '−15 s', { v: -15 }) + bt('bump', '+15 s', { v: 15 }) + '<a class="bt" data-ilha="1" href="' + ilhaUrl(l) + '">🏝️ Ilha</a></div><p class="qt">“' + esc(Q.t.length > 120 ? QUOTES[17].t : Q.t) + '”</p></div><div class="pe" style="margin-top:18px"><p class="sm t2" style="text-align:center">A seguir: <span style="color:var(--tx);font-weight:600">' + esc(passoNome(p)) + '</span>, ' + passoValor(W, p) + '</p>' + bt('restStop', 'Pular descanso', { c: 'go claro' }) + '</div></div>';
+  return '<div class="ds" data-k="ds"><div class="bgd">' + (actBgOn ? '<img src="' + DESC_BG[g.sd % DESC_BG.length] + '" alt="">' : '') + '</div>' + topoF(1) + '<div class="ct"><div class="rl"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="a" cx="100" cy="100" r="92"/><circle class="b" id="restc" cx="100" cy="100" r="92" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - l / ST.rest.dur)).toFixed(1) + '"/></svg><span class="num" data-rest="1" role="timer">' + mmss(l) + '</span></div><div class="aj">' + bt('bump', '−15 s', { v: -15 }) + bt('bump', '+15 s', { v: 15 }) + '<a class="bt" data-ilha="1" href="' + ilhaUrl(l) + '">🏝️ Ilha</a></div><p class="qt">“' + esc(Q.t.length > 120 ? QUOTES[17].t : Q.t) + '”</p></div><div class="pe" style="margin-top:18px"><div class="asg"><p class="sm t2 sp">A seguir: <b>' + esc(passoNome(p)) + '</b>, ' + passoValor(W, p) + '</p>' + (p.t === 'set' && !passoFeito(W, p) ? bt('trocar', svg('troca') + 'Trocar', { v: p.e.id, x: ' data-w="' + W + '"', l: 'Trocar ' + p.e.n + ' por outro' }) : '') + '</div>' + bt('restStop', 'Pular descanso', { c: 'go claro' }) + '</div></div>';
 }
 
 // barra de descanso na lista
@@ -2079,7 +2282,7 @@ function viewResumo() {
     + (df != null ? '<p class="nota">' + (df > 0 ? '<b class="okc">' + fint(df) + ' kg a mais</b>' : df < 0 ? '<b style="color:var(--tx)">' + fint(-df) + ' kg a menos</b>' : 'Mesmo volume') + ' que no último ' + TR(R.w, 1) + ', em ' + dm(pd(R.prev.day)) + '.</p>' : '')
     + (R.agora ? '<div class="row t-' + k.tier + '"><span class="flm" style="background:none;padding:0">' + svg('flame').replace('<svg', '<svg style="width:34px;height:34px"') + '</span><p class="sp"><b>' + pl(k.current, 'dia', 'dias') + '</b> no foguinho' + (k.current >= k.best && k.current > 1 ? ', seu recorde' : '') + '.</p></div>' : '')
     + bl('Recordes de hoje', R.prs) + bl('Passou a planilha', R.beat) + bl('Na próxima, suba', R.ups) + (R.barraMsg ? '<p class="nota">' + esc(R.barraMsg) + '</p>' : '')
-    + (!R.prs.length && !R.beat.length && !R.ups.length ? '<p class="nota">' + (R.n <= 3 ? 'Base registrada. Na próxima, o app já sugere a carga.' : 'Sem recorde hoje. Constância também é progresso.') + '</p>' : '') + '<div style="margin-top:auto">' + bt('sumX', 'Fechar', { c: 'go' }) + '</div></div>';
+    + (!R.prs.length && !R.beat.length && !R.ups.length ? '<p class="nota">' + (R.n <= 3 ? 'Base registrada. Na próxima, o app já sugere a carga.' : 'Sem recorde hoje. Constância também é progresso.') + '</p>' : '') + '<div class="col" style="margin-top:auto;gap:10px">' + bt('manda', svg('envia') + 'Mandar pro Notion', { c: 'go sec2', v: R.id }) + bt('sumX', 'Fechar', { c: 'go' }) + '</div></div>';
 }
 
 // ═════════ META 2027 ═════════
@@ -2172,6 +2375,7 @@ function volumeSemanas() {
 }
 function recordes() {
   const R = []; TABS.forEach(W => PLAN[W].ex.forEach(e => { let b = null, dia = null; sessWith(e.id).forEach(s => { const v = bestOf(e, s.ex[e.id]); if (v && (b == null || better(e, v, b))) { b = v; dia = s.day; } }); if (b != null) R.push({ e, W, b, dia, df: e.kg != null ? Math.round((e.assist ? e.kg - b : b - e.kg) * 10) / 10 : null }); }));
+  TABS.forEach(W => trocasUsadas(W).forEach(e => { if (e.mode === 'corpo' || R.some(r => r.e.id === e.id)) return; let b = 0, dia = null; sessWith(e.id).forEach(s => { const v = bestOf(e, s.ex[e.id]); if (v > b) { b = v; dia = s.day; } }); if (b) R.push({ e, W, b, dia, df: null }); }));
   return R.sort((a, b) => a.dia < b.dia ? 1 : a.dia > b.dia ? -1 : (b.df || 0) - (a.df || 0));
 }
 function segGeral() {
@@ -2184,8 +2388,8 @@ function segGeral() {
     + sec('hist', 'Histórico', S.length ? '<span>toque pra ver</span>' : '', S.length ? '<div class="lst">' + S.slice().reverse().slice(0, tudo ? 200 : 8).map(s => { const v = volOf(s), d = pd(s.day); return '<button type="button" class="lin" data-a="sheet" data-v="sess" data-id="' + esc(s.id) + '" data-k="' + esc(s.id) + '">' + plate(s.w, '', 40) + '<span class="sp"><b>' + cap1(WD_FULL[wdi(d)]) + ', ' + dm(d) + '</b><span class="sb">' + (isQuick(s) ? 'Marcado sem as cargas' : [s.dur ? s.dur + ' min' : '', pl(setsOf(s), 'série', 'séries'), v ? fint(v) + ' kg' : ''].filter(Boolean).join(', ')) + '</span></span>' + svg('next') + '</button>'; }).join('') + '</div>' + (S.length > 8 ? '<div style="margin-top:10px">' + bt('fold', tudo ? 'Mostrar menos' : 'Ver todos os ' + S.length, { c: 'go sec2', v: 'hist' }) + '</div>' : '') : vazio);
 }
 function segCargas() {
-  const W = PLAN[ST.evoW] ? ST.evoW : 'A', EP = PLAN[W], E = EP.ex.find(x => x.id === ST.evoEx) || EP.ex[0], sg = sugOf(E), dk = DEMO_OF[E.id], ano = d => d.getFullYear() !== nowD().getFullYear() ? ' ' + String(d.getFullYear()).slice(2) : '';
-  const rows = EP.ex.map(e => { const l = sessWith(e.id).slice(-1)[0], b = l ? bestOf(e, l.ex[e.id]) : null, df = b && e.kg != null ? Math.round((b - e.kg) * 100) / 100 : null, bom = df != null && (e.assist ? df < 0 : df > 0), k = sugOf(e).k; return '<button type="button" class="tb' + (e.id === E.id ? ' on' : '') + '" data-a="evoEx" data-v="' + e.id + '" aria-pressed="' + (e.id === E.id) + '"><span>' + esc(curto(e)) + (['up', 'upq', 'nivel'].includes(k) ? ' <span class="okc" title="pronto pra progredir">' + (e.assist ? '↓' : '↑') + '</span>' : '') + '</span><span class="t2">' + (e.kg != null ? fk(e.kg) : '–') + '</span><span>' + (b ? fk(b) : '–') + '</span><span class="' + (bom ? 'okc' : 't2') + '">' + (df == null ? '–' : df > 0 ? '+' + fk(df) : df < 0 ? '−' + fk(-df) : '0') + '</span></button>'; }).join('');
+  const W = PLAN[ST.evoW] ? ST.evoW : 'A', EP = PLAN[W], TU = trocasUsadas(W), E = EP.ex.concat(TU).find(x => x.id === ST.evoEx) || EP.ex[0], sg = sugOf(E), dk = DEMO_OF[E.id], ano = d => d.getFullYear() !== nowD().getFullYear() ? ' ' + String(d.getFullYear()).slice(2) : '';
+  const rows = EP.ex.concat(TU).map(e => { const l = sessWith(e.id).slice(-1)[0], b = l ? bestOf(e, l.ex[e.id]) : null, df = b && e.kg != null ? Math.round((b - e.kg) * 100) / 100 : null, bom = df != null && (e.assist ? df < 0 : df > 0), k = sugOf(e).k; return '<button type="button" class="tb' + (e.id === E.id ? ' on' : '') + '" data-a="evoEx" data-v="' + e.id + '" aria-pressed="' + (e.id === E.id) + '"><span>' + esc(curto(e)) + (['up', 'upq', 'nivel'].includes(k) ? ' <span class="okc" title="pronto pra progredir">' + (e.assist ? '↓' : '↑') + '</span>' : '') + (e.vaga ? '<small>troca</small>' : '') + '</span><span class="t2">' + (e.kg != null ? fk(e.kg) : '–') + '</span><span>' + (b ? fk(b) : '–') + '</span><span class="' + (bom ? 'okc' : 't2') + '">' + (df == null ? '–' : df > 0 ? '+' + fk(df) : df < 0 ? '−' + fk(-df) : '0') + '</span></button>'; }).join('');
   const pts = histOf(E).filter(h => h.kg).map(h => ({ v: h.kg, d: h.d ? dm(pd(h.d)) + ano(pd(h.d)) : 'planilha', t: h.src === 'app' ? 'app' : 'ref' })).slice(-16);
   return '<div class="wsel" style="margin:22px 0 18px" role="tablist">' + TABS.map(L => '<button type="button" role="tab" data-a="evoW" data-v="' + L + '" aria-selected="' + (L === W) + '" class="' + (L === W ? 'on' : '') + '">' + plate(L, L === W ? '' : 'p-off') + '<span>' + esc(PLAN[L].short.split(' · ')[0]) + '</span></button>').join('') + '</div>'
     + '<div class="card" data-k="det"><h2 class="h2">' + esc(E.n) + '</h2><p class="sug ' + (SELO[sg.k] || [''])[0] + '" style="margin:6px 0 12px">' + ((SELO[sg.k] || [0, () => ''])[1](E) ? '<b>' + SELO[sg.k][1](E) + '.</b> ' : '') + esc(sg.txt) + '</p>' + (pts.length ? grafico('ex-' + E.id, pts, { un: ' kg', nome: E.n }) + '<p class="xs t3" style="margin-top:8px">Vermelho: treinos no app. Quadrado: planilha e anotações.' + (E.assist ? ' Aqui descer é bom: é menos ajuda.' : '') + '</p>' : '<p class="nota">Sem carga registrada ainda.</p>') + (dk ? comoFazer([dk]) : '') + '</div>'
@@ -2224,6 +2428,55 @@ function viewEvolucao() {
   return topo('Evolução', '') + '<main><div style="margin-top:6px">' + seg('seg', s, [['geral', 'Geral'], ['cargas', 'Cargas'], ['corpo', 'Corpo'], ['barra', 'Barra'], ['fotos', 'Fotos']]) + '</div>' + f() + '</main>';
 }
 
+// ═════════ PANORAMA, TROCA E ILHA (folhas) ═════════
+const horaFim = min => { const t = new Date(Date.now() + min * 60000); return t.getHours() + 'h' + pad2(t.getMinutes()); };
+// O que falta e quanto já foi. Tocar num exercício vai direto pra ele.
+function folPan(s) {
+  const W = s.W, dr = D().drafts[W]; if (!PLAN[W] || !dr) return null;
+  const g = workoutProgress(W), F = ST.focus && ST.focus.W === W ? ST.focus : null, q = filaDe(W), at = F && q[Math.max(0, Math.min(F.at, q.length - 1))], ag = at ? chaveP(at) : null, el = dr.day ? null : elapsedMs(dr, Date.now()), fm = faltaMin(W), X = {}, falta = [], feito = []; let n = 0;
+  const lin = (id, a, nome, sub, r) => '<button type="button" class="lin pnl' + (ag === id && !g.full ? ' ag' : '') + '" data-a="panVai" data-v="' + id + '" data-w="' + W + '" data-k="pn-' + id + '">' + a + '<span class="sp"><b>' + esc(nome) + '</b><span class="sb">' + esc(sub) + '</span></span>' + (r || svg('next')) + '</button>';
+  blocosDe(W).forEach(b => {
+    if (b.k === 'barra') { const B = barraStage(), f = blocoFalta(W, b), a = anel(B.sets - f, B.sets, ++n); (f ? falta : feito).push(lin('barra', a, 'Barra: ' + B.n.toLowerCase(), f ? (f < B.sets ? pl(f, 'série', 'séries') + ' de ' + B.sets : pl(f, 'série', 'séries')) : (dr.barra || []).filter(r => r && r.done).map(r => r.v).join('·') + ' ' + unitTxt(B.unit, 2))); return; }
+    b.vagas.forEach(v => segsDe(W, v).forEach(e => {
+      const ok = seriesOk(dr, e.id), f = Math.max(0, e.s - exFeitas(W, e)), a = anel(e.s - f, e.s, ++n); if (ok.length) X[e.id] = ok;
+      const fez = ok.length ? (e.mode === 'corpo' ? '' : kgRange(ok) + ' kg × ') + repsTxt(ok) : '', sg = f && !ok.length ? sugOf(e) : null;
+      if (f) falta.push(lin(e.id, a, e.n, ok.length ? (f === 1 ? 'Falta 1 série' : 'Faltam ' + f + ' séries') + ', já fez ' + fez : pl(f, 'série', 'séries') + (sg.kg != null && e.mode !== 'corpo' ? ', ' + fk(sg.kg) + ' kg' : '') + (b.vagas.length > 1 ? ', no tri-set' : ''))); else feito.push(lin(e.id, a, e.n, fez));
+    }));
+  });
+  const op = q.filter(p => p.t === 'check' && !passoFeito(W, p) && p.k !== 'cardio' && p.k !== 'finisher' ? !g.sd : p.t === 'check' && !passoFeito(W, p)), v = volOf({ ex: X }), fs = g.stot - g.sd;
+  return ['Panorama', TR(W) + ', ' + esc(PLAN[W].title.toLowerCase()) + (dr.day ? ', ' + niceDay(dr.day) : ''),
+    '<div class="pnt"><div class="row" style="align-items:flex-end;gap:14px"><b class="num">' + g.pct + '%</b><p class="sp">' + (g.full ? 'Tudo feito: ' + g.stot + ' séries' : '<b>' + g.sd + ' de ' + g.stot + '</b> séries feitas<br>' + (fs === 1 ? 'falta 1' : 'faltam ' + fs) + (g.rem ? ', em ' + pl(g.rem, 'exercício', 'exercícios') : '')) + '</p></div>' + trk(g.sd, g.stot, g.full ? 'k' : 'g') + '</div>'
+    + '<div class="trio"><div><b' + (el != null && el <= 14400000 ? ' data-clk="' + W + '"' : '') + '>' + (el == null || el > 14400000 ? '–' : fmtClock(el)) + '</b><span>' + (isPaused(dr) ? 'pausado' : 'de treino') + '</span></div><div><b>' + (g.full ? '0' : fm) + ' min</b><span>' + (g.full ? 'faltando' : dr.day || isPaused(dr) ? 'faltando, mais ou menos' : 'pra acabar, umas ' + horaFim(fm)) + '</span></div><div><b>' + (v ? fint(v) : g.sd) + '</b><span>' + (v ? 'kg até agora' : 'séries até agora') + '</span></div></div>'
+    + (falta.length ? '<div><h3 class="h3 pnh">Falta<span>' + falta.length + '</span></h3><div class="lst">' + falta.join('') + '</div></div>' : '')
+    + (op.length ? '<div><h3 class="h3 pnh">Fora da conta<span>opcional</span></h3><div class="lst">' + op.map(p => lin('c-' + p.k, anel(0, 1, ''), CHECKS[p.k].n, p.k === 'cardio' ? '400 kcal, se não tiver jiu no dia' : CHECKS[p.k].g)).join('') + '</div></div>' : '')
+    + (feito.length ? '<div><h3 class="h3 pnh">Feito<span>' + feito.length + '</span></h3><div class="lst">' + feito.join('') + '</div></div>' : '')
+    + '<div class="col" style="gap:10px">' + (g.sd ? bt('finish', 'Finalizar ' + TR(W, 1), { c: 'go' + (g.full ? '' : ' sec2'), v: W }) : '') + (F ? bt('focoX', 'Abrir a lista completa', { c: 'go sec2' }) : '') + '</div>'];
+}
+
+// Máquina ocupada: fazer depois, pegar outro ou digitar o que ele achou
+function folTroca(s) {
+  const W = s.W, e = W && PLAN[W] && exsDe(W).find(x => x.id === s.id), vaga = e && vagaDe(W, s.id); if (!vaga) return null;
+  const dr = D().drafts[W], feitas = segsDe(W, vaga).reduce((a, x) => a + exFeitas(W, x), 0), resta = vaga.s - feitas, B = blocosDe(W), bl = blocoDe(W, s.id), i = B.indexOf(B.find(b => b.k === bl.k)), dp = B.find((b, x) => x > i && blocoFalta(W, b)), nomeB = b => b.k === 'barra' ? 'a barra' : curto(segsDe(W, b.vagas[0]).slice(-1)[0]).toLowerCase() + (b.vagas.length > 1 ? ' e o resto do tri-set' : '');
+  const ult = id => { const l = sessWith(id).slice(-1)[0]; if (!l) return ''; const x = exInfo(id), rows = l.ex[id]; return (x.mode === 'corpo' ? repsTxt(rows) + ' reps' : kgRange(rows) + ' kg') + '<small>' + dm(pd(l.day)) + '</small>'; };
+  const lin = (id, tag) => { const x = id === vaga.id ? vaga : exInfo(id), u = ult(id), eq = ALT[id.replace(/_f$/, '')]; return '<button type="button" class="lin" data-a="troca" data-v="' + esc(id) + '" data-k="tr-' + esc(id) + '">' + mini(id) + '<span class="sp"><b>' + esc(x.n.replace(' (força)', '')) + '</b><span class="sb">' + esc(tag || (eq ? eq[1] : 'Você já usou aqui')) + '</span></span>' + (u ? '<span class="ulk">' + u + '</span>' : '') + '</button>'; };
+  const L = opcoesDe(W, vaga.id), volta = e.id !== vaga.id && !segsDe(W, vaga).some(x => x.id === vaga.id && x.s > exFeitas(W, x));
+  return ['Trocar exercício', esc(e.n), (feitas ? '<p class="nota">' + (feitas === 1 ? 'A série que você já fez fica salva' : 'As ' + feitas + ' séries que você já fez ficam salvas') + ' em ' + esc(curto(segsDe(W, vaga).find(x => exFeitas(W, x)) || e).toLowerCase()) + '. O que entrar pega ' + (resta === 1 ? 'a que falta' : 'as ' + resta + ' que faltam') + '.</p>' : '')
+    + (dp ? '<div class="lst">' + bt('depois', '<span class="mini sf">' + svg('depois') + '</span><span class="sp"><b>Fazer depois</b><span class="sb">Agora vem ' + esc(nomeB(dp)) + ', e este fica logo em seguida</span></span>', { c: 'lin', v: bl.k, x: ' data-w="' + W + '"' }) + '</div>' : '')
+    + '<div><h3 class="h3 pnh">Trocar por</h3><div class="lst">' + (volta ? lin(vaga.id, 'Voltar pro original') : '') + L.map(id => lin(id)).join('')
+    + '<div class="lin outro"><label class="sp"><b>Outro exercício</b><input class="inp" data-in="outro" enterkeyhint="done" autocomplete="off" autocapitalize="sentences" maxlength="48" placeholder="Escreve o nome dele"></label>' + bt('trocaNova', 'Usar', { x: ' data-w="' + W + '"' }) + '</div></div></div>'
+    + '<p class="nota">Vale só pra este treino. No próximo ' + TR(W, 1) + ' volta ' + esc(curto(vaga).toLowerCase()) + ', e a carga de cada um fica guardada separada.</p>'];
+}
+
+// Dynamic Island: como ligar
+function folIlha() {
+  const c = ST.cfg, P = ['Abre o app Atalhos, toca no + e dá o nome <b>FOCO Descanso</b>, igualzinho.', 'Busca <b>timer</b> e adiciona a ação de iniciar um timer, do Relógio.', 'Toca no número e escolhe <b>Entrada do Atalho</b> (em inglês, Shortcut Input). Na unidade, segundos. Salva.'];
+  return ['Dynamic Island', 'O descanso contando na ilha do iPhone', '<p class="nota">Um app de tela de início não consegue desenhar na ilha sozinho. Quem aparece lá é o timer do iPhone, e o FOCO liga ele por um atalho. Já tem o atalho FOCO Descanso? Pula pro teste.</p>'
+    + '<ol class="passos">' + P.map(t => '<li><span>' + t + '</span></li>').join('') + '</ol>'
+    + '<div class="lst"><a class="lin" href="' + ilhaUrl(10, false) + '"><span class="sp"><b>Testar com 10 segundos</b><span class="sb">Depois volta pro FOCO na mão</span></span>' + svg('next') + '</a><a class="lin" href="' + ilhaUrl(10, true) + '"><span class="sp"><b>Testar voltando sozinho</b><span class="sb">Se o iPhone reabrir o FOCO, liga a segunda chave</span></span>' + svg('next') + '</a></div>'
+    + '<div class="lst">' + sw('ilha', c.ilha, 'Mandar todo descanso pra ilha', 'Marcou a série, o timer do iPhone começa. O bipe do FOCO fica quieto') + sw('ilhaVolta', c.ilhaVolta, 'Voltar sozinho pro FOCO', 'Só liga se o segundo teste funcionou aí') + '</div>'
+    + '<p class="nota">Pular ou esticar o descanso no FOCO não mexe no timer do iPhone: ele toca na hora que foi marcado.</p>'];
+}
+
 // ═════════ FOLHAS ═════════
 function openSheet(o) { if (ST.sheet) ST.back.push(ST.sheet); ST.sheet = o; render(); const f = document.querySelector('#sheet .fol'); if (f) f.scrollTop = 0; }
 ST.back = [];
@@ -2257,25 +2510,25 @@ function folHg() {
 const sw = (k, on, t, d) => '<button type="button" class="sw" role="switch" aria-checked="' + !!on + '" data-a="cfg" data-v="' + k + '"><span class="sp"><b>' + t + '</b><span class="d">' + d + '</span></span><i></i></button>';
 function folCfg() {
   const c = ST.cfg, t0 = today();
-  return ['Ajustes', '', '<div><h3 class="h3" style="margin-bottom:10px">Durante o treino</h3><div class="lst">' + sw('autoRest', c.autoRest, 'Descanso automático', 'Marcou a série, começa a contar o descanso do exercício') + sw('sound', c.sound, 'Som no fim do descanso', 'Toca por cima da música, sem pausar. No silencioso não toca') + sw('wake', c.wake, 'Tela sempre acesa', 'Enquanto tem treino aberto') + sw('fundo', actBgOn, 'Lendas no fundo', 'Fotos de ação no treino e no descanso, trocando a cada 20 s') + '</div></div>'
+  return ['Ajustes', '', '<div><h3 class="h3" style="margin-bottom:10px">Durante o treino</h3><div class="lst">' + sw('autoRest', c.autoRest, 'Descanso automático', 'Marcou a série, começa a contar o descanso do exercício') + sw('sound', c.sound, 'Som no fim do descanso', 'Toca por cima da música, sem pausar. No silencioso não toca') + sw('wake', c.wake, 'Tela sempre acesa', 'Enquanto tem treino aberto') + sw('fundo', actBgOn, 'Lendas no fundo', 'Fotos de ação no treino e no descanso, trocando a cada 20 s') + bt('sheet', '<span class="sp"><b>Dynamic Island</b><span class="sb">' + (c.ilha ? 'Ligada: todo descanso vai pra ilha' : 'Descanso contando na ilha do iPhone') + '</span></span>' + svg('next'), { c: 'lin', v: 'ilha' }) + '</div></div>'
     + '<div><h3 class="h3" style="margin-bottom:10px">Abrir o app em</h3>' + seg('home', c.home, [['hoje', 'Hoje'], ['treino', 'Treino'], ['meta', 'Meta 27']]) + '</div>'
     + (t0 <= TRIP_FIM ? '<div><h3 class="h3" style="margin-bottom:10px">Viagem</h3><div class="lst">' + sw('travel', c.travel === true, 'Modo viagem', TRIP_NOME + ', até ' + dm(pd(TRIP_FIM)) + '. Troca a agenda por um treino de corpo todo, sem academia') + '</div></div>' : '')
     + '<div><h3 class="h3">Backup</h3><p class="sm t2" style="margin:4px 0 12px">Tudo mora só neste aparelho. O arquivo leva cargas, presença, peso, dieta, hand grip e fotos. ' + (c.backup ? 'Último: ' + dmY(pd(c.backup)) + '.' : 'Nenhum feito por aqui ainda.') + '</p><div class="duo">' + bt('export', 'Fazer backup', { x: ' style="min-height:50px;border-radius:25px"' }) + '<label class="bt" style="min-height:50px;border-radius:25px;cursor:pointer">Restaurar<input type="file" accept="application/json,.json" hidden data-in="import"></label></div></div>'
     + '<div class="lst">' + bt('sheet', '<span class="sp"><b>O que mudou no FOCO 7</b><span class="sb">Onde foi parar cada coisa</span></span>' + svg('next'), { c: 'lin', v: 'novo' }) + bt('recarrega', '<span class="sp"><b>Buscar atualização</b><span class="sb">Versão ' + VERSAO + '. Recarrega o app, sem mexer nos seus dados</span></span>' + svg('redo'), { c: 'lin' }) + '</div>'];
 }
 function folNovo() {
-  const L = [['Modo foco', 'O treino abre em tela cheia, uma série por vez, com botões grandes pra carga e reps. No descanso, uma lenda e a contagem. Prefere a lista? Toque em Lista, no canto.'], ['Sua semana na barra', 'Cada treino de musculação vira uma anilha e cada jiu vira uma listra na faixa.'], ['Semana e Grade', 'Agora ficam no topo da aba Hoje, que é a primeira que abre. Prefere abrir na Meta 27? Troca em Ajustes.'], ['Descanso automático', 'Marcou a série, a contagem começa sozinha. Dá pra desligar em Ajustes.'], ['Passar pra outro dia', 'Voltou o botão de adiar treino, na agenda de hoje.'], ['Funciona sem internet', 'Depois de abrir uma vez, o app abre mesmo sem sinal.'], ['Backup completo', 'Agora leva também peso, cintura, dieta e pump. Fica em Ajustes.']];
+  const L = [['Modo foco', 'O treino abre em tela cheia, uma série por vez, com botões grandes pra carga e reps. No descanso, uma lenda e a contagem. Prefere a lista? Toque em Lista, no canto.'], ['Máquina ocupada? Troca', 'O botão Trocar fica na foto do exercício e no descanso. Dá pra fazer depois, pegar outro do mesmo músculo ou escrever o que você achou. O que já foi feito fica salvo.'], ['Panorama do treino', 'Toque na % lá em cima: aparece quanto já foi, o que falta e a que horas acaba. Toque num exercício pra ir direto pra ele.'], ['Dynamic Island', 'Em Ajustes, dá pra mandar todo descanso pra ilha do iPhone. Precisa de um atalho, e o passo a passo tá lá.'], ['Sua semana na barra', 'Cada treino de musculação vira uma anilha e cada jiu vira uma listra na faixa.'], ['Semana e Grade', 'Agora ficam no topo da aba Hoje, que é a primeira que abre. Prefere abrir na Meta 27? Troca em Ajustes.'], ['Descanso automático', 'Marcou a série, a contagem começa sozinha. Dá pra desligar em Ajustes.'], ['Passar pra outro dia', 'Voltou o botão de adiar treino, na agenda de hoje.'], ['Funciona sem internet', 'Depois de abrir uma vez, o app abre mesmo sem sinal.'], ['Notion', 'O FOCO guarda tudo no iPhone. No fim do treino e na Semana tem o botão que manda pro Notion pelo menu do iPhone.'], ['Backup completo', 'Agora leva também peso, cintura, dieta e pump. Fica em Ajustes.']];
   return ['FOCO 7', 'O que mudou', '<div class="col" style="gap:18px">' + L.map(x => '<div><h3 class="h3">' + x[0] + '</h3><p class="nota" style="margin-top:3px">' + x[1] + '</p></div>').join('') + '</div><p class="nota">Seus treinos, cargas, fotos e foguinho continuam iguais.</p>' + bt('novoX', 'Entendi', { c: 'go' })];
 }
 function folSess(s) {
   const x = D().sessions.find(q => q.id === s.id); if (!x) return null; const P = PLAN[x.w], d = pd(x.day), v = volOf(x);
-  const ex = P ? P.ex.filter(e => x.ex[e.id]).concat(Object.keys(x.ex).filter(id => !P.ex.some(e => e.id === id)).map(id => EXBY[id] || { id, n: id })) : [];
-  return [TR(x.w), cap1(WD_FULL[wdi(d)]) + ', ' + dmY(d), (isQuick(x) ? '<p class="nota">Você marcou presença, sem anotar as cargas.</p>' + bt('fill', 'Lançar as cargas', { c: 'go', v: x.day, x: ' data-w="' + x.w + '"' }) : '<div class="trio"><div><b>' + (x.dur ? x.dur + ' min' : '–') + '</b><span>de treino</span></div><div><b>' + setsOf(x) + '</b><span>séries</span></div><div><b>' + (v ? fint(v) : repsOf(x)) + '</b><span>' + (v ? 'kg no total' : 'repetições') + '</span></div></div><div class="lst">' + ex.map(e => '<div class="lin"><span class="sp"><b>' + esc(e.n) + '</b><span class="sb">' + x.ex[e.id].map(r => (e.mode === 'corpo' ? '' : fk(r.kg) + ' kg × ') + r.reps).join(', ') + '</span></span></div>').join('') + (x.barra ? '<div class="lin"><span class="sp"><b>Barra: ' + esc((BARRA[x.barra.stage] || { n: 'livre' }).n.toLowerCase()) + '</b><span class="sb">' + x.barra.vals.join(', ') + ' ' + unitTxt((BARRA[x.barra.stage] || {}).unit, 2) + '</span></span></div>' : '') + '</div>') + bt('delS', svg('trash') + 'Apagar este treino', { c: 'go sec2', v: x.id, x: ' style="background:none;color:var(--redt)"' })];
+  const ex = P ? exsSess(x, true) : [];
+  return [TR(x.w), cap1(WD_FULL[wdi(d)]) + ', ' + dmY(d), (isQuick(x) ? '<p class="nota">Você marcou presença, sem anotar as cargas.</p>' + bt('fill', 'Lançar as cargas', { c: 'go', v: x.day, x: ' data-w="' + x.w + '"' }) : '<div class="trio"><div><b>' + (x.dur ? x.dur + ' min' : '–') + '</b><span>de treino</span></div><div><b>' + setsOf(x) + '</b><span>séries</span></div><div><b>' + (v ? fint(v) : repsOf(x)) + '</b><span>' + (v ? 'kg no total' : 'repetições') + '</span></div></div><div class="lst">' + ex.map(e => '<div class="lin"><span class="sp"><b>' + esc(e.n) + '</b><span class="sb">' + x.ex[e.id].map(r => (e.mode === 'corpo' ? '' : fk(r.kg) + ' kg × ') + r.reps).join(', ') + (e.vaga ? '<br>No lugar de ' + esc(curto(EXBY[e.vaga]).toLowerCase()) : '') + '</span></span></div>').join('') + (x.barra ? '<div class="lin"><span class="sp"><b>Barra: ' + esc((BARRA[x.barra.stage] || { n: 'livre' }).n.toLowerCase()) + '</b><span class="sb">' + x.barra.vals.join(', ') + ' ' + unitTxt((BARRA[x.barra.stage] || {}).unit, 2) + '</span></span></div>' : '') + '</div>' + bt('manda', svg('envia') + 'Mandar pro Notion', { c: 'go sec2', v: x.id })) + bt('delS', svg('trash') + 'Apagar este treino', { c: 'go sec2', v: x.id, x: ' style="background:none;color:var(--redt)"' })];
 }
 const folAsk = s => [esc(s.q), '', '<p class="nota">' + esc(s.s) + '</p><div class="col" style="gap:10px">' + bt('askOk', esc(s.ok), { c: 'go' }) + bt('shX', 'Cancelar', { c: 'go sec2' }) + '</div>'];
 const pergunta = (q, s, ok, fn) => openSheet({ t: 'ask', q, s, ok, fn });
 function viewSheet() {
-  const s = ST.sheet; if (!s) return ''; const r = { dia: folDia, mes: folMes, demo: folDemo, hg: folHg, cfg: folCfg, sess: folSess, novo: folNovo, ask: folAsk }[s.t](s); if (!r) return '';
+  const s = ST.sheet; if (!s) return ''; const r = { dia: folDia, mes: folMes, demo: folDemo, hg: folHg, cfg: folCfg, sess: folSess, novo: folNovo, ask: folAsk, pan: folPan, troca: folTroca, ilha: folIlha }[s.t](s); if (!r) return '';
   return '<div class="ov" data-a="shX" data-k="ov"><div class="fol" role="dialog" aria-modal="true" aria-label="' + r[0] + '" data-k="fol-' + s.t + (s.key || s.id || s.m || '') + '"><div class="fh"><div class="sp"><h2 class="h2">' + r[0] + '</h2>' + (r[1] ? '<p class="sm t2" style="margin-top:2px">' + r[1] + '</p>' : '') + '</div>' + bt('shX', svg('x'), { c: 'ib bg', l: 'Fechar' }) + '</div><div class="fb">' + r[2] + '</div></div></div>';
 }
 function viewViewer() { const V = ST.viewer; return V ? '<div class="vw"><div class="vb"><span class="sp">' + esc(V.title) + '</span>' + (V.id ? bt('delPhoto', 'Apagar') : '') + bt('viewX', svg('x'), { c: 'ib bg', l: 'Fechar' }) + '</div><img src="' + V.src + '" alt="' + esc(V.title) + '"></div>' : ''; }
@@ -2340,7 +2593,7 @@ let AC = null;
 function somPronto() { if (!ST.cfg.sound) return; try { if (!AC) { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; AC = new (window.AudioContext || window.webkitAudioContext)(); } if (AC.state !== 'running') AC.resume(); } catch (e) {} }
 function bip() { if (!ST.cfg.sound || !AC) return; try { const t = AC.currentTime + 0.02;[[0, 784], [0.16, 784], [0.32, 1175]].forEach(([o, f]) => { const s = AC.createOscillator(), g = AC.createGain(); s.type = 'triangle'; s.frequency.value = f; g.gain.setValueAtTime(0.0001, t + o); g.gain.exponentialRampToValueAtTime(0.5, t + o + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + o + (o ? 0.3 : 0.13)); s.connect(g).connect(AC.destination); s.start(t + o); s.stop(t + o + 0.35); }); } catch (e) {} }
 function toque() { // vibraçãozinha: no iPhone, o "switch" nativo dá o toque
-  try { if (navigator.vibrate) { navigator.vibrate(12); return; } let l = document.getElementById('hap'); if (!l) { l = document.createElement('label'); l.id = 'hap'; l.className = 'hap'; l.setAttribute('aria-hidden', 'true'); l.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(l); } l.click(); } catch (e) {}
+  try { if (navigator.vibrate) { navigator.vibrate(12); return; } let l = document.getElementById('hap'); if (!l) { l = document.createElement('label'); l.id = 'hap'; l.className = 'hap'; l.setAttribute('aria-hidden', 'true'); l.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.appendChild(l); } l.click(); const i = l.firstChild; if (i && document.activeElement === i) i.blur(); } catch (e) {}
 }
 // relógios: só trocam o texto, sem redesenhar
 setInterval(() => {
@@ -2349,13 +2602,15 @@ setInterval(() => {
   if (ST.focus && ST.focus.sw) q('#sw', el => { el.textContent = Math.floor((now - ST.focus.sw) / 1000) + ' s'; });
   if (!ST.rest) return; const l = restLeft();
   if (l > 0) { q('[data-rest]', el => { const t = mmss(l); if (el.textContent !== t) el.textContent = t; }); q('#enche', el => { el.style.width = (1 - l / ST.rest.dur) * 100 + '%'; }); q('#restc', el => { el.setAttribute('stroke-dashoffset', (2 * Math.PI * 92 * (1 - l / ST.rest.dur)).toFixed(1)); }); q('a[data-ilha]', el => el.setAttribute('href', ilhaUrl(l))); return; }
-  if (!ST.rest.fim) { ST.rest.fim = true; if (l > -20) { bip(); toque(); } if (ST.focus) { stopRest(true); if (l > -20) toast('Bora, próxima série', 1600); } render(); } else if (l < -15) stopRest();
+  if (!ST.rest.fim) { ST.rest.fim = true; if (l > -20) { if (!ST.cfg.ilha) bip(); toque(); } if (ST.focus) { stopRest(true); if (l > -20) toast('Bora, próxima série', 1600); } render(); } else if (l < -15) stopRest();
 }, 400);
 
 // ═════════ AÇÕES ═════════
+// Saiu do modo foco: a lista já abre no exercício da vez
+function mostraEx(W) { const id = D().drafts[W] && proxAberto(W), c = id && id !== exsDe(W)[0].id && document.querySelector('[data-k="x-' + id + '"]'), b = document.querySelector('.wbar'), t = document.querySelector('.top'); if (c && b && t) window.scrollTo(0, Math.max(0, window.scrollY + c.getBoundingClientRect().top - b.offsetHeight - t.offsetHeight - 12)); }
 const vaiPra = (tab) => { ST.tab = tab; ST.fold = {}; ST.sumText = null; ST.pt = null; };
 function lancar(key, w) {
-  const go = () => { ST.sheet = null; ST.back = []; ST.fillDay = key; ST.selW = w; ST.exOpen = PLAN[w].ex[0].id; vaiPra('treino'); render(); topoPg(); }, dr = D().drafts[w];
+  const go = () => { ST.sheet = null; ST.back = []; ST.fillDay = key; ST.selW = w; ST.exOpen = exsDe(w)[0].id; vaiPra('treino'); render(); topoPg(); }, dr = D().drafts[w];
   if (dr && dr.day !== key) pergunta('Já tem um ' + TR(w, 1) + ' aberto', 'Pra lançar ' + niceDay(key) + ', o registro aberto precisa ser descartado. As séries marcadas nele somem.', 'Descartar e lançar', () => { mut(d => { delete d.drafts[w]; }, true); go(); }); else go();
 }
 const valorStep = (k, v, d, e) => { const c = num(v) ?? 0, p = k === 'kg' ? (e && e.eq === 'db' ? (c < 10 || (d < 0 && c <= 10) ? 1 : 2) : 2.5) : (e && e.unit === 's') || (k === 'barra' && barraStage().unit === 's') ? 5 : 1; return fk(Math.max(0, c + d * p)); };
@@ -2365,9 +2620,9 @@ const ACT = {
   startW(v) { const pz = isPaused(D().drafts[v]); vaiPra('treino'); ST.selW = v; ST.fillDay = null; ST.exOpen = undefined; ST.sheet = null; ST.back = []; if (D().drafts[v] && !pz) abreFoco(v); else render(); topoPg(); },
   selW(v) { ST.selW = v; ST.exOpen = undefined; ST.fillDay = null; render(); },
   // lista
-  abreEx(v) { const W = curW(), auto = ST.exOpen === undefined ? (D().drafts[W] ? proxAberto(W) : null) : ST.exOpen, g = auto && EXBY[auto] ? grupoDe(W, auto) : [auto]; ST.exOpen = g.includes(v) ? null : v; render(); },
-  tset(v, el) { const { w, id, i, kg, reps } = el.dataset, on = marcaSerie(w, id, +i, kg, reps); toque(); if (on && ST.exOpen !== undefined && grupoDe(w, id).every(x => exFeitas(w, EXBY[x]) >= EXBY[x].s)) { ST.exOpen = proxAberto(w, id); render(); } },
-  tbarra(v, el) { const i = +el.dataset.i, W = el.dataset.w; let on = false; editDraft(W, dr => { const r = browOf(dr, i); r.done = on = !r.done; if (on && r.v === '') r.v = el.dataset.ph || ''; }, true); if (on && ST.cfg.autoRest && !D().drafts[W].day) startRest(60, true); toque(); if (on && ST.exOpen === 'barra' && i === barraStage().sets - 1) ST.exOpen = proxAberto(W); render(); },
+  abreEx(v) { const W = curW(), auto = ST.exOpen === undefined ? (D().drafts[W] ? proxAberto(W) : null) : ST.exOpen, g = ehEx(auto) ? grupoDe(W, auto) : [auto]; ST.exOpen = g.includes(v) ? null : v; render(); },
+  tset(v, el) { const { w, id, i, kg, reps } = el.dataset, on = marcaSerie(w, id, +i, kg, reps); toque(); if (on && ST.exOpen !== undefined && grupoDe(w, id).map(x => exDe(w, x)).every(x => exFeitas(w, x) >= x.s)) { ST.exOpen = proxAberto(w, id); render(); } },
+  tbarra(v, el) { const i = +el.dataset.i, W = el.dataset.w; let on = false; editDraft(W, dr => { const r = browOf(dr, i); r.done = on = !r.done; if (on && r.v === '') r.v = el.dataset.ph || ''; }, true); if (on && ST.cfg.autoRest && !D().drafts[W].day) { startRest(60, true); ilhaPend = 60; } toque(); if (on && ST.exOpen === 'barra' && i === barraStage().sets - 1) ST.exOpen = proxAberto(W); render(); },
   check(v, el) { editDraft(el.dataset.w, dr => { dr.checks[v] = !dr.checks[v]; }, true); toque(); if (D().drafts[el.dataset.w].checks[v]) ST.exOpen = undefined; render(); },
   hist(v) { ST.hOpen[v] = !ST.hOpen[v]; render(); },
   rest(v) { startRest(+v); }, bump(v) { bumpRest(+v); }, restStop() { stopRest(); },
@@ -2378,13 +2633,34 @@ const ACT = {
   sumX() { ST.summary = null; vaiPra('hoje'); ST.view = 'dia'; render(); topoPg(); },
   // modo foco
   foco(v) { abreFoco(v); }, comeca(v) { vaiPra('treino'); ST.fillDay = null; ST.exOpen = undefined; abreFoco(v); topoPg(); },
-  focoX() { const W = ST.focus && ST.focus.W, dr = W && D().drafts[W]; if (dr && !dr.day && !ST.rest && rascVazio(dr)) mut(d => { delete d.drafts[W]; }, true); ST.focus = null; ST.exOpen = undefined; vaiPra('treino'); render(); },
+  focoX() { const W = ST.focus && ST.focus.W, dr = W && D().drafts[W]; if (dr && !dr.day && !ST.rest && rascVazio(dr) && !temTroca(dr)) mut(d => { delete d.drafts[W]; }, true); ST.focus = null; ST.sheet = null; ST.back = []; ST.exOpen = undefined; vaiPra('treino'); render(); if (W) mostraEx(W); },
   focoVai(v) { const F = ST.focus; F.at = Math.max(0, Math.min(+v, filaDe(F.W).length)); F.sw = null; stopRest(true); render(); const m = document.querySelector('.mf .mm'); if (m) m.scrollTop = 0; },
   focoSet(v, el) { const { w, id, i, kg, reps } = el.dataset, on = marcaSerie(w, id, +i, kg, reps); toque(); if (on) { focoAvanca(+v); render(); } },
   focoBarra(v, el) { ACT.tbarra(v, el); const b = D().drafts[el.dataset.w].barra[+el.dataset.i]; if (b && b.done) { focoAvanca(+v); render(); } },
   focoCheck(v, el) { const W = el.dataset.w, k = el.dataset.id; editDraft(W, dr => { dr.checks[k] = !dr.checks[k]; }, true); toque(); if (D().drafts[W].checks[k]) focoAvanca(+v); render(); },
   focoFalta() { const F = ST.focus, j = filaDe(F.W).findIndex(p => p.t !== 'check' && !passoFeito(F.W, p)); if (j >= 0) F.at = j; render(); },
-  mais(v, el) { const { w, id, i, f, ph } = el.dataset; if (f === 'barra') editDraft(w, dr => { const r = browOf(dr, +i); r.v = valorStep('barra', r.v === '' ? ph : r.v, +v); }); else editDraft(w, dr => { const r = rowOf(dr, id, +i); r[f] = valorStep(f, r[f] === '' ? ph : r[f], +v, EXBY[id]); }); toque(); },
+  mais(v, el) { const { w, id, i, f, ph } = el.dataset; if (f === 'barra') editDraft(w, dr => { const r = browOf(dr, +i); r.v = valorStep('barra', r.v === '' ? ph : r.v, +v); }); else editDraft(w, dr => { const r = rowOf(dr, id, +i); r[f] = valorStep(f, r[f] === '' ? ph : r[f], +v, exInfo(id)); }); toque(); },
+  // panorama e trocas
+  pan(v) { openSheet({ t: 'pan', W: v }); },
+  panVai(v, el) {
+    const W = el.dataset.w; ST.sheet = null; ST.back = [];
+    if (!ST.focus) { ST.focus = { W, at: 0 }; ST.selW = W; ST.tab = 'treino'; if (isPaused(D().drafts[W])) resumeDraft(W); }
+    const F = ST.focus, q = filaDe(W), k = v.replace(/^c-/, ''), L = q.map((p, i) => i).filter(i => chaveP(q[i]) === k), f = L.find(i => !passoFeito(W, q[i])); F.at = f != null ? f : L[0] || 0; F.sw = null; stopRest(true); render();
+  },
+  trocar(v, el) { openSheet({ t: 'troca', W: el.dataset.w, id: v }); },
+  troca(v) {
+    const s = ST.sheet, W = s.W, vg = vagaDe(W, s.id), bl = vg && blocoDe(W, s.id); if (!vg || !trocaEx(W, vg.id, v)) { closeSheet(); return toast('Esse já tá com todas as séries feitas'); }
+    ST.sheet = null; ST.back = []; ST.exOpen = v; const F = ST.focus; if (F) { const j = filaDe(W).findIndex(p => p.bl === bl.k && !passoFeito(W, p)); if (j >= 0) F.at = j; F.sw = null; ST.exOpen = undefined; }
+    toque(); render(); toast(v === vg.id ? 'Voltou o original' : 'Trocado, só neste treino');
+  },
+  trocaNova(v, el) { const i = document.querySelector('#sheet input[data-in=outro]'), n = i ? i.value : ''; if (n.trim().length < 2) { if (i) i.focus(); return toast('Escreve o nome do exercício'); } const id = novoEx(el.dataset.w, n); if (!id) return toast('Esse já tá no treino de hoje'); if (i) i.blur(); ACT.troca(id); },
+  depois(v, el) {
+    const W = el.dataset.w, B = deixaDepois(W, v); if (!B) return toast('Só falta esse'); ST.sheet = null; ST.back = [];
+    const F = ST.focus; if (F) { const j = filaDe(W).findIndex(p => p.bl === B.k && !passoFeito(W, p)); if (j >= 0) F.at = j; F.sw = null; ST.exOpen = undefined; } else ST.exOpen = B.k === 'barra' ? 'barra' : (B.vagas.flatMap(x => segsDe(W, x)).find(e => exFeitas(W, e) < e.s) || {}).id;
+    toque(); render(); toast('Ficou pra depois');
+  },
+  // o app não tem acesso ao Notion: abre o menu de compartilhar do iPhone, que tem o Notion na lista
+  async manda(v) { const s = D().sessions.find(x => x.id === v); if (s) await compartilha(treinoTxt(s)); }, async mandaSem(v) { await compartilha(weekSummaryText(pd(v))); },
   crono(v, el) { const F = ST.focus; if (!F.sw) { F.sw = Date.now(); render(); return; } const s = Math.max(1, Math.round((Date.now() - F.sw) / 1000)); F.sw = null; const { w, id, i } = el.dataset; editDraft(w, dr => { if (id) rowOf(dr, id, +i).reps = String(s); else browOf(dr, +i).v = String(s); }); },
   // presença
   gymFui(v, el) { gymFui(v, el.dataset.w); toque(); }, gymNao(v, el) { gymNao(v, el.dataset.w); }, jiuFui(v) { jiuFui(v); toque(); }, jiuNao(v) { jiuNao(v); }, pump(v) { togglePump(v); toque(); },
@@ -2392,7 +2668,7 @@ const ACT = {
   // folhas e ajustes
   sheet(v, el) { openSheet({ t: v, id: el.dataset.id, m: el.dataset.m }); }, shX() { closeSheet(); }, askOk() { const f = ST.sheet && ST.sheet.fn; ST.sheet = ST.back.pop() || null; if (f) f(); render(); },
   demo(v) { openSheet({ t: 'demo', keys: v.split(','), i: 0, vi: 0 }); }, demoI(v) { ST.sheet.i = +v; ST.sheet.vi = 0; render(); }, demoV(v) { ST.sheet.vi = +v; render(); },
-  cfg(v) { if (v === 'fundo') { actBgOn = !actBgOn; try { localStorage.setItem('foco_actbg', actBgOn ? '1' : '0'); } catch (e) {} render(); } else if (v === 'travel') { setCfg('travel', ST.cfg.travel !== true); ST.selW = null; ST.exOpen = undefined; render(); } else setCfg(v, !ST.cfg[v]); if (v === 'sound') { somPronto(); if (ST.cfg.sound) setTimeout(bip, 120); } toque(); },
+  cfg(v) { if (v === 'fundo') { actBgOn = !actBgOn; try { localStorage.setItem('foco_actbg', actBgOn ? '1' : '0'); } catch (e) {} render(); } else if (v === 'travel') { setCfg('travel', ST.cfg.travel !== true); ST.selW = null; ST.exOpen = undefined; render(); } else setCfg(v, !ST.cfg[v]); if (v === 'ilhaVolta' && ST.cfg.ilhaVolta && !ST.cfg.ilha) setCfg('ilha', true); if (v === 'sound') { somPronto(); if (ST.cfg.sound) setTimeout(bip, 120); } toque(); },
   home(v) { setCfg('home', v); },
   viagem(v) { setCfg('travel', v === '1'); toast(v === '1' ? 'Modo viagem ligado. Desliga em Ajustes.' : 'Beleza. Se precisar, tá em Ajustes.'); },
   fold(v) { ST.fold[v] = !ST.fold[v]; render(); }, novoX() { ST.sheet = null; ST.back = []; setCfg('news', VERSAO); },
@@ -2414,14 +2690,19 @@ const ACT = {
   async export() { const b = new Blob([JSON.stringify(await montaBackup())], { type: 'application/json' }), n = 'foco-backup-' + today() + '.json'; try { const f = new File([b], n, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Backup FOCO' }); setCfg('backup', today()); return toast('Backup feito'); } } catch (e) { if (e && e.name === 'AbortError') return; } baixa(b, n); setCfg('backup', today()); toast('Backup baixado'); },
   bkDepois() { setCfg('bkSnooze', today()); },
 };
+async function compartilha(t) {
+  try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {} toast(ok ? 'Copiado. Agora é só colar no Notion' : 'Não deu pra compartilhar por aqui');
+}
+function chamaIlha(s) { try { const a = document.createElement('a'); a.href = ilhaUrl(s); document.body.appendChild(a); a.click(); a.remove(); } catch (e) {} }
 function baixa(b, n) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 
 document.addEventListener('click', e => {
   const il = e.target.closest('a[data-ilha]'); if (il) { il.setAttribute('href', ilhaUrl(ilhaSecs())); return; }
   const el = e.target.closest('[data-a]'); if (!el || el.disabled) return; if (el.classList.contains('ov') && e.target !== el) return;
-  const f = ACT[el.dataset.a]; if (f) { e.preventDefault(); somPronto(); f(el.dataset.v, el); }
+  const f = ACT[el.dataset.a]; if (f) { e.preventDefault(); somPronto(); ilhaPend = 0; f(el.dataset.v, el); const s = ilhaPend; ilhaPend = 0; if (s && ST.cfg.ilha && ST.rest) chamaIlha(s); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (ST.sheet) closeSheet(); else if (ST.viewer) ACT.viewX(); else if (ST.focus) ACT.focoX(); } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('div[data-a][role=button]')) { e.preventDefault(); e.target.click(); } else if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.target.blur(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (ST.sheet) closeSheet(); else if (ST.viewer) ACT.viewX(); else if (ST.focus) ACT.focoX(); } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('div[data-a][role=button]')) { e.preventDefault(); e.target.click(); } else if (e.key === 'Enter' && e.target.tagName === 'INPUT') { if (e.target.dataset.in === 'outro') { const b = document.querySelector('#sheet [data-a=trocaNova]'); if (b) b.click(); } else e.target.blur(); } });
 document.addEventListener('focusin', e => { const t = e.target; if (t.tagName === 'INPUT' && t.dataset.in && t.select && t.type !== 'range' && t.type !== 'file') { const v = t.value; setTimeout(() => { try { if (t.value === v) t.select(); } catch (x) {} }, 0); } });
 document.addEventListener('input', e => {
   const el = e.target, k = el.dataset && el.dataset.in; if (!k) return;
@@ -2461,6 +2742,8 @@ document.addEventListener('touchend', e => {
   const velhos = Object.keys(D().drafts).filter(W => { const dr = D().drafts[W]; return rascVazio(dr) && !dr.day && !(ST.focus && ST.focus.W === W) && !(dr.start && Date.now() - dr.start < 4 * 3600000); }); if (velhos.length) mut(d => { velhos.forEach(W => { delete d.drafts[W]; }); }, true);
   render(); idb.all().then(p => { ST.photos = p; if (p.length && ST.tab === 'evolucao') render(); });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} });
+  // guarda as fotos dos exercícios e das trocas pra abrir sem sinal na academia (uma vez, uma de cada vez)
+  setTimeout(async () => { try { if (!window.caches || !navigator.serviceWorker || !navigator.serviceWorker.controller || !navigator.onLine) return; const n = (await caches.keys()).find(k => k.startsWith('foco-')); if (!n) return; const c = await caches.open(n), L = new Set(); TABS.forEach(W => PLAN[W].ex.forEach(e => { [e.id].concat(TROCAS[e.id] || []).forEach(id => { const im = DEMO_OF[id] && imgOf(DEMO_OF[id]); if (im) L.add('ex/' + im + '-0.jpg'); }); })); for (const u of L) if (!(await c.match(u))) await c.add(u); } catch (e) {} }, 9000);
   // virou o dia com o app aberto: atualiza sozinho
   let dia = today(); setInterval(() => { if (today() !== dia) { dia = today(); render(); } }, 30000);
 })();

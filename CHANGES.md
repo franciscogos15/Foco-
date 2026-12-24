@@ -5,6 +5,10 @@ Parte da v6.3. Nenhuma função saiu. Chaves e formatos dos dados iguais: dá pr
 
 **Novo**
 - Modo foco: o "Começar" de Hoje abre o treino em tela cheia, uma série por vez, com botões grandes de carga e reps. "Lista", no canto, volta pra visão de sempre. No descanso, a contagem com uma lenda e a frase. Fechou o app no meio? Volta no mesmo ponto.
+- Trocar exercício: botão "Trocar" na foto (modo foco), no descanso e na lista. "Fazer depois" passa o exercício pra trás do próximo; as alternativas trabalham o mesmo músculo (73, com foto e passo a passo); "Outro exercício" aceita qualquer nome. As séries já feitas ficam no exercício em que foram feitas e o que entrou tem histórico próprio. Vale só pro treino do dia.
+- Panorama: a % no topo abre quanto já foi, o que falta, a hora prevista de acabar e os kg até ali. Tocar num exercício vai direto pra ele.
+- Dynamic Island: em Ajustes dá pra mandar todo descanso pro timer do iPhone (atalho "FOCO Descanso", o mesmo do botão 🏝️ Ilha), com opção de voltar sozinho pro FOCO (x-callback-url com `webapp://`, depende do iPhone).
+- Notion: "Mandar pro Notion" no fim do treino, no treino salvo e na Semana, pelo menu de compartilhar. O app continua sem escrever lá sozinho.
 - Descanso automático ao marcar a série, som no fim e tela acesa durante o treino (dá pra desligar em Ajustes).
 - Resumo ao salvar: volume, recordes, comparação com o último treino igual e o que subir na próxima.
 - A semana virou uma barra: cada musculação é uma anilha e cada jiu, uma listra na faixa.
@@ -30,11 +34,14 @@ Parte da v6.3. Nenhuma função saiu. Chaves e formatos dos dados iguais: dá pr
 - Musculação marcada num sábado pela Meta virava Treino A; agora é Força.
 - Treino que passava da meia-noite contava no dia seguinte; agora vale o dia em que começou.
 - Um único treino salvo com defeito deixava Hoje, Treino e Evolução em branco. Agora o app ignora só a linha estragada.
+- A vibração podia fazer a página pular pro fim da lista.
 - Telas espremidas: check-in da Meta, botões de descanso e a aba do treino sem destaque com as lendas no fundo.
 
 **Técnico**
 - Tela redesenhada por diferença (não troca o HTML inteiro), eventos por `data-a`, índice por dia em memória.
 - Chaves novas: `foco.cfg.v1` (ajustes), `foco.rest.v1` (descanso em andamento), `foco.ui.v1` (onde ele estava). `foco.antes7` é uma cópia dos dados feita na primeira abertura.
+- Campos novos, todos opcionais: `drafts[W].troca` (`{vaga: [{id, n}]}`), `drafts[W].ordem`, `sessions[].troca` (`{quem entrou: vaga}`), `nomes` em `foco.extra.v1`, `ilha` e `ilhaVolta` em `foco.cfg.v1`. A v6.3 abre esses dados sem erro.
+- Fotos das alternativas em `ex/x_*.jpg` (free-exercise-db, domínio público). As miniaturas ficam guardadas pra abrir sem sinal.
 - Fonte Archivo (OFL) em `fonts/archivo-foco.woff2`.
 
 # FOCO v5 (redesign) — notas
