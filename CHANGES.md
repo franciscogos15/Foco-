@@ -1,3 +1,42 @@
+> Vai mudar o app? Leia o `AGENTS.md` primeiro. A fonte é o `index.html` do `main`: puxe antes de editar.
+
+# FOCO v7.0 (visual novo, modo foco e correções, 23/12/2026, feito pelo Claude)
+Parte da v6.3. Nenhuma função saiu. Chaves e formatos dos dados iguais: dá pra voltar pra v6.3 sem perder nada.
+
+**Novo**
+- Modo foco: o "Começar" de Hoje abre o treino em tela cheia, uma série por vez, com botões grandes de carga e reps. "Lista", no canto, volta pra visão de sempre. No descanso, a contagem com uma lenda e a frase. Fechou o app no meio? Volta no mesmo ponto.
+- Descanso automático ao marcar a série, som no fim e tela acesa durante o treino (dá pra desligar em Ajustes).
+- Resumo ao salvar: volume, recordes, comparação com o último treino igual e o que subir na próxima.
+- A semana virou uma barra: cada musculação é uma anilha e cada jiu, uma listra na faixa.
+- Meta 2027 em anel com os 365 dias, mapa por mês e conquistas.
+- Evolução ganhou volume por semana, recordes, constância e gráficos de peso, cintura, gordura e massa livre.
+- Ajustes (engrenagem): backup completo, modo viagem, aba em que o app abre.
+- Abre sem internet (`sw.js`).
+
+**Organização**
+- Cinco abas: Hoje, Treino, Meta 27, Dieta e Evolução. Semana e Grade ficam no topo de Hoje.
+- A lista do treino abre um exercício por vez.
+
+**Bugs corrigidos**
+- Exercícios de ombro sem meta mostravam "meta: undefined no total".
+- Mergulho assistido mandava subir os kg, que ali são ajuda. Agora evoluir é baixar a ajuda, e ela não entra no volume.
+- Série salva sem carga gerava "Mantenha 0 kg".
+- Lançar cargas de um dia passado bagunçava a ordem do "último treino", e a data podia ficar presa e salvar o treino de hoje no dia errado.
+- O teclado fechava quando o descanso acabava ou aparecia um aviso.
+- Dava pra marcar dias que ainda não chegaram em 2027.
+- Depois de 08/02/2027 a musculação ficava sem "Fui / Não fui". A letra agora segue a rotação A, B, C.
+- "Passar pra outro dia" (adiar) tinha sumido na v6.3.
+- O backup deixava de fora peso, cintura, dieta, pump e adiamentos.
+- Musculação marcada num sábado pela Meta virava Treino A; agora é Força.
+- Treino que passava da meia-noite contava no dia seguinte; agora vale o dia em que começou.
+- Um único treino salvo com defeito deixava Hoje, Treino e Evolução em branco. Agora o app ignora só a linha estragada.
+- Telas espremidas: check-in da Meta, botões de descanso e a aba do treino sem destaque com as lendas no fundo.
+
+**Técnico**
+- Tela redesenhada por diferença (não troca o HTML inteiro), eventos por `data-a`, índice por dia em memória.
+- Chaves novas: `foco.cfg.v1` (ajustes), `foco.rest.v1` (descanso em andamento), `foco.ui.v1` (onde ele estava). `foco.antes7` é uma cópia dos dados feita na primeira abertura.
+- Fonte Archivo (OFL) em `fonts/archivo-foco.woff2`.
+
 # FOCO v5 (redesign) — notas
 - Base: site publicado (commit e27c824f, 848722 B). App reescrito como HTML/CSS/JS standalone (sem bundler); dados/regras (PLAN, PHASES, DIET_CONTENT, AVAL, sugOf/sugForca...) copiados do v3 do Cobi (código-fonte em /workspace/foco-ferias3/template-new.html).
 - Fonte: src/*.js + src/style.css → `python3 src/build.py` → /workspace/foco_site_v5/index.html
