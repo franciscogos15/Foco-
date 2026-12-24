@@ -3,12 +3,18 @@
   "tz": "America/Sao_Paulo",
   "url": "https://franciscogos15.github.io/Foco-/",
   "from": "2026-11-23",
-  "to": "2027-02-08",
-  "generated": "2026-12-05T00:50:57-03:00",
+  "to": "2027-06-30",
+  "generated": "2026-12-24T09:00:00-03:00",
   "meta": {
     "musculacao": 4,
     "jiu": 3,
-    "note": "Metas semanais das férias. Força de sábado e pump de quarta são opcionais e não entram na meta 4."
+    "note": "Metas semanais das férias. Força de sábado e pump de quarta são opcionais e não entram na meta 4.",
+    "semestre": {
+      "from": "2027-02-09",
+      "musculacao": 3,
+      "jiu": 3,
+      "note": "Depois das férias volta a semana do semestre, a mesma que o app usa. A letra sai da rotação, dentro do app."
+    }
   },
   "trip": {
     "from": "2026-12-20",
@@ -1675,6 +1681,2678 @@
       "pump": null,
       "jiu": {
         "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-09": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-10": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-11": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-12": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-13": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-14": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-15": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-02-16": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-17": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-18": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-19": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-20": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-21": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-22": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-02-23": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-24": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-25": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-26": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-27": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-02-28": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-01": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-03-02": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-03": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-04": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-05": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-06": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-07": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-08": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-03-09": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-10": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-11": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-12": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-13": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-14": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-15": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-03-16": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-17": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-18": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-19": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-20": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-21": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-22": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-03-23": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-24": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-25": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-26": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-27": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-28": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-29": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-03-30": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-03-31": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-01": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-02": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-03": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-04": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-05": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-04-06": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-07": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-08": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-09": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-10": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-11": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-12": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-04-13": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-14": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-15": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-16": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-17": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-18": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-19": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-04-20": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-21": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-22": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-23": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-24": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-25": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-26": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-04-27": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-28": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-29": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-04-30": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-01": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-02": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-03": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-05-04": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-05": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-06": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-07": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-08": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-09": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-10": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-05-11": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-12": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-13": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-14": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-15": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-16": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-17": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-05-18": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-19": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-20": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-21": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-22": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-23": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-24": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-05-25": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-26": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-27": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-28": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-29": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-30": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-05-31": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-06-01": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-02": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-03": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-04": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-05": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-06": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-07": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-06-08": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-09": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-10": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-11": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-12": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-13": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-14": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-06-15": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-16": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-17": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-18": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-19": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-20": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-21": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-06-22": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-23": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-24": {
+      "wd": "qui",
+      "wdFull": "Quinta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-25": {
+      "wd": "sex",
+      "wdFull": "Sexta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "19h30",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-26": {
+      "wd": "sáb",
+      "wdFull": "Sábado",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia, bônus depois do jiu",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "8h",
+        "optional": true
+      },
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "7h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-27": {
+      "wd": "dom",
+      "wdFull": "Domingo",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": {
+        "letter": null,
+        "name": "Academia",
+        "short": "Academia",
+        "label": "ACADEMIA",
+        "time": "manhã",
+        "optional": false
+      },
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-28": {
+      "wd": "seg",
+      "wdFull": "Segunda",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": false
+      },
+      "rest": true,
+      "notes": null
+    },
+    "2027-06-29": {
+      "wd": "ter",
+      "wdFull": "Terça",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
+      },
+      "rest": false,
+      "notes": null
+    },
+    "2027-06-30": {
+      "wd": "qua",
+      "wdFull": "Quarta",
+      "phase": "Semestre",
+      "phaseId": 5,
+      "phaseName": "Semestre",
+      "workout": null,
+      "pump": null,
+      "jiu": {
+        "yes": true,
+        "time": "21h",
+        "name": "Jiu-jitsu"
       },
       "rest": false,
       "notes": null

@@ -1,56 +1,25 @@
-# Como colocar o FOCO na tela inicial
+# Como colocar o FOCO na Tela de Início
 
-É de graça, com o app Scriptable. Vai com calma, um passo de cada vez.
-
-## 1. Instala o Scriptable
-
-Abre a App Store no iPhone, busca **Scriptable** e instala. É o app de fundo roxo. É grátis.
-
-## 2. Cria um script novo
-
-Abre o Scriptable e toca no **+** no canto de cima.
-
-## 3. Cola o código do FOCO
-
-Apaga o que já veio escrito.
-
-O jeito mais fácil: abre este link no Safari e toca em **Copiar código**:
+De graça, com o app Scriptable. O jeito mais fácil é abrir esta página no iPhone, que já tem o botão de copiar:
 
 https://franciscogos15.github.io/Foco-/widgets/
 
-Se preferir, abre o arquivo e copia tudo:
+## Do zero
 
-https://franciscogos15.github.io/Foco-/widgets/FOCO.js
+1. Instala o **Scriptable** na App Store. É o de ícone roxo, grátis.
+2. Abre o Scriptable e toca no **+** no canto de cima.
+3. Na página acima, toca em **Copiar código**. Volta no Scriptable e cola. Se não copiar, abre o [FOCO.js](https://franciscogos15.github.io/Foco-/widgets/FOCO.js) e copia tudo.
+4. Toca no nome do script, no alto da tela, escreve **FOCO** e toca em **Done**.
+5. Segura um espaço vazio da Tela de Início, toca em **Editar**, **Adicionar Widget**, busca Scriptable e escolhe o tamanho.
+6. Segura o widget novo, toca em **Editar Widget** e, em **Script**, escolhe **FOCO**.
 
-Volta no Scriptable e cola.
+Pode colocar mais de um, cada um num tamanho. Na Tela Bloqueada funciona igual.
 
-## 4. Dá o nome FOCO
+## Já tinha o script antigo?
 
-Em cima da tela, toca no nome do script (algo como “Untitled Script”) e escreve **FOCO**.
+Abre o FOCO no Scriptable, apaga tudo, cola o código novo e toca em **Done**. O widget que já está na tela muda sozinho.
 
-Depois toca em **Done** pra salvar.
+## O que ele não faz
 
-## 5. Coloca o widget na tela inicial
-
-1. Vai pra tela inicial do iPhone.
-2. Segura o dedo num app até tudo tremer.
-3. Toca no **+** no canto de cima.
-4. Busca **Scriptable**.
-5. Escolhe o tamanho: pequeno, médio ou grande.
-6. Toca em **Adicionar widget**.
-
-## 6. Escolhe o script FOCO
-
-Segura o widget novo, toca em **Editar widget**.
-
-Em **Script**, escolhe **FOCO**.
-
-Toca fora pra fechar.
-
-## Pronto
-
-O widget mostra o treino do dia e, se tiver, o jiu. Se você tocar nele, abre o FOCO.
-
-Pode colocar mais de um, cada um num tamanho.
-
-Uma coisa só: o widget mostra a grade planejada. O que você marca no app (fui / não fui) não aparece nele na hora.
+- Mostra a grade planejada. O que você marca no app não aparece nele.
+- Tocar no widget abre o FOCO no Safari, que guarda os dados separado do app. Pra treinar, abre pelo ícone.

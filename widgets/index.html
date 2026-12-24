@@ -3,76 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090a">
-<title>FOCO · Widgets</title>
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>Widgets do FOCO</title>
 <style>
-@font-face{font-family:'Barlow Condensed';font-weight:800;font-style:normal;font-display:swap;src:url(../fonts/bc-800-latin.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/bc-700-latin.woff2) format('woff2')}
-:root{--bg:#09090a;--s2:#1b1b1e;--s3:#242428;--line:#2a2a2f;--tx:#f5f3f0;--mu:#9a968f;--mu2:#6d6a65;--red:#ec3013;--jiu:#e8e2d8;--hd:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--sf:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 var(--sf);padding:24px 18px 64px;max-width:640px;margin-inline:auto}
-.logo{width:40px;height:40px;border-radius:10px;background:var(--red);display:grid;place-items:center;font:800 30px/1 var(--hd);color:#fff;transform:skew(-6deg)}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-h1{font:800 40px/.9 var(--hd);letter-spacing:.02em;margin:0;text-transform:uppercase}
-.lead{color:var(--mu);margin:8px 0 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 20px/1 var(--hd);letter-spacing:.06em;text-transform:uppercase;width:100%;cursor:pointer}
-.btn:disabled{opacity:.7}
-.ok{background:#1d3a2c;color:#3ecf8e}
-.shots{display:grid;gap:12px;margin:22px 0}
-.shots img{width:100%;height:auto;border-radius:20px;background:var(--s2);display:block}
-.row2{display:grid;grid-template-columns:1fr 2fr;gap:12px;align-items:start}
-@media(max-width:520px){.row2{grid-template-columns:1fr}}
-h2{font:800 26px/1 var(--hd);text-transform:uppercase;margin:28px 0 10px}
-ol,p,li{color:#d7d3cc}ol{padding-left:22px}li{margin:8px 0}
-a{color:#fff}code,a.file{color:var(--jiu)}
-.note{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--mu);font-size:15px;margin-top:22px}
-.steps{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:8px 18px 16px}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-foco.woff2) format('woff2');font-weight:500 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
+:root{--s3:#34373d;--hair:rgba(255,255,255,.1);--tx:#f4f3ef;--t2:#b4b3ae;--red:#df2a10;--ok:#2bc06e;--d:Archivo,system-ui,sans-serif;--b:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#000;color:var(--tx);-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font:17px/1.5 var(--b);max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 56px)}
+h1,h2,.go{font-family:var(--d);text-wrap:balance}
+h1{font-weight:800;font-size:34px;line-height:1.05;font-stretch:118%;letter-spacing:-.022em}
+h2{font-weight:800;font-size:22px;line-height:1.15;font-stretch:114%;letter-spacing:-.015em;margin:44px 0 14px}
+.lead{color:var(--t2);margin:10px 0 22px;max-width:34em}
+.go{display:block;width:100%;min-height:56px;padding:0 22px;border:0;border-radius:28px;background:var(--red);color:#fff;font-weight:700;font-size:18px;font-stretch:108%;cursor:pointer}
+.go.ok{background:var(--ok);color:#00220f}
+.go:focus-visible,a:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+#msg{color:var(--t2);font-size:15px;min-height:1.5em;margin-top:12px}
+.shots{display:grid;grid-template-columns:158fr 338fr;gap:12px;margin-top:26px;padding:16px;border-radius:24px;background:var(--s3)}
+.shots img{width:100%;height:auto;display:block}
+.shots img:last-child{grid-column:1/-1}
+ol{list-style:none;counter-reset:p;border-top:1px solid var(--hair)}
+li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;padding:15px 0;border-bottom:1px solid var(--hair)}
+li::before{content:counter(p);font:800 17px/1.45 var(--d);color:var(--t2)}
+li b{display:block}
+li span{color:var(--t2)}
+p+p{margin-top:12px}
+.txt{color:var(--t2)}
+a{color:var(--tx);text-underline-offset:3px}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">F</div><h1>Widgets</h1></div>
-<p class="lead">Pra colocar o treino do dia na tela inicial do iPhone. É de graça, com o app Scriptable.</p>
-<button class="btn" id="copy" type="button">Copiar código</button>
-<p id="msg" class="lead" style="margin-top:10px;min-height:1.4em"></p>
+<h1>O treino do dia na Tela de Início</h1>
+<p class="lead">De graça, com o app Scriptable. Mostra o treino, o jiu e a barra da semana. Também dá pra pôr na Tela Bloqueada.</p>
+<button class="go" id="copy" type="button">Copiar código</button>
+<p id="msg" role="status"></p>
 
 <div class="shots">
-  <div class="row2">
-    <img src="previews/small.png" alt="Widget pequeno: treino de hoje e jiu">
-    <img src="previews/medium.png" alt="Widget médio: hoje, amanhã e a meta da semana">
-  </div>
-  <img src="previews/large.png" alt="Widget grande: grade da semana">
+  <img src="previews/small.png" width="474" height="474" alt="Widget pequeno: Treino C, Costas às 9h, a barra da semana e o jiu das 21h">
+  <img src="previews/medium.png" width="1014" height="474" alt="Widget médio: hoje e amanhã lado a lado, com a barra da semana">
+  <img src="previews/large.png" width="1014" height="1062" alt="Widget grande: os sete dias da semana, com treino, hora e jiu">
 </div>
 
-<h2>Como instalar</h2>
-<div class="steps">
-<p>Vai com calma, um passo de cada vez.</p>
+<h2>Colocar no iPhone</h2>
 <ol>
-<li><strong>Instala o Scriptable.</strong> Abre a App Store no iPhone, busca Scriptable e instala. É o app de fundo roxo. É grátis.</li>
-<li><strong>Cria um script novo.</strong> Abre o Scriptable e toca no + no canto de cima.</li>
-<li><strong>Cola o código do FOCO.</strong> Apaga o que já veio escrito, volta nesta página, toca em Copiar código e cola no Scriptable. Se preferir, abre o <a class="file" href="FOCO.js">arquivo do código</a> e copia tudo.</li>
-<li><strong>Dá o nome FOCO.</strong> Em cima da tela, toca no nome do script (algo como “Untitled Script”) e escreve FOCO. Depois toca em Done pra salvar.</li>
-<li><strong>Coloca o widget na tela inicial.</strong> Vai pra tela inicial, segura o dedo num app até tudo tremer, toca no + no canto de cima, busca Scriptable, escolhe o tamanho (pequeno, médio ou grande) e toca em Adicionar widget.</li>
-<li><strong>Escolhe o script FOCO.</strong> Segura o widget novo, toca em Editar widget. Em Script, escolhe FOCO. Toca fora pra fechar.</li>
+<li><div><b>Instala o Scriptable</b><span>É o app de ícone roxo na App Store. É grátis.</span></div></li>
+<li><div><b>Cria um script novo</b><span>Abre o Scriptable e toca no + no canto de cima.</span></div></li>
+<li><div><b>Cola o código</b><span>Toca em Copiar código, aqui em cima, volta no Scriptable e cola. Se não copiar, abre o <a href="FOCO.js">arquivo do código</a> e copia tudo.</span></div></li>
+<li><div><b>Dá o nome FOCO</b><span>Toca no nome do script, no alto da tela, escreve FOCO e toca em Done.</span></div></li>
+<li><div><b>Põe o widget na tela</b><span>Segura um espaço vazio da Tela de Início, toca em Editar, Adicionar Widget, busca Scriptable e escolhe o tamanho.</span></div></li>
+<li><div><b>Escolhe o script</b><span>Segura o widget novo, toca em Editar Widget e, em Script, escolhe FOCO.</span></div></li>
 </ol>
-<p>Pronto. O widget mostra o treino do dia e, se tiver, o jiu. Se você tocar nele, abre o FOCO. Pode colocar mais de um, cada um num tamanho.</p>
-</div>
-<p class="note">Uma coisa só: o widget mostra a grade planejada. O que você marca no app (fui / não fui) não aparece nele na hora.</p>
+
+<h2>Já tinha o script antigo?</h2>
+<p class="txt">Abre o FOCO no Scriptable, apaga tudo, cola o código novo e toca em Done. O widget que já está na tela muda sozinho.</p>
+
+<h2>O que ele não faz</h2>
+<p class="txt">Ele mostra a grade planejada. O que você marca no app não aparece nele.</p>
+<p class="txt">Tocar no widget abre o FOCO no Safari, que guarda os dados separado do app. Pra treinar, abre pelo ícone.</p>
+
 <script>
-const btn=document.getElementById('copy');
-const msg=document.getElementById('msg');
-btn.addEventListener('click',async()=>{
-  btn.disabled=true;
-  try{
-    const r=await fetch('FOCO.js',{cache:'no-store'});
-    if(!r.ok) throw new Error('fail');
-    const t=await r.text();
-    await navigator.clipboard.writeText(t);
-    btn.textContent='Código copiado';
-    btn.classList.add('ok');
-    msg.textContent='Agora volta no Scriptable e cola.';
-  }catch(e){
-    btn.disabled=false;
-    msg.innerHTML='Não deu pra copiar daqui. Abre o <a class="file" href="FOCO.js">arquivo do código</a>, seleciona tudo e copia.';
+// O Safari só deixa copiar no instante do toque, então o código já fica carregado antes.
+const btn = document.getElementById('copy'), msg = document.getElementById('msg');
+let codigo = '';
+const carrega = () => fetch('FOCO.js', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => (codigo = t));
+carrega().catch(() => {});
+const deu = () => { btn.textContent = 'Código copiado'; btn.classList.add('ok'); msg.textContent = 'Agora volta no Scriptable e cola.'; };
+const naoDeu = () => { msg.innerHTML = 'Não deu pra copiar daqui. Abre o <a href="FOCO.js">arquivo do código</a>, seleciona tudo e copia.'; };
+btn.addEventListener('click', () => {
+  if (codigo && navigator.clipboard) { navigator.clipboard.writeText(codigo).then(deu, naoDeu); return; }
+  if (navigator.clipboard && window.ClipboardItem) {
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': carrega().then(t => new Blob([t], { type: 'text/plain' })) })]).then(deu, naoDeu);
+    return;
   }
+  naoDeu();
 });
 </script>
 </body>

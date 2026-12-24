@@ -1,5 +1,20 @@
 > Vai mudar o app? Leia o `AGENTS.md` primeiro. A fonte é o `index.html` do `main`: puxe antes de editar.
 
+# FOCO v7.1 (viagem com academia e widgets novos, 24/12/2026, feito pelo Claude)
+Parte da v7.0. Chaves e formatos dos dados iguais.
+
+**Novo**
+- Modo viagem com três opções, em Hoje e em Ajustes: desligado, academia (segue o A, B, C e sai só o jiu, porque a Tetris fica em São Paulo) e corpo todo (o treino de 40 min, sem academia). Quem respondeu "Agora não" na 7.0 é perguntado mais uma vez.
+- Aviso no Safari do iPhone quando não tem nenhum treino guardado: os dados estão no app da Tela de Início, que guarda tudo separado. Quem toca num widget cai no Safari.
+
+**Widget do Scriptable (`widgets/`)**
+- Visual da v7: barra da semana com a anilha do dia, faixa azul no jiu, sem caixa alta.
+- Tela Bloqueada: retângulo, círculo e linha.
+- Sem jiu durante a viagem. Depois de 08/02/2027 mostra a semana do semestre, como o app. Antes dizia "Descanso" todo dia.
+- O código antigo não chegava a rodar: ele só entregava o widget quando `module.exports` não existia, e no Scriptable `module.exports` já nasce como objeto vazio.
+- O botão "Copiar código" da página falhava no Safari, que só deixa copiar no instante do toque. Agora o código já fica carregado antes.
+- `plan.json` vai até 30/06/2027. Os dias até 08/02 não mudaram.
+
 # FOCO v7.0 (visual novo, modo foco e correções, 23/12/2026, feito pelo Claude)
 Parte da v6.3. Nenhuma função saiu. Chaves e formatos dos dados iguais: dá pra voltar pra v6.3 sem perder nada.
 

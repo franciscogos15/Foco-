@@ -10,4 +10,6 @@ Este repositório é o app de verdade: o que está no `main` aparece no iPhone d
    Trocas: a lista de um treino aberto vem de `exsDe(W)`, nunca direto de `PLAN[W].ex`; a de um treino salvo vem de `exsSess(s)`. Alternativa nova entra em `ALT` e `TROCAS`, com duas fotos em `ex/`.
 5. **`sw.js` faz o app abrir sem internet.** A página vem sempre da rede quando tem sinal. Se trocar uma foto mantendo o mesmo nome, suba o nome do cache (`foco-v1` para `foco-v2`).
 6. `leituras/` é outro app. `plan.json` e `widgets/` alimentam o widget do Scriptable. Só mexa se ele pedir.
+   O `plan.json` e a reserva dentro de `widgets/FOCO.js` repetem as grades do `index.html` (`WEEK_AFTER`, `WEEK_NOW`, datas da viagem): mudou a grade, mude nos três. O widget "Foco e Estudos", do app do Claude, também tem uma cópia.
+   No Scriptable, `module.exports` já existe como objeto vazio; não use isso pra saber onde o código está rodando.
 7. No fim, suba o `VERSAO` no `index.html` e anote a mudança no topo do `CHANGES.md`.

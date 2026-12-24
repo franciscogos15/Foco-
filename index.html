@@ -655,6 +655,8 @@ const BA_INI = '2026-12-20', BA_FIM = '2027-01-10';
 // Datas da viagem (as mesmas do plan.json). O modo viagem só age entre elas.
 const TRIP_INI = '2026-12-20', TRIP_FIM = '2027-01-08', TRIP_NOME = 'Buenos Aires', META_VIAGEM = 3;
 const WEEK_TRIP = Array.from({ length: 7 }, () => [{ k: 'gym', t: 'Treino de viagem', s: 'uns 40 min · corpo todo, sem academia', when: 'quando der', w: 'V', opt: true }]);
+// Viagem com academia por lá: segue o A, B, C e sai só o jiu, porque a Tetris fica em São Paulo.
+const WEEK_GYM = WEEK_AFTER.map(d => d.filter(p => p.k !== 'jiu'));
 // Periodização das férias. Cada fase tem regras de progressão que aparecem na aba Treino e no Hoje.
 const PHASES = [
   { id: 1, n: 'Fase 1 · Base e hipertrofia', from: '2026-11-23', to: '2026-12-20', short: 'Base',
@@ -1109,7 +1111,7 @@ const ENERGY_BAR = {
 //   foco.v1 treinos/rascunhos/jiu/barra · foco.extra.v1 pump e adiamentos · foco.meta2027.v1 presença por dia
 //   foco.handgrip.v1 · foco.dieta.v1 · foco.corpo.v1 · foco.quote.v1 · foco_actbg · IndexedDB foco/photos
 //   novas na v7: foco.cfg.v1 (ajustes) e foco.rest.v1 (descanso em andamento)
-const VERSAO = '7.0';
+const VERSAO = '7.1';
 const KEY_EXTRA = 'foco.extra.v1', KEY_META2027 = 'foco.meta2027.v1', KEY_HG = 'foco.handgrip.v1', KEY_QUOTE = 'foco.quote.v1', KEY_CFG = 'foco.cfg.v1', KEY_REST = 'foco.rest.v1';
 
 const pad2 = n => String(n).padStart(2, '0');
@@ -1326,8 +1328,11 @@ const estMin = W => { const P = PLAN[W], s = P.ex.reduce((a, e) => a + e.s * (40
 const isTravel = key => ST.cfg.travel === true && key >= TRIP_INI && key <= TRIP_FIM;
 const inTrip = key => key >= TRIP_INI && key <= TRIP_FIM;
 const isVac = d => { const k = ymd(d); return k >= INICIO_FERIAS && k <= FIM_FERIAS; };
-const travelWeek = m0 => { let n = 0; for (let i = 0; i < 7; i++) if (isTravel(ymd(addD(m0, i)))) n++; return n >= 4; };
-const planFor = d => { const k = ymd(d); return isTravel(k) ? WEEK_TRIP : k < INICIO_FERIAS || k > FIM_FERIAS ? WEEK_NOW : k <= FIM_SEMANA1 ? WEEK_FIRST : WEEK_AFTER; };
+// cfg.travel: true é viagem sem academia; 'gym' é viagem com academia por lá, em que só o jiu sai.
+const semTetris = key => (ST.cfg.travel === true || ST.cfg.travel === 'gym') && inTrip(key);
+const maioria = (m0, f) => { let n = 0; for (let i = 0; i < 7; i++) if (f(ymd(addD(m0, i)))) n++; return n >= 4; };
+const travelWeek = m0 => maioria(m0, isTravel), tripWeek = m0 => maioria(m0, semTetris);
+const planFor = d => { const k = ymd(d); return isTravel(k) ? WEEK_TRIP : k < INICIO_FERIAS || k > FIM_FERIAS ? WEEK_NOW : k <= FIM_SEMANA1 ? WEEK_FIRST : semTetris(k) ? WEEK_GYM : WEEK_AFTER; };
 const metaOf = m => travelWeek(m) ? META_VIAGEM : isVac(m) ? META_FERIAS : 3;
 const weekIdx = m => Math.round((pd(ymd(m)) - pd(INICIO_FERIAS)) / 604800000);
 const phaseWeek = m => phaseOf(ymd(m)) || phaseOf(ymd(addD(m, 6)));
@@ -1564,7 +1569,7 @@ const jiuHidden = key => { const a = dayActivity(key); return a.nao || a.noJiu; 
 function weekStats(m0) {
   const a = ymd(m0), b = ymd(addD(m0, 6)), vac = isVac(m0), trip = travelWeek(m0), ss = D().sessions.filter(s => s.day >= a && s.day <= b && !gymHidden(s.day));
   const gymS = ss.filter(s => !vac || s.w !== 'F');
-  return { gym: gymS.length, gymS, forca: ss.filter(s => s.w === 'F').length, jiu: D().jiu.filter(k => k >= a && k <= b && !jiuHidden(k)).length, pump: ST.extra.pump.filter(k => k >= a && k <= b).length, meta: metaOf(m0), jiuMeta: trip ? 0 : vac ? JIU_FERIAS : 0, vac, trip };
+  return { gym: gymS.length, gymS, forca: ss.filter(s => s.w === 'F').length, jiu: D().jiu.filter(k => k >= a && k <= b && !jiuHidden(k)).length, pump: ST.extra.pump.filter(k => k >= a && k <= b).length, meta: metaOf(m0), jiuMeta: tripWeek(m0) ? 0 : vac ? JIU_FERIAS : 0, vac, trip };
 }
 function streakOf(m0) { const gc = m => weekStats(m).gym; let st = gc(m0) >= metaOf(m0) ? 1 : 0, w = addD(m0, -7), g = 0; while (g++ < 260 && gc(w) >= metaOf(w)) { st++; w = addD(w, -7); } return st; }
 // Conquistas: calculadas na hora a partir do histórico (nada é salvo).
@@ -1630,7 +1635,7 @@ const cargasTxt = s => PLAN[s.w] ? exsSess(s).map(e => nomeResumo(s.w, e) + ' ' 
 function treinoTxt(s) { const v = volOf(s), c = cargasTxt(s), b = s.barra; return dmY(pd(s.day)) + ' · ' + TR(s.w) + [s.dur ? s.dur + ' min' : '', setsOf(s) ? pl(setsOf(s), 'série', 'séries') : '', v ? fint(v) + ' kg no total' : '', s.cardio ? 'com escada' : ''].filter(Boolean).map(x => ' · ' + x).join('') + (c.length ? ' · ' + c.join('; ') : '') + (b ? '; Barra (' + (BARRA[b.stage] || { n: 'livre' }).n.toLowerCase() + ') ' + b.vals.join('·') : ''); }
 function weekSummaryText(m0) {
   const end = addD(m0, 6), t0 = today(), ws = weekStats(m0), idx = weekIdx(m0), ph = phaseWeek(m0), L = [];
-  L.push('FOCO · ' + (idx >= 0 && idx <= 10 ? 'S' + idx + ' · ' : '') + dm(m0) + ' a ' + dm(end) + (ph ? ' · Fase ' + ph.id + ' ' + ph.short : '') + (ws.trip ? ' · viagem' : ''));
+  L.push('FOCO · ' + (idx >= 0 && idx <= 10 ? 'S' + idx + ' · ' : '') + dm(m0) + ' a ' + dm(end) + (ph ? ' · Fase ' + ph.id + ' ' + ph.short : '') + (tripWeek(m0) ? ' · viagem' : ''));
   L.push('Musculação ' + ws.gym + '/' + ws.meta + ' · Jiu ' + ws.jiu + (ws.jiuMeta ? '/' + ws.jiuMeta : '') + ' · Força ' + ws.forca + ' · Pump ' + ws.pump);
   for (let i = 0; i < 7; i++) {
     const d = addD(m0, i); if (ymd(d) > t0) break; const M = dayModel(d), parts = [];
@@ -2059,13 +2064,18 @@ function heroi() {
 }
 
 function cartaoNovo() {
-  if (ST.cfg.news === VERSAO || !D().sessions.length) return '';
+  if (String(ST.cfg.news || '').split('.')[0] === VERSAO.split('.')[0] || !D().sessions.length) return '';
   return '<section class="sec" data-k="novo"><div class="card"><h2 class="h3">O FOCO tá de cara nova</h2><p class="nota" style="margin:6px 0 14px">Seus dados são os mesmos. Entrou o modo foco, dá pra trocar exercício e a Semana veio pra cá.</p><div class="wrapr">' + bt('sheet', 'Ver o que mudou', { v: 'novo' }) + bt('novoX', 'Fechar', { c: 'bt out' }) + '</div></div></section>';
 }
 function cartaoViagem() {
-  const t0 = today(); if (!inTrip(t0)) return '';
-  if (ST.cfg.travel === null) return '<section class="sec" data-k="viagem"><div class="card"><h2 class="h3">Tá em ' + TRIP_NOME + '?</h2><p class="nota" style="margin:6px 0 14px">No modo viagem saem a Bio Ritmo e a Tetris e entra um treino de corpo todo, sem academia, 3 vezes na semana. Vale até ' + dm(pd(TRIP_FIM)) + '.</p><div class="wrapr">' + bt('viagem', 'Ligar modo viagem', { v: '1' }) + bt('viagem', 'Agora não', { c: 'bt out', v: '0' }) + '</div></div></section>';
-  return '';
+  if (!inTrip(today()) || (ST.cfg.travel !== null && (ST.cfg.travel || ST.cfg.viagemOk))) return '';
+  return '<section class="sec" data-k="viagem"><div class="card"><h2 class="h3">Tem academia em ' + TRIP_NOME + '?</h2><p class="nota" style="margin:6px 0 14px">Com academia, segue o A, B, C e sai só o jiu da Tetris. Sem academia, entra um treino de corpo todo, 3 vezes na semana. Vale até ' + dm(pd(TRIP_FIM)) + '.</p><div class="wrapr">' + bt('viagem', 'Tem', { v: 'g' }) + bt('viagem', 'Não tem', { v: '1' }) + bt('viagem', 'Deixar como tá', { c: 'bt out', v: '0' }) + '</div></div></section>';
+}
+// No iPhone, o Safari e o app da Tela de Início guardam dados separados. Quem toca num widget cai no Safari.
+const noSafari = () => /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches;
+function cartaoSafari() {
+  if (D().sessions.length || !noSafari()) return '';
+  return '<section class="sec" data-k="safari"><div class="card"><h2 class="h3">Cadê meus treinos?</h2><p class="nota" style="margin-top:6px">Você abriu pelo Safari, que guarda tudo separado do app. Seus dados estão no FOCO da Tela de Início: abre pelo ícone. Se ainda não instalou, toque em Compartilhar e em Adicionar à Tela de Início.</p></div></section>';
 }
 function proxRefeicao() {
   const L = refeicoes(), h = pad2(nowD().getHours()) + ':' + pad2(nowD().getMinutes()), pend = L.filter(o => !o.on && o.time !== 'dia todo'); if (!pend.length) return '';
@@ -2101,7 +2111,7 @@ function viewDia() {
   const its = M.items.filter(it => it.kind !== 'rest'), livre = M.A.livre;
   const ag = '<div class="lst">' + its.map(eventoDia).join('') + (its.length ? '' : '<div class="ev"><b class="tt">Dia de descanso</b><span class="sb">Recuperar também é treino.</span></div>')
     + '<button type="button" class="lin" data-a="dia" data-v="' + t0 + '"><i class="cor" style="width:4px;height:34px;border-radius:2px;background:var(--liv);flex:none"></i><span class="sp"><b>' + (livre ? esc(M.A.livreLabel) : 'Fiz outro treino') + '</b><span class="sb">' + (livre ? 'Treino livre, feito' : 'Corrida, calistenia, cárdio') + '</span></span>' + (livre ? '<span class="okc">' + svg('check').replace('<svg', '<svg width="20" height="20"') + '</span>' : svg('next')) + '</button></div>';
-  return topo('Hoje', WD_FULL[wdi(now)] + ', ' + now.getDate() + ' de ' + MES_FULL[now.getMonth()]) + '<main>' + heroi() + '<div style="margin-top:22px">' + vistasHoje() + '</div>' + cartaoNovo()
+  return topo('Hoje', WD_FULL[wdi(now)] + ', ' + now.getDate() + ' de ' + MES_FULL[now.getMonth()]) + '<main>' + heroi() + cartaoSafari() + '<div style="margin-top:22px">' + vistasHoje() + '</div>' + cartaoNovo()
     + sec('agenda', 'Agenda', M.A.active ? '<span class="okc">já conta no foguinho</span>' : '', ag) + cartaoViagem()
     + sec('semana', 'Sua semana', '<span>' + dm(m0) + ' a ' + dm(addD(m0, 6)) + '</span>', semanaBloco(m0) + seteDias(m0))
     + proxRefeicao() + cartaoHg() + faseBloco()
@@ -2116,7 +2126,7 @@ function avisoBackup() {
 // ───────── Semana ─────────
 function navSemana(m0) {
   const idx = weekIdx(m0), ph = phaseWeek(m0);
-  return '<div class="row" style="margin:20px -6px 22px">' + bt('wk', svg('back'), { c: 'ib bg', v: -1, l: 'Semana anterior' }) + '<div class="sp" style="text-align:center"><div class="h2">' + dm(m0) + ' a ' + dm(addD(m0, 6)) + '</div><p class="sm t2">' + (travelWeek(m0) ? 'Viagem, ' + TRIP_NOME : idx >= 0 && idx <= 10 && ph ? 'Semana ' + idx + ', fase de ' + esc(ph.short.toLowerCase()) : 'Rotina do semestre') + '</p></div>' + bt('wk', svg('next'), { c: 'ib bg', v: 1, l: 'Próxima semana' }) + '</div>';
+  return '<div class="row" style="margin:20px -6px 22px">' + bt('wk', svg('back'), { c: 'ib bg', v: -1, l: 'Semana anterior' }) + '<div class="sp" style="text-align:center"><div class="h2">' + dm(m0) + ' a ' + dm(addD(m0, 6)) + '</div><p class="sm t2">' + (tripWeek(m0) ? 'Viagem, ' + TRIP_NOME : idx >= 0 && idx <= 10 && ph ? 'Semana ' + idx + ', fase de ' + esc(ph.short.toLowerCase()) : 'Rotina do semestre') + '</p></div>' + bt('wk', svg('next'), { c: 'ib bg', v: 1, l: 'Próxima semana' }) + '</div>';
 }
 const topoSemana = m0 => topo(ST.weekOff === 0 ? 'Esta semana' : 'Semana', ST.weekOff ? bt('wk0', 'voltar pra esta semana', { c: 't2 xs' }) : '') + '<main><div style="margin-top:6px">' + vistasHoje() + '</div>' + navSemana(m0) + semanaBloco(m0);
 function viewSemana() {
@@ -2308,7 +2318,7 @@ function viewMeta() {
   const f14 = Array.from({ length: 14 }, (_, i) => { const x = ymd(addD(now, i - 13)), c = corDia(x, t0); return '<i class="' + (c === 'off' ? '' : 'k-' + c) + '"' + (x === t0 ? ' style="outline:2px solid var(--tx);outline-offset:1px"' : '') + '></i>'; }).join('');
   const fogo = '<div class="card"><div class="fogo t-' + k.tier + (k.current ? ' viva' : '') + '">' + svg('flame') + '<div class="sp"><b class="num">' + k.current + '</b><p class="sm" style="margin-top:4px"><b>' + (k.current === 1 ? 'dia' : 'dias') + ' de foguinho.</b> <span class="t2">' + k.msg + '</span></p></div></div><div class="d14" role="img" aria-label="Últimos 14 dias">' + f14 + '</div><div style="margin-top:16px">' + trk(k.current - ant, alvo - ant) + '<p class="sm t2" style="margin-top:8px">' + (alvo - k.current === 1 ? 'Falta 1 dia' : 'Faltam ' + (alvo - k.current) + ' dias') + ' pra ' + alvo + '. Recorde: ' + k.best + '.</p></div></div><p class="xs t3" style="margin-top:10px">Só apaga com 2 dias seguidos sem treinar.</p>';
   const bar = (n, t, tot, c, min, faixa) => '<div style="margin-top:14px"><div class="row sm" style="justify-content:space-between;margin-bottom:6px"><span>' + t + (faixa ? ' <span class="t3">meta ' + faixa + '</span>' : '') + '</span><b class="num" style="font-size:16px">' + (faixa ? n : n + ' de ' + tot) + '</b></div>' + trk(n, tot, n >= (min || tot) ? 'k' : c) + '</div>';
-  const sem = (w.compensation ? '<div class="aviso" style="margin-bottom:6px"><b>Semana 7 de 7.</b> A passada fechou com ' + w.prevActive + ' de 6 dias, então esta não tem folga.</div>' : '') + seteDias(m0) + bar(w.active, 'Dias treinados', w.target, '') + bar(w.gym, 'Musculação', 4, 'g', 3, '3 a 4') + (travelWeek(m0) ? '' : bar(w.jiu, 'Jiu-jitsu', 3, 'j', 2, '2 a 3'));
+  const sem = (w.compensation ? '<div class="aviso" style="margin-bottom:6px"><b>Semana 7 de 7.</b> A passada fechou com ' + w.prevActive + ' de 6 dias, então esta não tem folga.</div>' : '') + seteDias(m0) + bar(w.active, 'Dias treinados', w.target, '') + bar(w.gym, 'Musculação', 4, 'g', 3, '3 a 4') + (tripWeek(m0) ? '' : bar(w.jiu, 'Jiu-jitsu', 3, 'j', 2, '2 a 3'));
   const C = conquistas(), prox = [], seen = {}; C.forEach(c => { if (!c.ok && !seen[c.g]) { seen[c.g] = 1; prox.push(c); } }); const ganhas = C.filter(c => c.ok), ab = !!ST.fold.cnq, lista = ab ? C : ganhas.slice(-4).concat(prox).slice(0, 8);
   return topo('Meta 2027', '312 dias no ano, 6 por semana') + '<main>' + anoAnel(meio) + '<p class="nota" style="text-align:center;margin-top:14px;text-wrap:balance' + (y.paceKind === 'ok' ? ';color:var(--okt)' : y.paceKind === 'warn' ? ';color:#ffdf9e' : '') + '">' + y.paceText + '</p>' + est
     + sec('fogo', 'Foguinho', '', fogo) + sec('checkin', 'Treinou hoje?', A.active ? '<span class="okc">hoje já conta</span>' : '', presenca(t0))
@@ -2325,7 +2335,7 @@ function mesMini(ano, m) {
 
 // ═════════ DIETA ═════════
 function refeicoes() {
-  const now = nowD(), t0 = ymd(now), T = isVac(now) && !isTravel(t0) ? DIET_TIME[wdi(now)] : null, dia = (ST.dieta.days || {})[t0] || {};
+  const now = nowD(), t0 = ymd(now), T = isVac(now) && !semTetris(t0) ? DIET_TIME[wdi(now)] : null, dia = (ST.dieta.days || {})[t0] || {};
   return MEALS.map(mm => { const ov = T && T[mm.id]; return { mm, time: ov ? ov[0] : mm.t, ov, C: DIET_CONTENT[mm.id] || {}, on: !!dia[mm.id] }; }).sort((x, y) => { const a = x.time === 'dia todo' ? 'zz' : x.time, b = y.time === 'dia todo' ? 'zz' : y.time; return a < b ? -1 : a > b ? 1 : 0; });
 }
 function itensDe(o) {
@@ -2335,7 +2345,7 @@ function itensDe(o) {
     + (sb.length ? '<div style="padding:0 16px 14px">' + bt('dsub', ab ? 'Esconder trocas' : 'Ver trocas (' + sb.length + ')', { c: 'lk', v: o.mm.id }) + '</div>' + (ab ? '<ul class="itm sb">' + sb.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') : '');
 }
 function viewDieta() {
-  const now = nowD(), t0 = ymd(now), L = refeicoes(), n = L.filter(o => o.on).length, h = pad2(now.getHours()) + ':' + pad2(now.getMinutes()), pend = L.filter(o => !o.on && o.time !== 'dia todo'), at = pend.find(o => o.time >= h) || pend[pend.length - 1] || null, T = isVac(now) && !isTravel(t0) ? DIET_TIME[wdi(now)].tipo : isTravel(t0) ? 'Dia de viagem' : 'Rotina do semestre';
+  const now = nowD(), t0 = ymd(now), L = refeicoes(), n = L.filter(o => o.on).length, h = pad2(now.getHours()) + ':' + pad2(now.getMinutes()), pend = L.filter(o => !o.on && o.time !== 'dia todo'), at = pend.find(o => o.time >= h) || pend[pend.length - 1] || null, T = isVac(now) && !semTetris(t0) ? DIET_TIME[wdi(now)].tipo : semTetris(t0) ? 'Dia de viagem' : 'Rotina do semestre';
   const topoR = at ? '<section class="ref" data-k="ref-' + at.mm.id + '"><div class="ft"><img src="img/food-' + at.mm.id + '.jpg" alt=""></div><div class="tx"><p class="h3" style="color:var(--t2)">' + (at.time >= h ? 'Próxima, ' : 'Ficou sem marcar, ') + at.time + '</p><h2 class="h1" style="margin:2px 0 4px">' + esc(at.mm.n) + '</h2>' + (at.mm.sub ? '<p class="sm t2">' + cap1(esc(at.mm.sub)) + '</p>' : '') + '</div>' + itensDe(at) + '<div style="padding:0 16px 16px">' + bt('meal', 'Marcar como feita', { c: 'go', v: at.mm.id }) + '</div></section>'
     : '<section class="card" data-k="ref-ok"><h2 class="h2">Dieta de hoje fechada</h2><p class="nota" style="margin-top:6px">As refeições do plano estão todas marcadas.</p></section>';
   const linha = o => { const ab = ST.dSel === o.mm.id; return '<div class="' + (ab ? 'ab' : '') + '" data-k="r-' + o.mm.id + '"><div class="rf' + (o.on ? ' on' : '') + '"><button type="button" class="ab" data-a="abreRef" data-v="' + o.mm.id + '" aria-expanded="' + ab + '"><img src="img/food-' + o.mm.id + '.jpg" alt="" loading="lazy"><span><span class="hr">' + (o.time === 'dia todo' ? 'O dia todo' : o.time) + '</span><b>' + esc(o.mm.n) + '</b>' + (o.mm.sub && !ab ? '<small>' + cap1(esc(o.mm.sub)) + '</small>' : '') + '</span></button>' + bt('meal', svg('check'), { c: 'comi', v: o.mm.id, on: o.on, l: o.mm.n + (o.on ? ', feita' : ', marcar como feita') }) + '</div>' + (ab ? itensDe(o) : '') + '</div>'; };
@@ -2512,7 +2522,7 @@ function folCfg() {
   const c = ST.cfg, t0 = today();
   return ['Ajustes', '', '<div><h3 class="h3" style="margin-bottom:10px">Durante o treino</h3><div class="lst">' + sw('autoRest', c.autoRest, 'Descanso automático', 'Marcou a série, começa a contar o descanso do exercício') + sw('sound', c.sound, 'Som no fim do descanso', 'Toca por cima da música, sem pausar. No silencioso não toca') + sw('wake', c.wake, 'Tela sempre acesa', 'Enquanto tem treino aberto') + sw('fundo', actBgOn, 'Lendas no fundo', 'Fotos de ação no treino e no descanso, trocando a cada 20 s') + bt('sheet', '<span class="sp"><b>Dynamic Island</b><span class="sb">' + (c.ilha ? 'Ligada: todo descanso vai pra ilha' : 'Descanso contando na ilha do iPhone') + '</span></span>' + svg('next'), { c: 'lin', v: 'ilha' }) + '</div></div>'
     + '<div><h3 class="h3" style="margin-bottom:10px">Abrir o app em</h3>' + seg('home', c.home, [['hoje', 'Hoje'], ['treino', 'Treino'], ['meta', 'Meta 27']]) + '</div>'
-    + (t0 <= TRIP_FIM ? '<div><h3 class="h3" style="margin-bottom:10px">Viagem</h3><div class="lst">' + sw('travel', c.travel === true, 'Modo viagem', TRIP_NOME + ', até ' + dm(pd(TRIP_FIM)) + '. Troca a agenda por um treino de corpo todo, sem academia') + '</div></div>' : '')
+    + (t0 <= TRIP_FIM ? '<div><h3 class="h3">Modo viagem</h3><p class="sm t2" style="margin:4px 0 12px">' + TRIP_NOME + ', até ' + dm(pd(TRIP_FIM)) + '. Se tem academia por lá, segue o A, B, C sem o jiu. Se não tem, entra o treino de corpo todo.</p>' + seg('viagem', c.travel === true ? '1' : c.travel === 'gym' ? 'g' : '0', [['0', 'Desligado'], ['g', 'Academia'], ['1', 'Corpo todo']]) + '</div>' : '')
     + '<div><h3 class="h3">Backup</h3><p class="sm t2" style="margin:4px 0 12px">Tudo mora só neste aparelho. O arquivo leva cargas, presença, peso, dieta, hand grip e fotos. ' + (c.backup ? 'Último: ' + dmY(pd(c.backup)) + '.' : 'Nenhum feito por aqui ainda.') + '</p><div class="duo">' + bt('export', 'Fazer backup', { x: ' style="min-height:50px;border-radius:25px"' }) + '<label class="bt" style="min-height:50px;border-radius:25px;cursor:pointer">Restaurar<input type="file" accept="application/json,.json" hidden data-in="import"></label></div></div>'
     + '<div class="lst">' + bt('sheet', '<span class="sp"><b>O que mudou no FOCO 7</b><span class="sb">Onde foi parar cada coisa</span></span>' + svg('next'), { c: 'lin', v: 'novo' }) + bt('recarrega', '<span class="sp"><b>Buscar atualização</b><span class="sb">Versão ' + VERSAO + '. Recarrega o app, sem mexer nos seus dados</span></span>' + svg('redo'), { c: 'lin' }) + '</div>'];
 }
@@ -2670,7 +2680,10 @@ const ACT = {
   demo(v) { openSheet({ t: 'demo', keys: v.split(','), i: 0, vi: 0 }); }, demoI(v) { ST.sheet.i = +v; ST.sheet.vi = 0; render(); }, demoV(v) { ST.sheet.vi = +v; render(); },
   cfg(v) { if (v === 'fundo') { actBgOn = !actBgOn; try { localStorage.setItem('foco_actbg', actBgOn ? '1' : '0'); } catch (e) {} render(); } else if (v === 'travel') { setCfg('travel', ST.cfg.travel !== true); ST.selW = null; ST.exOpen = undefined; render(); } else setCfg(v, !ST.cfg[v]); if (v === 'ilhaVolta' && ST.cfg.ilhaVolta && !ST.cfg.ilha) setCfg('ilha', true); if (v === 'sound') { somPronto(); if (ST.cfg.sound) setTimeout(bip, 120); } toque(); },
   home(v) { setCfg('home', v); },
-  viagem(v) { setCfg('travel', v === '1'); toast(v === '1' ? 'Modo viagem ligado. Desliga em Ajustes.' : 'Beleza. Se precisar, tá em Ajustes.'); },
+  viagem(v) {
+    ST.selW = null; ST.exOpen = undefined; setCfg('viagemOk', true, true); setCfg('travel', v === '1' ? true : v === 'g' ? 'gym' : false);
+    toast(v === '1' ? 'Modo viagem ligado. Desliga em Ajustes.' : v === 'g' ? 'Fechado: segue o A, B, C e o jiu volta dia ' + addD(pd(TRIP_FIM), 1).getDate() + '.' : 'Beleza. Se precisar, tá em Ajustes.');
+  },
   fold(v) { ST.fold[v] = !ST.fold[v]; render(); }, novoX() { ST.sheet = null; ST.back = []; setCfg('news', VERSAO); },
   recarrega() { (async () => { try { if (window.caches) for (const k of await caches.keys()) if (k.startsWith('foco-')) await caches.delete(k); const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {} location.reload(); })(); },
   // dieta
